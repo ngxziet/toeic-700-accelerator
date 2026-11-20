@@ -12,7 +12,9 @@ import {
   Lightbulb,
   CheckSquare,
   Square,
-  Zap
+  Zap,
+  Calendar,
+  List
 } from 'lucide-react';
 import confetti from 'canvas-confetti';
 import { DailyLesson, UserProgress } from '../types/toeic';
@@ -40,9 +42,12 @@ export const RoadmapView: React.FC<RoadmapViewProps> = ({
 }) => {
   const [selectedPhase, setSelectedPhase] = useState<number | 'all'>('all');
   const [taskChecklist, setTaskChecklist] = useState<Record<string, boolean>>({});
+  
+  // Mobile tab state: 'day-detail' (shows active day card) vs 'day-list' (shows 40 days list)
+  const [mobileViewTab, setMobileViewTab] = useState<'day-detail' | 'day-list'>('day-detail');
 
   const activeDay: DailyLesson = ROADMAP_DAYS.find(d => d.day === selectedDayNumber) || ROADMAP_DAYS[0];
-  const isDayCompleted = userProgress.completedDays.includes(activeDay.day);
+  const isDayCompleted = userProgress.completedDays?.includes(activeDay.day);
 
   const filteredDays = selectedPhase === 'all' 
     ? ROADMAP_DAYS 
@@ -67,26 +72,26 @@ export const RoadmapView: React.FC<RoadmapViewProps> = ({
   const matchingTrick = TOEIC_TRICKS.find(t => t.id === activeDay.keyTrickId);
 
   return (
-    <div className="space-y-8 pb-16">
+    <div className="space-y-6 sm:space-y-8 pb-16">
       {/* Header Info */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
-          <div className="flex items-center gap-2 mb-1">
-            <span className="px-2.5 py-0.5 text-xs font-bold bg-indigo-100 text-indigo-700 rounded-md">
+          <div className="flex items-center gap-1.5 sm:gap-2 mb-1">
+            <span className="px-2.5 py-0.5 text-[10px] sm:text-xs font-bold bg-indigo-100 text-indigo-700 rounded-md">
               LỘ TRÌNH 40 NGÀY
             </span>
-            <span className="text-xs text-slate-500 font-medium">1 - 1.5 giờ / ngày • Mục tiêu 600 - 700+</span>
+            <span className="text-[11px] sm:text-xs text-slate-500 font-medium">1 - 1.5 giờ / ngày • Aim 600 - 700+</span>
           </div>
-          <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900">
+          <h1 className="text-xl sm:text-3xl font-extrabold text-slate-900">
             Học Đúng Trọng Tâm 80/20 Từ Cơ Bản Đến Nâng Cao
           </h1>
         </div>
 
-        {/* Phase Filter Tabs */}
-        <div className="flex items-center gap-1.5 overflow-x-auto p-1 bg-white border border-slate-200 rounded-xl shadow-sm">
+        {/* Phase Filter Tabs (Horizontal scroll on phone) */}
+        <div className="flex items-center gap-1 overflow-x-auto p-1 bg-white border border-slate-200 rounded-2xl shadow-sm self-start md:self-auto scrollbar-none">
           <button
             onClick={() => setSelectedPhase('all')}
-            className={`px-3 py-1.5 text-xs font-semibold rounded-lg transition-all ${
+            className={`px-3 py-1.5 text-xs font-semibold rounded-xl transition-all whitespace-nowrap ${
               selectedPhase === 'all' ? 'bg-indigo-600 text-white shadow-sm' : 'text-slate-600 hover:bg-slate-100'
             }`}
           >
@@ -96,7 +101,7 @@ export const RoadmapView: React.FC<RoadmapViewProps> = ({
             <button
               key={p}
               onClick={() => setSelectedPhase(p)}
-              className={`px-3 py-1.5 text-xs font-semibold whitespace-nowrap rounded-lg transition-all ${
+              className={`px-3 py-1.5 text-xs font-semibold whitespace-nowrap rounded-xl transition-all ${
                 selectedPhase === p ? 'bg-indigo-600 text-white shadow-sm' : 'text-slate-600 hover:bg-slate-100'
               }`}
             >
@@ -106,21 +111,56 @@ export const RoadmapView: React.FC<RoadmapViewProps> = ({
         </div>
       </div>
 
+      {/* MOBILE SEGMENTED CONTROL: Switch between active day card & 40 days list */}
+      <div className="lg:hidden flex items-center p-1 bg-slate-200/90 rounded-2xl">
+        <button
+          onClick={() => setMobileViewTab('day-detail')}
+          className={`flex-1 py-2 text-xs font-bold rounded-xl transition-all flex items-center justify-center gap-1.5 ${
+            mobileViewTab === 'day-detail' 
+              ? 'bg-white text-indigo-700 shadow-sm' 
+              : 'text-slate-600 hover:text-slate-900'
+          }`}
+        >
+          <Calendar className="w-3.5 h-3.5" />
+          <span>Nhiệm Vụ Ngày {activeDay.day}</span>
+        </button>
+        <button
+          onClick={() => setMobileViewTab('day-list')}
+          className={`flex-1 py-2 text-xs font-bold rounded-xl transition-all flex items-center justify-center gap-1.5 ${
+            mobileViewTab === 'day-list' 
+              ? 'bg-white text-indigo-700 shadow-sm' 
+              : 'text-slate-600 hover:text-slate-900'
+          }`}
+        >
+          <List className="w-3.5 h-3.5" />
+          <span>Đổi Ngày Khác (1-40)</span>
+        </button>
+      </div>
+
       {/* Main Grid: Left side Days List, Right side Active Day Details */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-        {/* Left List of Days (5 cols) */}
-        <div className="lg:col-span-5 space-y-3 max-h-[800px] overflow-y-auto pr-1">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-start">
+        {/* Left List of Days (5 cols on desktop, toggled on mobile) */}
+        <div className={`lg:col-span-5 space-y-2.5 sm:space-y-3 max-h-[700px] sm:max-h-[800px] overflow-y-auto pr-1 ${
+          mobileViewTab === 'day-detail' ? 'hidden lg:block' : 'block'
+        }`}>
+          <div className="lg:hidden pb-2">
+            <span className="text-xs font-bold text-slate-500 uppercase">Chạm vào một ngày để xem bài học:</span>
+          </div>
+
           {filteredDays.map((lesson) => {
             const isSelected = lesson.day === activeDay.day;
-            const isCompleted = userProgress.completedDays.includes(lesson.day);
+            const isCompleted = userProgress.completedDays?.includes(lesson.day);
 
             return (
               <div
                 key={lesson.day}
-                onClick={() => onSelectDay(lesson.day)}
-                className={`p-4 rounded-2xl border transition-all cursor-pointer ${
+                onClick={() => {
+                  onSelectDay(lesson.day);
+                  setMobileViewTab('day-detail');
+                }}
+                className={`p-3.5 sm:p-4 rounded-2xl border transition-all cursor-pointer active:scale-[0.99] ${
                   isSelected
-                    ? 'bg-indigo-50/80 border-indigo-400 shadow-sm'
+                    ? 'bg-indigo-50/90 border-indigo-400 shadow-sm ring-1 ring-indigo-400/20'
                     : 'bg-white border-slate-200 hover:border-slate-300'
                 }`}
               >
@@ -165,52 +205,54 @@ export const RoadmapView: React.FC<RoadmapViewProps> = ({
           })}
         </div>
 
-        {/* Right Active Day Detail Card (7 cols) */}
-        <div className="lg:col-span-7 sticky top-20 bg-white rounded-3xl border border-slate-200 shadow-sm p-6 sm:p-8 space-y-6">
+        {/* Right Active Day Detail Card (7 cols on desktop, default on mobile) */}
+        <div className={`lg:col-span-7 lg:sticky lg:top-20 bg-white rounded-3xl border border-slate-200 shadow-sm p-5 sm:p-8 space-y-5 sm:space-y-6 ${
+          mobileViewTab === 'day-list' ? 'hidden lg:block' : 'block'
+        }`}>
           {/* Day Title and Status */}
-          <div className="flex items-start justify-between gap-4 pb-4 border-b border-slate-100">
+          <div className="flex items-start justify-between gap-3 pb-4 border-b border-slate-100">
             <div>
-              <div className="flex items-center gap-2 mb-2">
-                <span className="px-2.5 py-1 text-xs font-black bg-indigo-600 text-white rounded-lg">
+              <div className="flex flex-wrap items-center gap-1.5 sm:gap-2 mb-2">
+                <span className="px-2.5 py-0.5 text-xs font-black bg-indigo-600 text-white rounded-lg">
                   DAY {activeDay.day}
                 </span>
-                <span className="px-2 py-0.5 text-xs font-bold bg-slate-100 text-slate-700 rounded-md">
-                  Giai đoạn {activeDay.phase}
+                <span className="px-2 py-0.5 text-[11px] font-bold bg-slate-100 text-slate-700 rounded-md">
+                  Phase {activeDay.phase}
                 </span>
-                <span className="px-2 py-0.5 text-xs font-bold bg-sky-100 text-sky-700 rounded-md">
-                  Kỹ năng: {activeDay.targetSkill}
+                <span className="px-2 py-0.5 text-[11px] font-bold bg-sky-100 text-sky-700 rounded-md">
+                  {activeDay.targetSkill}
                 </span>
               </div>
-              <h2 className="text-xl sm:text-2xl font-black text-slate-900 leading-tight">
+              <h2 className="text-lg sm:text-2xl font-black text-slate-900 leading-tight">
                 {activeDay.title}
               </h2>
             </div>
 
-            <div className="text-right">
-              <span className="text-xs font-medium text-slate-400 block">Thời lượng</span>
-              <span className="text-base font-bold text-slate-800">{activeDay.durationMinutes} phút</span>
+            <div className="text-right shrink-0">
+              <span className="text-[11px] text-slate-400 block">Thời lượng</span>
+              <span className="text-sm sm:text-base font-bold text-slate-800">{activeDay.durationMinutes}p</span>
             </div>
           </div>
 
           {/* Key Trick Spotlight */}
-          <div className="p-4 rounded-2xl bg-gradient-to-r from-amber-50 to-orange-50 border border-amber-200">
-            <div className="flex items-center justify-between mb-2">
+          <div className="p-4 rounded-2xl bg-gradient-to-r from-amber-50 to-orange-50 border border-amber-200 space-y-1.5">
+            <div className="flex items-center justify-between">
               <span className="flex items-center gap-1.5 text-xs font-bold text-amber-800 uppercase tracking-wide">
                 <Lightbulb className="w-4 h-4 text-amber-600" />
                 Mẹo Trọng Tâm Của Ngày
               </span>
               {matchingTrick && (
-                <span className="text-[11px] font-black text-emerald-600 bg-white px-2 py-0.5 rounded-full border border-emerald-200">
+                <span className="text-[10px] font-black text-emerald-600 bg-white px-2 py-0.5 rounded-full border border-emerald-200">
                   ✓ {matchingTrick.successRate}% Success
                 </span>
               )}
             </div>
-            <h4 className="font-bold text-sm text-slate-900 mb-1">{activeDay.keyTrickTitle}</h4>
-            <p className="text-xs text-slate-600 mb-3">{activeDay.focusSummary}</p>
+            <h4 className="font-bold text-xs sm:text-sm text-slate-900">{activeDay.keyTrickTitle}</h4>
+            <p className="text-xs text-slate-600">{activeDay.focusSummary}</p>
             {matchingTrick && (
               <button
                 onClick={() => onViewTrick(matchingTrick.id)}
-                className="text-xs font-bold text-indigo-600 hover:text-indigo-700 flex items-center gap-1"
+                className="text-xs font-bold text-indigo-600 hover:text-indigo-700 flex items-center gap-1 pt-1"
               >
                 <span>Xem quy tắc chi tiết &amp; ví dụ</span>
                 <ArrowRight className="w-3.5 h-3.5" />
@@ -220,7 +262,7 @@ export const RoadmapView: React.FC<RoadmapViewProps> = ({
 
           {/* Action Checklist for Today */}
           <div>
-            <h4 className="text-sm font-bold text-slate-900 mb-3 flex items-center gap-1.5">
+            <h4 className="text-xs sm:text-sm font-bold text-slate-900 mb-2.5 sm:mb-3 flex items-center gap-1.5">
               <CheckSquare className="w-4 h-4 text-indigo-600" />
               <span>Checklist 4 Bước Hoàn Thành Trong 60-90 Phút:</span>
             </h4>
@@ -233,10 +275,10 @@ export const RoadmapView: React.FC<RoadmapViewProps> = ({
                   <div
                     key={idx}
                     onClick={() => toggleTask(taskId)}
-                    className={`flex items-start gap-3 p-3 rounded-xl border transition-all cursor-pointer ${
+                    className={`flex items-start gap-2.5 sm:gap-3 p-3 rounded-xl border transition-all cursor-pointer ${
                       isChecked 
-                        ? 'bg-emerald-50/60 border-emerald-200 text-slate-500 line-through' 
-                        : 'bg-slate-50/80 border-slate-200 text-slate-800 hover:bg-slate-100'
+                        ? 'bg-emerald-50/60 border-emerald-200 text-slate-400 line-through' 
+                        : 'bg-slate-50/80 border-slate-200 text-slate-800 hover:bg-slate-100 active:bg-slate-200'
                     }`}
                   >
                     {isChecked ? (
@@ -252,22 +294,22 @@ export const RoadmapView: React.FC<RoadmapViewProps> = ({
           </div>
 
           {/* Quick Stats of the Day */}
-          <div className="grid grid-cols-2 gap-3 p-4 bg-slate-50 rounded-2xl border border-slate-200/80">
+          <div className="grid grid-cols-2 gap-2 sm:gap-3 p-3.5 sm:p-4 bg-slate-50 rounded-2xl border border-slate-200/80">
             <div>
-              <span className="text-[11px] text-slate-500 block">Bộ đề luyện hôm nay</span>
-              <span className="text-sm font-bold text-slate-800">{activeDay.practiceQuestionCount} câu hỏi chuẩn ETS</span>
+              <span className="text-[10px] sm:text-[11px] text-slate-500 block">Đề luyện hôm nay</span>
+              <span className="text-xs sm:text-sm font-bold text-slate-800">{activeDay.practiceQuestionCount} câu chuẩn ETS</span>
             </div>
             <div>
-              <span className="text-[11px] text-slate-500 block">Từ vựng &amp; Collocation</span>
-              <span className="text-sm font-bold text-slate-800">{activeDay.vocabCount} cụm từ điểm nóng</span>
+              <span className="text-[10px] sm:text-[11px] text-slate-500 block">Từ vựng &amp; Collocation</span>
+              <span className="text-xs sm:text-sm font-bold text-slate-800">{activeDay.vocabCount} cụm điểm nóng</span>
             </div>
           </div>
 
           {/* Action CTAs */}
-          <div className="flex flex-col sm:flex-row items-center gap-3 pt-2">
+          <div className="flex flex-col sm:flex-row items-center gap-2.5 sm:gap-3 pt-1">
             <button
               onClick={() => onStartDrill(activeDay.drillQuestionIds)}
-              className="w-full sm:flex-1 flex items-center justify-center gap-2 py-3 bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs rounded-xl shadow-md transition-all"
+              className="w-full sm:flex-1 flex items-center justify-center gap-2 py-3 bg-indigo-600 hover:bg-indigo-700 active:scale-[0.98] text-white font-bold text-xs rounded-xl shadow-md transition-all"
             >
               <Zap className="w-4 h-4 fill-white" />
               <span>Luyện Bộ Câu Hỏi Ngày {activeDay.day}</span>

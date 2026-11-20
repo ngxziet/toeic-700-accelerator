@@ -28,7 +28,8 @@ import {
   Eye,
   Sliders,
   ChevronRight,
-  ShieldAlert
+  ShieldAlert,
+  ChevronDown
 } from 'lucide-react';
 import confetti from 'canvas-confetti';
 import { Question, ExamTest, UserProgress, ToeicPart } from '../types/toeic';
@@ -120,8 +121,11 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
   const [selectedPartFilter, setSelectedPartFilter] = useState<ToeicPart | 'all'>(initialPart);
   const [selectedScoreFilter, setSelectedScoreFilter] = useState<number | 'all'>('all');
   const [selectedTrapFilter, setSelectedTrapFilter] = useState<string>('all');
-  const [isExamMode, setIsExamMode] = useState<boolean>(true); // Immediate feedback vs Submit at end
+  const [isExamMode, setIsExamMode] = useState<boolean>(true);
   const [currentIndex, setCurrentIndex] = useState<number>(0);
+
+  // Mobile specific: Switch between reading passage and question
+  const [mobileReadingTab, setMobileReadingTab] = useState<'passage' | 'question'>('question');
 
   const [userAnswers, setUserAnswers] = useState<Record<string, 'A' | 'B' | 'C' | 'D'>>({});
   const [flaggedIds, setFlaggedIds] = useState<string[]>([]);
@@ -159,6 +163,11 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
   }, [activeTest, filterQuestionIds, selectedPartFilter, selectedScoreFilter, selectedTrapFilter]);
 
   const currentQ: Question = questionsList[currentIndex] || questionsList[0];
+
+  // Reset mobile reading tab to question when index changes, or passage if requested
+  useEffect(() => {
+    // Keep user's context or default to question
+  }, [currentIndex]);
 
   // Timer for test
   useEffect(() => {
@@ -307,53 +316,53 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
   // ==========================================
   if (!activeTest && (!filterQuestionIds || filterQuestionIds.length === 0)) {
     return (
-      <div className="space-y-8 pb-16">
+      <div className="space-y-6 sm:space-y-8 pb-20">
         {/* Lobby Header */}
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div>
-            <div className="flex items-center gap-2 mb-1">
-              <span className="px-2.5 py-0.5 text-xs font-bold bg-indigo-100 text-indigo-700 rounded-md">
+            <div className="flex items-center gap-1.5 sm:gap-2 mb-1">
+              <span className="px-2.5 py-0.5 text-[10px] sm:text-xs font-bold bg-indigo-100 text-indigo-700 rounded-md">
                 TRUNG TÂM LUYỆN ĐỀ &amp; PHÒNG THI MÔ PHỎNG
               </span>
-              <span className="text-xs text-slate-500 font-medium">Format chuẩn Study4 &amp; ETS 2024</span>
+              <span className="text-[11px] sm:text-xs text-slate-500 font-medium">Format ETS 2024</span>
             </div>
-            <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900">
+            <h1 className="text-xl sm:text-3xl font-extrabold text-slate-900 leading-tight">
               Phòng Thi Đầy Đủ 7 Part &amp; Bộ Đề Bấm Giờ Chuẩn Hóa
             </h1>
-            <p className="text-xs sm:text-sm text-slate-500 mt-1">
+            <p className="text-xs sm:text-sm text-slate-500 mt-1 leading-relaxed">
               Mô phỏng 100% không gian thi thật: Audio bản xứ, phiếu tô đáp án trắc nghiệm, bài đọc chia đôi màn hình có bút highlight và chấm điểm quy đổi thang 10-990.
             </p>
           </div>
 
-          {/* Mode Tabs */}
-          <div className="flex items-center gap-1 p-1 bg-white border border-slate-200 rounded-2xl shadow-sm self-start md:self-auto">
+          {/* Mode Tabs (Scrollable on small phones) */}
+          <div className="flex items-center gap-1 p-1 bg-white border border-slate-200 rounded-2xl shadow-sm self-start md:self-auto overflow-x-auto w-full sm:w-auto scrollbar-none">
             <button
               onClick={() => setActiveTabMode('exam-room')}
-              className={`px-3.5 py-2 text-xs font-bold rounded-xl transition-all flex items-center gap-1.5 ${
+              className={`flex-1 sm:flex-initial px-3 sm:px-3.5 py-2 text-xs font-bold rounded-xl transition-all flex items-center justify-center gap-1.5 whitespace-nowrap ${
                 activeTabMode === 'exam-room' ? 'bg-indigo-600 text-white shadow-sm' : 'text-slate-600 hover:bg-slate-100'
               }`}
             >
-              <Award className="w-4 h-4" />
+              <Award className="w-3.5 h-3.5" />
               <span>Phòng Thi ETS</span>
             </button>
 
             <button
               onClick={() => setActiveTabMode('part-drill')}
-              className={`px-3.5 py-2 text-xs font-bold rounded-xl transition-all flex items-center gap-1.5 ${
+              className={`flex-1 sm:flex-initial px-3 sm:px-3.5 py-2 text-xs font-bold rounded-xl transition-all flex items-center justify-center gap-1.5 whitespace-nowrap ${
                 activeTabMode === 'part-drill' ? 'bg-indigo-600 text-white shadow-sm' : 'text-slate-600 hover:bg-slate-100'
               }`}
             >
-              <Layers className="w-4 h-4" />
+              <Layers className="w-3.5 h-3.5" />
               <span>Luyện 7 Part</span>
             </button>
 
             <button
               onClick={() => setActiveTabMode('trap-drill')}
-              className={`px-3.5 py-2 text-xs font-bold rounded-xl transition-all flex items-center gap-1.5 ${
+              className={`flex-1 sm:flex-initial px-3 sm:px-3.5 py-2 text-xs font-bold rounded-xl transition-all flex items-center justify-center gap-1.5 whitespace-nowrap ${
                 activeTabMode === 'trap-drill' ? 'bg-indigo-600 text-white shadow-sm' : 'text-slate-600 hover:bg-slate-100'
               }`}
             >
-              <Zap className="w-4 h-4" />
+              <Zap className="w-3.5 h-3.5" />
               <span>Săn Bẫy 80/20</span>
             </button>
           </div>
@@ -362,15 +371,15 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
         {/* TAB 1: PHÒNG THI ETS MÔ PHỎNG */}
         {activeTabMode === 'exam-room' && (
           <div className="space-y-6">
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5">
               {MOCK_TESTS.map((test) => (
                 <div 
                   key={test.id}
-                  className="bg-white rounded-3xl border border-slate-200 shadow-sm p-6 sm:p-7 flex flex-col justify-between card-hover relative overflow-hidden"
+                  className="bg-white rounded-3xl border border-slate-200 shadow-sm p-5 sm:p-7 flex flex-col justify-between card-hover relative overflow-hidden"
                 >
-                  <div className="space-y-3">
+                  <div className="space-y-2.5 sm:space-y-3">
                     <div className="flex items-center justify-between">
-                      <span className="px-2.5 py-0.5 text-[10px] font-black uppercase bg-indigo-50 text-indigo-700 rounded-md border border-indigo-100">
+                      <span className="px-2 py-0.5 text-[10px] font-black uppercase bg-indigo-50 text-indigo-700 rounded-md border border-indigo-100">
                         {test.source}
                       </span>
                       <span className="text-xs text-slate-400 font-bold flex items-center gap-1">
@@ -387,7 +396,7 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
                       {test.description}
                     </p>
 
-                    <div className="flex flex-wrap gap-1.5 pt-1">
+                    <div className="flex flex-wrap gap-1 pt-1">
                       {test.partsIncluded.map(p => (
                         <span key={p} className="px-2 py-0.5 text-[10px] font-bold bg-slate-100 text-slate-700 rounded">
                           {p.toUpperCase()}
@@ -396,7 +405,7 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
                     </div>
                   </div>
 
-                  <div className="pt-6 border-t border-slate-100 mt-6 flex items-center gap-2">
+                  <div className="pt-4 sm:pt-6 border-t border-slate-100 mt-4 sm:mt-6 flex items-center gap-2">
                     <button
                       onClick={() => {
                         setActiveTest(test);
@@ -406,7 +415,7 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
                         setTestCompleted(false);
                         setTimeSpent(0);
                       }}
-                      className="flex-1 py-3 bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs rounded-xl shadow-md transition-all text-center flex items-center justify-center gap-1.5"
+                      className="flex-1 py-3 bg-indigo-600 hover:bg-indigo-700 active:scale-[0.98] text-white font-bold text-xs rounded-xl shadow-md transition-all text-center flex items-center justify-center gap-1.5"
                     >
                       <Award className="w-4 h-4" />
                       <span>Vào Thi Thử Bấm Giờ</span>
@@ -421,7 +430,7 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
                         setTestCompleted(false);
                         setTimeSpent(0);
                       }}
-                      className="px-3.5 py-3 bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-xs rounded-xl transition-all"
+                      className="px-3.5 py-3 bg-slate-100 hover:bg-slate-200 active:bg-slate-300 text-slate-700 font-semibold text-xs rounded-xl transition-all"
                       title="Luyện tập xem đáp án ngay"
                     >
                       <Eye className="w-4 h-4" />
@@ -432,23 +441,23 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
             </div>
 
             {/* Exam Room Instructions Card */}
-            <div className="p-6 bg-gradient-to-r from-indigo-50 to-sky-50 rounded-3xl border border-indigo-100 flex flex-col md:flex-row items-center justify-between gap-4">
+            <div className="p-4 sm:p-6 bg-gradient-to-r from-indigo-50 to-sky-50 rounded-3xl border border-indigo-100 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
               <div className="space-y-1">
-                <span className="text-xs font-bold text-indigo-700 uppercase tracking-wide">Quy chế phòng thi mô phỏng</span>
-                <h4 className="font-extrabold text-base text-slate-900">Chiến thuật phân bổ thời gian đạt 650-700+</h4>
+                <span className="text-[10px] sm:text-xs font-bold text-indigo-700 uppercase tracking-wide">Quy chế phòng thi mô phỏng</span>
+                <h4 className="font-extrabold text-sm sm:text-base text-slate-900">Chiến thuật phân bổ thời gian đạt 650-700+</h4>
                 <p className="text-xs text-slate-600 max-w-2xl leading-relaxed">
                   Listening (45 phút liên tục, không quay lại) • Reading (75 phút: Part 5 10p, Part 6 8p, Part 7 54p). Không bao giờ kẹt quá 90 giây ở một câu đọc hiểu.
                 </p>
               </div>
 
-              <div className="flex items-center gap-3 shrink-0">
-                <div className="text-center px-4 py-2 bg-white rounded-xl border border-indigo-100 shadow-sm">
-                  <span className="text-[10px] text-slate-400 block font-semibold">Listening Scaled</span>
-                  <span className="text-sm font-black text-sky-600">5 - 495</span>
+              <div className="flex items-center gap-2 sm:gap-3 shrink-0 w-full sm:w-auto">
+                <div className="flex-1 sm:flex-initial text-center px-3 sm:px-4 py-2 bg-white rounded-xl border border-indigo-100 shadow-sm">
+                  <span className="text-[10px] text-slate-400 block font-semibold">Listening</span>
+                  <span className="text-xs sm:text-sm font-black text-sky-600">5 - 495</span>
                 </div>
-                <div className="text-center px-4 py-2 bg-white rounded-xl border border-indigo-100 shadow-sm">
-                  <span className="text-[10px] text-slate-400 block font-semibold">Reading Scaled</span>
-                  <span className="text-sm font-black text-emerald-600">5 - 495</span>
+                <div className="flex-1 sm:flex-initial text-center px-3 sm:px-4 py-2 bg-white rounded-xl border border-indigo-100 shadow-sm">
+                  <span className="text-[10px] text-slate-400 block font-semibold">Reading</span>
+                  <span className="text-xs sm:text-sm font-black text-emerald-600">5 - 495</span>
                 </div>
               </div>
             </div>
@@ -458,7 +467,7 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
         {/* TAB 2: LUYỆN TẬP CHUYÊN SÂU TỪNG PART (ĐẦY ĐỦ 7 PART) */}
         {activeTabMode === 'part-drill' && (
           <div className="space-y-6">
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
               {(Object.keys(PART_INFO_MAP) as ToeicPart[]).map((part) => {
                 const info = PART_INFO_MAP[part];
                 const count = PRACTICE_QUESTIONS.filter(q => q.part === part).length;
@@ -467,9 +476,9 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
                 return (
                   <div 
                     key={part}
-                    className="bg-white rounded-3xl border border-slate-200 shadow-sm p-6 flex flex-col justify-between card-hover"
+                    className="bg-white rounded-3xl border border-slate-200 shadow-sm p-5 sm:p-6 flex flex-col justify-between card-hover"
                   >
-                    <div className="space-y-3">
+                    <div className="space-y-2.5 sm:space-y-3">
                       <div className="flex items-center justify-between">
                         <span className={`px-2.5 py-0.5 text-[10px] font-black uppercase rounded-md ${
                           isListening ? 'bg-sky-100 text-sky-700' : 'bg-emerald-100 text-emerald-700'
@@ -481,11 +490,11 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
                         </span>
                       </div>
 
-                      <h3 className="font-extrabold text-base text-slate-900">
+                      <h3 className="font-extrabold text-sm sm:text-base text-slate-900">
                         {info.name}
                       </h3>
 
-                      <p className="text-xs text-slate-500">
+                      <p className="text-xs text-slate-500 line-clamp-2">
                         {info.desc}
                       </p>
 
@@ -494,10 +503,10 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
                       </div>
                     </div>
 
-                    <div className="pt-5 border-t border-slate-100 mt-5 flex items-center gap-2">
+                    <div className="pt-4 sm:pt-5 border-t border-slate-100 mt-4 sm:mt-5 flex items-center gap-2">
                       <button
                         onClick={() => startPartDrill(part, 'instant')}
-                        className="flex-1 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs rounded-xl shadow-md transition-all text-center flex items-center justify-center gap-1.5"
+                        className="flex-1 py-2.5 bg-indigo-600 hover:bg-indigo-700 active:scale-[0.98] text-white font-bold text-xs rounded-xl shadow-md transition-all text-center flex items-center justify-center gap-1.5"
                       >
                         <Zap className="w-3.5 h-3.5 fill-white" />
                         <span>Luyện {count} Câu ({part.toUpperCase()})</span>
@@ -505,7 +514,7 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
 
                       <button
                         onClick={() => startPartDrill(part, 'exam')}
-                        className="px-3.5 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs rounded-xl transition-all"
+                        className="px-3 sm:px-3.5 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs rounded-xl transition-all"
                         title="Thi thử tính điểm"
                       >
                         Bấm Giờ
@@ -521,16 +530,16 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
         {/* TAB 3: SĂN BẪY ĐIỂM 80/20 */}
         {activeTabMode === 'trap-drill' && (
           <div className="space-y-6">
-            <div className="bg-white rounded-3xl border border-slate-200 shadow-sm p-6 sm:p-8 space-y-6">
+            <div className="bg-white rounded-3xl border border-slate-200 shadow-sm p-5 sm:p-8 space-y-5 sm:space-y-6">
               <div className="max-w-2xl">
                 <span className="text-xs font-bold text-amber-700 uppercase tracking-wide">Kho câu hỏi bẫy điểm</span>
-                <h3 className="text-xl font-extrabold text-slate-900 mt-1">Luyện Chuyên Sâu Từng Dạng Bẫy ETS</h3>
+                <h3 className="text-lg sm:text-xl font-extrabold text-slate-900 mt-1">Luyện Chuyên Sâu Từng Dạng Bẫy ETS</h3>
                 <p className="text-xs text-slate-500 mt-1">
                   Chọn đúng loại bẫy mà bạn thường xuyên làm sai nhất để làm quen và biến điểm yếu thành phản xạ tự nhiên.
                 </p>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4">
                 {[
                   { trap: 'Being + V3', label: 'Bẫy Being + V3 (Part 1)', count: 2, icon: '🖼️', part: 'part1' },
                   { trap: 'Indirect', label: 'Bẫy Câu Trả Lời Gián Tiếp (Part 2)', count: 3, icon: '🎧', part: 'part2' },
@@ -561,7 +570,7 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
                       setUserAnswers({});
                       setTestCompleted(false);
                     }}
-                    className="p-5 rounded-2xl bg-slate-50 hover:bg-amber-50 border border-slate-200 hover:border-amber-300 transition-all cursor-pointer group"
+                    className="p-4 sm:p-5 rounded-2xl bg-slate-50 hover:bg-amber-50 active:bg-amber-100 border border-slate-200 hover:border-amber-300 transition-all cursor-pointer group"
                   >
                     <div className="flex items-center justify-between mb-2">
                       <span className="text-2xl">{item.icon}</span>
@@ -569,7 +578,7 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
                         {item.count} Câu Mẫu
                       </span>
                     </div>
-                    <h4 className="font-extrabold text-sm text-slate-900 group-hover:text-amber-900 mb-1">
+                    <h4 className="font-extrabold text-xs sm:text-sm text-slate-900 group-hover:text-amber-900 mb-1">
                       {item.label}
                     </h4>
                     <p className="text-[11px] text-slate-500">
@@ -595,60 +604,58 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
   const isListeningQ = ['part1', 'part2', 'part3', 'part4'].includes(currentQ?.part);
 
   return (
-    <div className="space-y-6 pb-24">
+    <div className="space-y-4 sm:space-y-6 pb-36 sm:pb-28">
       {/* Top Test Navigation Bar */}
-      <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 flex flex-wrap items-center justify-between gap-4">
-        <div className="flex items-center gap-3">
+      <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-3 sm:p-4 flex flex-wrap items-center justify-between gap-2 sm:gap-4">
+        <div className="flex items-center gap-2 sm:gap-3 min-w-0">
           <button
             onClick={() => {
               AudioService.stop();
               setActiveTest(null);
             }}
-            className="p-2 rounded-xl text-slate-500 hover:text-slate-800 hover:bg-slate-100 transition-colors"
+            className="p-2 rounded-xl text-slate-500 hover:text-slate-800 hover:bg-slate-100 active:bg-slate-200 transition-colors shrink-0"
             title="Thoát phòng thi"
           >
-            <ArrowLeft className="w-5 h-5" />
+            <ArrowLeft className="w-4 h-4 sm:w-5 sm:h-5" />
           </button>
-          <div>
-            <h2 className="font-extrabold text-sm sm:text-base text-slate-900 line-clamp-1">
+          <div className="min-w-0">
+            <h2 className="font-extrabold text-xs sm:text-base text-slate-900 truncate">
               {activeTest?.title || 'Phòng Thi Mô Phỏng'}
             </h2>
-            <div className="flex items-center gap-2 text-xs text-slate-500">
-              <span className="font-bold text-indigo-600">Câu {currentIndex + 1} / {questionsList.length}</span>
+            <div className="flex items-center gap-1.5 text-[11px] sm:text-xs text-slate-500 truncate">
+              <span className="font-bold text-indigo-600">Câu {currentIndex + 1}/{questionsList.length}</span>
               <span>•</span>
-              <span>Đã làm: {answeredCount}/{questionsList.length}</span>
-              <span>•</span>
+              <span className="hidden xs:inline">Đã làm: {answeredCount}/{questionsList.length} •</span>
               <span className="font-semibold text-slate-700 uppercase">{currentQ?.part}</span>
             </div>
           </div>
         </div>
 
         {/* Timer & Floating Controls */}
-        <div className="flex items-center gap-2 sm:gap-3">
+        <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
           {/* Answer sheet drawer toggle button */}
           <button
-            onClick={() => setShowAnswerSheet(!showAnswerSheet)}
-            className={`px-3 py-1.5 rounded-xl border text-xs font-bold transition-all flex items-center gap-1.5 ${
-              showAnswerSheet ? 'bg-indigo-600 text-white border-indigo-600 shadow-sm' : 'bg-slate-100 text-slate-700 border-slate-200 hover:bg-slate-200'
-            }`}
+            onClick={() => setShowAnswerSheet(true)}
+            className="px-2.5 sm:px-3 py-1.5 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700 text-xs font-bold transition-all flex items-center gap-1"
+            title="Mở phiếu tô đáp án"
           >
-            <Layers className="w-4 h-4" />
+            <Layers className="w-3.5 h-3.5" />
             <span className="hidden sm:inline">Phiếu Đáp Án</span>
           </button>
 
           {/* Directions toggle */}
           <button
             onClick={() => setShowDirections(!showDirections)}
-            className="px-3 py-1.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs font-bold transition-all flex items-center gap-1.5"
-            title="Xem hướng dẫn làm bài thi chuẩn ETS"
+            className="p-1.5 sm:px-2.5 sm:py-1.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs font-bold transition-all flex items-center gap-1"
+            title="Xem hướng dẫn làm bài thi"
           >
-            <HelpCircle className="w-4 h-4 text-indigo-500" />
+            <HelpCircle className="w-3.5 h-3.5 text-indigo-500" />
             <span className="hidden sm:inline">Directions</span>
           </button>
 
           {/* Test Timer */}
-          <div className="flex items-center gap-1.5 px-3 py-1.5 bg-slate-900 text-white rounded-xl text-xs font-mono font-bold">
-            <Clock className="w-3.5 h-3.5 text-indigo-400" />
+          <div className="flex items-center gap-1 px-2.5 py-1.5 bg-slate-900 text-white rounded-xl text-xs font-mono font-bold">
+            <Clock className="w-3 h-3 text-indigo-400" />
             <span>
               {String(Math.floor(timeSpent / 60)).padStart(2, '0')}:
               {String(timeSpent % 60).padStart(2, '0')}
@@ -658,20 +665,20 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
           {/* Flag button */}
           <button
             onClick={() => toggleFlag(currentQ.id)}
-            className={`p-2 rounded-xl border text-xs font-bold transition-all flex items-center gap-1.5 ${
+            className={`p-1.5 sm:p-2 rounded-xl border text-xs font-bold transition-all flex items-center gap-1 ${
               isFlagged 
                 ? 'bg-amber-50 border-amber-300 text-amber-700' 
                 : 'bg-white border-slate-200 text-slate-600 hover:bg-slate-50'
             }`}
             title="Đánh dấu câu hỏi cần xem lại"
           >
-            <Flag className={`w-4 h-4 ${isFlagged ? 'fill-amber-500 text-amber-500' : ''}`} />
+            <Flag className={`w-3.5 h-3.5 sm:w-4 sm:h-4 ${isFlagged ? 'fill-amber-500 text-amber-500' : ''}`} />
           </button>
 
           {/* Submit Test Button */}
           <button
             onClick={handleFinishTest}
-            className="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold rounded-xl shadow-md transition-all"
+            className="px-3 sm:px-4 py-1.5 sm:py-2 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold rounded-xl shadow-md transition-all active:scale-95"
           >
             Nộp Bài
           </button>
@@ -680,21 +687,21 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
 
       {/* Real ETS Directions Modal / Banner */}
       {showDirections && (
-        <div className="p-5 bg-indigo-50/90 border border-indigo-200 rounded-2xl animate-fadeIn space-y-2">
+        <div className="p-4 sm:p-5 bg-indigo-50/90 border border-indigo-200 rounded-2xl animate-fadeIn space-y-2">
           <div className="flex items-center justify-between">
             <span className="font-bold text-xs text-indigo-900 uppercase tracking-wide flex items-center gap-1.5">
               <BookOpen className="w-4 h-4 text-indigo-600" />
-              ETS OFFICIAL DIRECTIONS • {currentQ?.part.toUpperCase()}
+              ETS DIRECTIONS • {currentQ?.part.toUpperCase()}
             </span>
             <button
               onClick={() => setShowDirections(false)}
               className="text-xs text-indigo-600 font-bold hover:underline"
             >
-              Đóng lại
+              Đóng lại ✕
             </button>
           </div>
           <p className="text-xs text-slate-700 leading-relaxed font-medium">
-            <strong>Hướng dẫn:</strong> {PART_INFO_MAP[currentQ.part]?.desc}. Bạn sẽ có thời gian ngắn giữa mỗi câu hỏi để đưa ra lựa chọn trên phiếu trả lời.
+            <strong>Hướng dẫn:</strong> {PART_INFO_MAP[currentQ.part]?.desc}.
           </p>
           <div className="p-2.5 bg-white rounded-xl border border-indigo-100 text-[11px] text-indigo-950 font-semibold">
             🎯 <strong>Chiến thuật phòng thi:</strong> {PART_INFO_MAP[currentQ.part]?.tips}
@@ -704,34 +711,34 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
 
       {/* Listening Audio Player Bar */}
       {isListeningQ && (
-        <div className="bg-slate-900 text-white rounded-2xl p-4 flex flex-wrap items-center justify-between gap-4 shadow-md">
-          <div className="flex items-center gap-3">
+        <div className="bg-slate-900 text-white rounded-2xl p-3 sm:p-4 flex flex-wrap items-center justify-between gap-3 shadow-md">
+          <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
             <button
               onClick={handlePlayAudio}
-              className="w-10 h-10 rounded-xl bg-indigo-500 hover:bg-indigo-600 flex items-center justify-center text-white shadow-lg transition-transform hover:scale-105"
+              className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-indigo-500 hover:bg-indigo-600 active:scale-95 flex items-center justify-center text-white shadow-lg transition-transform shrink-0"
             >
-              {isPlayingAudio ? <Pause className="w-5 h-5 fill-white" /> : <Play className="w-5 h-5 fill-white ml-0.5" />}
+              {isPlayingAudio ? <Pause className="w-4 h-4 sm:w-5 sm:h-5 fill-white" /> : <Play className="w-4 h-4 sm:w-5 sm:h-5 fill-white ml-0.5" />}
             </button>
-            <div>
-              <div className="flex items-center gap-2">
-                <Volume2 className="w-4 h-4 text-indigo-400" />
-                <span className="font-bold text-xs">Audio ETS Native Player ({currentQ.part.toUpperCase()})</span>
-                <span className="text-[10px] px-1.5 py-0.5 bg-slate-800 rounded text-slate-300">Giọng Chuẩn Bản Xứ</span>
+            <div className="min-w-0">
+              <div className="flex items-center gap-1.5">
+                <Volume2 className="w-3.5 h-3.5 text-indigo-400 shrink-0" />
+                <span className="font-bold text-xs truncate">Audio Player ({currentQ.part.toUpperCase()})</span>
+                <span className="text-[9px] px-1.5 py-0.2 bg-slate-800 rounded text-slate-300 shrink-0">Bản Xứ</span>
               </div>
-              <p className="text-[11px] text-slate-400 mt-0.5">
-                {isPlayingAudio ? 'Đang phát âm thanh...' : 'Bấm Play để nghe đoạn hội thoại/bài nói'}
+              <p className="text-[11px] text-slate-400 mt-0.5 truncate">
+                {isPlayingAudio ? 'Đang phát âm thanh...' : 'Chạm Play để nghe câu hỏi'}
               </p>
             </div>
           </div>
 
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-2 shrink-0">
             {/* Speed Selector */}
-            <div className="flex items-center bg-slate-800 p-0.5 rounded-lg border border-slate-700 text-[11px] font-bold">
+            <div className="flex items-center bg-slate-800 p-0.5 rounded-lg border border-slate-700 text-[10px] sm:text-[11px] font-bold">
               {[0.8, 1.0, 1.2].map(speed => (
                 <button
                   key={speed}
                   onClick={() => setAudioSpeed(speed)}
-                  className={`px-2 py-1 rounded ${audioSpeed === speed ? 'bg-indigo-600 text-white' : 'text-slate-400 hover:text-white'}`}
+                  className={`px-1.5 sm:px-2 py-0.5 sm:py-1 rounded ${audioSpeed === speed ? 'bg-indigo-600 text-white' : 'text-slate-400 hover:text-white'}`}
                 >
                   {speed}x
                 </button>
@@ -741,9 +748,9 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
             {/* Transcript Drawer Toggle */}
             <button
               onClick={() => setShowScript(!showScript)}
-              className="px-3 py-1.5 bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold rounded-lg transition-colors border border-slate-700"
+              className="px-2.5 sm:px-3 py-1 bg-slate-800 hover:bg-slate-700 text-slate-200 text-[11px] sm:text-xs font-semibold rounded-lg transition-colors border border-slate-700"
             >
-              {showScript ? 'Ẩn Transcript' : 'Xem Transcript'}
+              {showScript ? 'Ẩn Lời' : 'Xem Lời'}
             </button>
           </div>
         </div>
@@ -751,7 +758,7 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
 
       {/* Audio Transcript Drawer if toggled */}
       {showScript && currentQ.audioScript && (
-        <div className="p-4 bg-slate-50 border border-slate-200 rounded-2xl animate-fadeIn">
+        <div className="p-3.5 sm:p-4 bg-slate-50 border border-slate-200 rounded-2xl animate-fadeIn">
           <span className="text-[10px] font-extrabold uppercase text-slate-500 tracking-wider block mb-1">
             TRANSCRIPT CHI TIẾT
           </span>
@@ -761,30 +768,60 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
         </div>
       )}
 
-      {/* Main Question Body: Dual pane for Part 6 & 7, Single pane for Part 1-5 */}
-      <div className={`grid gap-6 ${currentQ.passage ? 'grid-cols-1 lg:grid-cols-12' : 'grid-cols-1'}`}>
+      {/* MOBILE SEGMENTED CONTROL FOR PART 6 & 7 (PASSAGE VS QUESTION) */}
+      {currentQ.passage && (
+        <div className="lg:hidden flex items-center p-1 bg-slate-200/90 rounded-2xl">
+          <button
+            onClick={() => setMobileReadingTab('passage')}
+            className={`flex-1 py-2 text-xs font-bold rounded-xl transition-all flex items-center justify-center gap-1.5 ${
+              mobileReadingTab === 'passage' 
+                ? 'bg-white text-indigo-700 shadow-sm' 
+                : 'text-slate-600 hover:text-slate-900'
+            }`}
+          >
+            <FileText className="w-3.5 h-3.5" />
+            <span>1. Đọc Bài Văn Bản</span>
+          </button>
+          <button
+            onClick={() => setMobileReadingTab('question')}
+            className={`flex-1 py-2 text-xs font-bold rounded-xl transition-all flex items-center justify-center gap-1.5 ${
+              mobileReadingTab === 'question' 
+                ? 'bg-white text-indigo-700 shadow-sm' 
+                : 'text-slate-600 hover:text-slate-900'
+            }`}
+          >
+            <CheckCircle2 className="w-3.5 h-3.5" />
+            <span>2. Trả Lời Câu #{currentQ.questionNumber}</span>
+          </button>
+        </div>
+      )}
+
+      {/* Main Question Body: Dual pane on desktop (lg:grid-cols-12), Tabbed or stacked on mobile */}
+      <div className={`grid gap-4 sm:gap-6 ${currentQ.passage ? 'grid-cols-1 lg:grid-cols-12' : 'grid-cols-1'}`}>
         {/* Left Reading Passage for Part 6 & Part 7 */}
         {currentQ.passage && (
-          <div className="lg:col-span-6 bg-white rounded-3xl border border-slate-200 shadow-sm p-6 sm:p-7 space-y-4 max-h-[650px] overflow-y-auto">
+          <div className={`lg:col-span-6 bg-white rounded-3xl border border-slate-200 shadow-sm p-4 sm:p-7 space-y-4 max-h-[500px] sm:max-h-[650px] overflow-y-auto ${
+            mobileReadingTab === 'question' ? 'hidden lg:block' : 'block'
+          }`}>
             <div className="flex items-center justify-between pb-3 border-b border-slate-100">
-              <div className="flex items-center gap-2">
-                <FileText className="w-4 h-4 text-indigo-600" />
-                <span className="text-xs font-bold text-slate-900">{currentQ.passageTitle || 'Reading Passage'}</span>
+              <div className="flex items-center gap-2 min-w-0">
+                <FileText className="w-4 h-4 text-indigo-600 shrink-0" />
+                <span className="text-xs font-bold text-slate-900 truncate">{currentQ.passageTitle || 'Reading Passage'}</span>
                 {currentQ.passageType === 'double' && (
-                  <span className="px-2 py-0.5 text-[10px] font-black uppercase rounded bg-amber-100 text-amber-800">
-                    Đoạn Đôi (Double)
+                  <span className="px-2 py-0.5 text-[9px] sm:text-[10px] font-black uppercase rounded bg-amber-100 text-amber-800 shrink-0">
+                    Đoạn Đôi
                   </span>
                 )}
               </div>
               <button
                 onClick={() => setHighlightActive(!highlightActive)}
-                className={`p-1.5 rounded-lg border text-xs font-bold transition-all flex items-center gap-1 ${
+                className={`p-1.5 rounded-lg border text-xs font-bold transition-all flex items-center gap-1 shrink-0 ${
                   highlightActive ? 'bg-amber-100 border-amber-300 text-amber-800' : 'bg-slate-50 border-slate-200 text-slate-600'
                 }`}
                 title="Bật/Tắt chế độ tô màu từ khóa"
               >
                 <Highlighter className="w-3.5 h-3.5 text-amber-600" />
-                <span className="text-[11px]">Bút Highlight</span>
+                <span className="text-[11px] hidden sm:inline">Bút Highlight</span>
               </button>
             </div>
 
@@ -793,27 +830,53 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
             }`}>
               {currentQ.passage}
             </div>
+
+            {/* Mobile bottom button to jump to question */}
+            <div className="lg:hidden pt-2 border-t border-slate-100">
+              <button
+                onClick={() => setMobileReadingTab('question')}
+                className="w-full py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs rounded-xl shadow-md transition-all flex items-center justify-center gap-1.5"
+              >
+                <span>Chuyển Sang Trả Lời Câu #{currentQ.questionNumber}</span>
+                <ArrowRight className="w-4 h-4" />
+              </button>
+            </div>
           </div>
         )}
 
-        {/* Right Pane: Question & Options (Full width or 6 cols) */}
-        <div className={`${currentQ.passage ? 'lg:col-span-6' : 'max-w-3xl mx-auto w-full'} space-y-6`}>
-          <div className="bg-white rounded-3xl border border-slate-200 shadow-sm p-6 sm:p-8 space-y-6">
+        {/* Right Pane: Question & Options */}
+        <div className={`${currentQ.passage ? 'lg:col-span-6' : 'max-w-3xl mx-auto w-full'} space-y-4 sm:space-y-6 ${
+          currentQ.passage && mobileReadingTab === 'passage' ? 'hidden lg:block' : 'block'
+        }`}>
+          <div className="bg-white rounded-3xl border border-slate-200 shadow-sm p-4 sm:p-8 space-y-4 sm:space-y-6">
+            {/* Quick link on mobile to see passage */}
+            {currentQ.passage && (
+              <div className="lg:hidden flex items-center justify-between pb-2 border-b border-slate-100">
+                <button
+                  onClick={() => setMobileReadingTab('passage')}
+                  className="text-xs font-bold text-indigo-600 hover:text-indigo-800 flex items-center gap-1"
+                >
+                  <FileText className="w-3.5 h-3.5" />
+                  <span>← Mở Lại Đoạn Văn Bản Để Đọc</span>
+                </button>
+              </div>
+            )}
+
             {/* Question Meta tags */}
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <div className="flex items-center gap-2">
-                <span className="px-2.5 py-0.5 text-[10px] font-black uppercase rounded-md bg-indigo-100 text-indigo-700">
+            <div className="flex flex-wrap items-center justify-between gap-1.5 sm:gap-2">
+              <div className="flex items-center gap-1.5">
+                <span className="px-2 py-0.5 text-[9px] sm:text-[10px] font-black uppercase rounded bg-indigo-100 text-indigo-700">
                   {currentQ.part.toUpperCase()} • CÂU {currentQ.questionNumber}
                 </span>
-                <span className="px-2 py-0.5 text-[10px] font-bold rounded-md bg-slate-100 text-slate-600">
-                  Tần suất: {currentQ.frequencyLevel}
+                <span className="px-2 py-0.5 text-[9px] sm:text-[10px] font-bold rounded bg-slate-100 text-slate-600">
+                  {currentQ.frequencyLevel}
                 </span>
-                <span className="px-2 py-0.5 text-[10px] font-bold rounded-md bg-sky-50 text-sky-700 border border-sky-100">
+                <span className="px-2 py-0.5 text-[9px] sm:text-[10px] font-bold rounded bg-sky-50 text-sky-700 border border-sky-100">
                   Aim {currentQ.targetScoreLevel}+
                 </span>
               </div>
               {currentQ.trapType && (
-                <span className="text-[11px] font-bold text-rose-600 bg-rose-50 px-2.5 py-0.5 rounded-full border border-rose-200">
+                <span className="text-[10px] sm:text-[11px] font-bold text-rose-600 bg-rose-50 px-2 py-0.5 rounded-full border border-rose-200">
                   ⚠️ {currentQ.trapType}
                 </span>
               )}
@@ -825,26 +888,26 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
                 <img 
                   src={currentQ.image} 
                   alt="TOEIC Part 1 Photo" 
-                  className="w-full h-56 object-cover"
+                  className="w-full h-48 sm:h-56 object-cover"
                 />
               </div>
             )}
 
             {/* Question Prompt */}
             {currentQ.prompt && (
-              <h3 className="font-extrabold text-base sm:text-lg text-slate-900 leading-snug">
+              <h3 className="font-extrabold text-sm sm:text-lg text-slate-900 leading-snug">
                 {currentQ.prompt}
               </h3>
             )}
 
             {/* Options List */}
-            <div className="space-y-3">
+            <div className="space-y-2.5 sm:space-y-3">
               {currentQ.options.map((opt) => {
                 const isUserChosen = userAnswers[currentQ.id] === opt.id;
                 const isCorrect = opt.id === currentQ.correctAnswer;
                 const isAnswered = !!userAnswers[currentQ.id];
 
-                let optionStyles = 'bg-slate-50 border-slate-200 hover:bg-slate-100 text-slate-800';
+                let optionStyles = 'bg-slate-50 border-slate-200 hover:bg-slate-100 active:bg-slate-200 text-slate-800';
 
                 if (isAnswered) {
                   if (showExplanation) {
@@ -862,9 +925,9 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
                   <button
                     key={opt.id}
                     onClick={() => handleSelectOption(opt.id)}
-                    className={`w-full p-4 rounded-2xl border text-left transition-all flex items-start gap-3.5 cursor-pointer ${optionStyles}`}
+                    className={`w-full p-3 sm:p-4 rounded-2xl border text-left transition-all flex items-start gap-3 cursor-pointer min-h-[48px] active:scale-[0.99] ${optionStyles}`}
                   >
-                    <span className={`w-7 h-7 rounded-xl flex items-center justify-center text-xs font-black shrink-0 ${
+                    <span className={`w-6 h-6 sm:w-7 sm:h-7 rounded-xl flex items-center justify-center text-xs font-black shrink-0 ${
                       showExplanation && isCorrect
                         ? 'bg-emerald-600 text-white'
                         : showExplanation && isUserChosen && !isCorrect
@@ -873,7 +936,7 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
                         ? 'bg-indigo-600 text-white'
                         : 'bg-white text-slate-700 border border-slate-200'
                     }`}>
-                      {showExplanation && isCorrect ? <Check className="w-4 h-4 stroke-[3]" /> : opt.id}
+                      {showExplanation && isCorrect ? <Check className="w-3.5 h-3.5 sm:w-4 sm:h-4 stroke-[3]" /> : opt.id}
                     </span>
                     <span className="text-xs sm:text-sm font-medium leading-relaxed pt-0.5">{opt.text}</span>
                   </button>
@@ -883,11 +946,11 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
 
             {/* Detailed Explanation Accordion */}
             {showExplanation && (
-              <div className="p-5 rounded-2xl bg-indigo-50/70 border border-indigo-200 space-y-3 animate-fadeIn">
+              <div className="p-4 sm:p-5 rounded-2xl bg-indigo-50/70 border border-indigo-200 space-y-2.5 sm:space-y-3 animate-fadeIn">
                 <div className="flex items-center justify-between">
                   <span className="flex items-center gap-1.5 text-xs font-bold text-indigo-900">
                     <Sparkles className="w-4 h-4 text-indigo-600" />
-                    LỜI GIẢI CHI TIẾT &amp; CHIẾN THUẬT PHÒNG THI
+                    LỜI GIẢI CHI TIẾT
                   </span>
                   <span className="text-xs font-extrabold text-emerald-700 bg-white px-2 py-0.5 rounded border border-emerald-200">
                     Đáp án đúng: {currentQ.correctAnswer}
@@ -900,7 +963,7 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
 
                 {currentQ.trickTip && (
                   <div className="p-3 bg-white rounded-xl border border-indigo-100 flex items-start gap-2 text-xs text-indigo-900">
-                    <span className="font-extrabold text-amber-600 shrink-0">💡 Mẹo 5s:</span>
+                    <span className="font-extrabold text-amber-600 shrink-0">💡 Mẹo:</span>
                     <span className="leading-relaxed">{currentQ.trickTip}</span>
                   </div>
                 )}
@@ -909,13 +972,13 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
           </div>
 
           {/* Question Navigation Controls */}
-          <div className="flex items-center justify-between gap-3">
+          <div className="flex items-center justify-between gap-2 sm:gap-3">
             <button
               onClick={() => setCurrentIndex(prev => Math.max(0, prev - 1))}
               disabled={currentIndex === 0}
-              className="flex items-center gap-1.5 px-4 py-2.5 bg-white border border-slate-200 text-slate-700 font-bold text-xs rounded-xl disabled:opacity-40 disabled:pointer-events-none hover:bg-slate-50 transition-all shadow-sm"
+              className="flex items-center gap-1.5 px-3 sm:px-4 py-2 sm:py-2.5 bg-white border border-slate-200 text-slate-700 font-bold text-xs rounded-xl disabled:opacity-40 disabled:pointer-events-none hover:bg-slate-50 active:bg-slate-100 transition-all shadow-sm"
             >
-              <ArrowLeft className="w-4 h-4" />
+              <ArrowLeft className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
               <span>Câu Trước</span>
             </button>
 
@@ -926,69 +989,74 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
             <button
               onClick={() => setCurrentIndex(prev => Math.min(questionsList.length - 1, prev + 1))}
               disabled={currentIndex === questionsList.length - 1}
-              className="flex items-center gap-1.5 px-4 py-2.5 bg-indigo-600 text-white font-bold text-xs rounded-xl disabled:opacity-40 disabled:pointer-events-none hover:bg-indigo-700 transition-all shadow-md"
+              className="flex items-center gap-1.5 px-4 sm:px-4.5 py-2 sm:py-2.5 bg-indigo-600 text-white font-bold text-xs rounded-xl disabled:opacity-40 disabled:pointer-events-none hover:bg-indigo-700 active:scale-95 transition-all shadow-md"
             >
               <span>Câu Tiếp</span>
-              <ArrowRight className="w-4 h-4" />
+              <ArrowRight className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
             </button>
           </div>
         </div>
       </div>
 
-      {/* Answer Sheet Modal / Bottom Drawer */}
+      {/* Answer Sheet Fullscreen / Bottom Drawer Modal */}
       {showAnswerSheet && (
-        <div className="fixed inset-x-0 bottom-16 z-40 bg-white/95 backdrop-blur-md border-t border-slate-200 p-4 shadow-2xl max-w-4xl mx-auto rounded-t-3xl">
-          <div className="flex items-center justify-between mb-3 pb-2 border-b border-slate-100">
-            <span className="text-xs font-extrabold text-slate-900 uppercase">
-              PHIẾU TÔ ĐÁP ÁN (ANSWER SHEET) • ĐÃ LÀM: {answeredCount}/{questionsList.length}
-            </span>
-            <button
-              onClick={() => setShowAnswerSheet(false)}
-              className="text-xs text-slate-400 hover:text-slate-600 font-bold"
-            >
-              Đóng lại ✕
-            </button>
-          </div>
+        <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-slate-900/60 backdrop-blur-sm animate-fadeIn">
+          <div className="bg-white w-full max-w-2xl rounded-t-3xl sm:rounded-3xl shadow-2xl border border-slate-100 p-5 sm:p-6 space-y-4 max-h-[85vh] overflow-y-auto">
+            <div className="flex items-center justify-between pb-3 border-b border-slate-100">
+              <div className="flex items-center gap-2">
+                <Layers className="w-5 h-5 text-indigo-600" />
+                <span className="text-xs sm:text-sm font-extrabold text-slate-900 uppercase">
+                  PHIẾU TÔ ĐÁP ÁN • {answeredCount}/{questionsList.length} CÂU
+                </span>
+              </div>
+              <button
+                onClick={() => setShowAnswerSheet(false)}
+                className="p-1 rounded-lg text-slate-400 hover:text-slate-600 font-bold text-sm"
+              >
+                ✕ Đóng
+              </button>
+            </div>
 
-          <div className="grid grid-cols-5 sm:grid-cols-10 gap-2 max-h-48 overflow-y-auto p-1">
-            {questionsList.map((q, idx) => {
-              const isAns = !!userAnswers[q.id];
-              const isFlag = flaggedIds.includes(q.id);
-              const isCurr = idx === currentIndex;
+            <div className="grid grid-cols-4 sm:grid-cols-8 gap-2 max-h-72 overflow-y-auto p-1">
+              {questionsList.map((q, idx) => {
+                const isAns = !!userAnswers[q.id];
+                const isFlag = flaggedIds.includes(q.id);
+                const isCurr = idx === currentIndex;
 
-              let bubbleStyle = 'bg-slate-100 text-slate-700 hover:bg-slate-200';
-              if (isAns) bubbleStyle = 'bg-indigo-600 text-white font-bold';
-              if (isFlag) bubbleStyle += ' ring-2 ring-amber-500';
-              if (isCurr) bubbleStyle += ' ring-2 ring-indigo-900 font-black';
+                let bubbleStyle = 'bg-slate-100 text-slate-700 hover:bg-slate-200';
+                if (isAns) bubbleStyle = 'bg-indigo-600 text-white font-bold';
+                if (isFlag) bubbleStyle += ' ring-2 ring-amber-500';
+                if (isCurr) bubbleStyle += ' ring-2 ring-indigo-900 font-black';
 
-              return (
-                <button
-                  key={q.id}
-                  onClick={() => {
-                    setCurrentIndex(idx);
-                    setShowAnswerSheet(false);
-                  }}
-                  className={`p-2 rounded-xl text-xs transition-all flex flex-col items-center justify-center ${bubbleStyle}`}
-                >
-                  <span className="text-[10px] opacity-75">#{idx + 1}</span>
-                  <span className="font-extrabold">{userAnswers[q.id] || '-'}</span>
-                </button>
-              );
-            })}
+                return (
+                  <button
+                    key={q.id}
+                    onClick={() => {
+                      setCurrentIndex(idx);
+                      setShowAnswerSheet(false);
+                    }}
+                    className={`p-2.5 rounded-xl text-xs transition-all flex flex-col items-center justify-center min-h-[44px] ${bubbleStyle}`}
+                  >
+                    <span className="text-[10px] opacity-75">#{idx + 1}</span>
+                    <span className="font-extrabold">{userAnswers[q.id] || '-'}</span>
+                  </button>
+                );
+              })}
+            </div>
           </div>
         </div>
       )}
 
-      {/* Bottom Floating Question Palette */}
-      <div className="fixed bottom-0 left-0 right-0 z-30 bg-white/95 backdrop-blur-md border-t border-slate-200 py-2.5 px-4 shadow-lg">
-        <div className="max-w-7xl mx-auto flex items-center justify-between gap-4">
-          <div className="flex items-center gap-2 overflow-x-auto scrollbar-none py-1">
+      {/* Bottom Floating Question Palette with Mobile Safe Area */}
+      <div className="fixed bottom-0 left-0 right-0 z-30 bg-white/95 backdrop-blur-md border-t border-slate-200 py-2 sm:py-2.5 px-3 sm:px-4 shadow-lg pb-[calc(env(safe-area-inset-bottom,0px)+0.5rem)]">
+        <div className="max-w-7xl mx-auto flex items-center justify-between gap-2 sm:gap-4">
+          <div className="flex items-center gap-1.5 overflow-x-auto scrollbar-none py-0.5 touch-pan-x">
             {questionsList.map((q, idx) => {
               const isAnswered = !!userAnswers[q.id];
               const isFlag = flaggedIds.includes(q.id);
               const isCurrent = idx === currentIndex;
 
-              let btnStyle = 'bg-slate-100 text-slate-600 hover:bg-slate-200';
+              let btnStyle = 'bg-slate-100 text-slate-600 active:bg-slate-200';
               if (isCurrent) {
                 btnStyle = 'ring-2 ring-indigo-600 font-black';
               }
@@ -1003,13 +1071,20 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
                 <button
                   key={q.id}
                   onClick={() => setCurrentIndex(idx)}
-                  className={`w-8 h-8 rounded-lg text-xs font-bold shrink-0 transition-all ${btnStyle}`}
+                  className={`w-7 h-7 sm:w-8 sm:h-8 rounded-lg text-xs font-bold shrink-0 transition-all ${btnStyle}`}
                 >
                   {idx + 1}
                 </button>
               );
             })}
           </div>
+
+          <button
+            onClick={() => setShowAnswerSheet(true)}
+            className="sm:hidden px-2.5 py-1.5 bg-slate-100 rounded-lg text-[10px] font-bold text-slate-700 shrink-0"
+          >
+            Phiếu
+          </button>
 
           <div className="hidden sm:flex items-center gap-3 text-xs text-slate-500 shrink-0">
             <span className="flex items-center gap-1">
@@ -1027,39 +1102,39 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
 
       {/* Test Completed Modal */}
       {testCompleted && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/75 backdrop-blur-sm animate-fadeIn">
-          <div className="bg-white w-full max-w-2xl rounded-3xl shadow-2xl p-6 sm:p-8 text-center space-y-6 max-h-[90vh] overflow-y-auto">
-            <div className="w-16 h-16 rounded-2xl bg-indigo-100 text-indigo-600 flex items-center justify-center mx-auto shadow-md">
-              <Award className="w-8 h-8" />
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-slate-900/75 backdrop-blur-sm animate-fadeIn">
+          <div className="bg-white w-full max-w-2xl rounded-3xl shadow-2xl p-5 sm:p-8 text-center space-y-5 sm:space-y-6 max-h-[90vh] overflow-y-auto">
+            <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-indigo-100 text-indigo-600 flex items-center justify-center mx-auto shadow-md">
+              <Award className="w-7 h-7 sm:w-8 sm:h-8" />
             </div>
 
             <div>
-              <span className="text-xs font-black uppercase text-indigo-600 tracking-wider">
+              <span className="text-[10px] sm:text-xs font-black uppercase text-indigo-600 tracking-wider">
                 BẢNG BÁO CÁO ĐIỂM SỐ CHUẨN ETS
               </span>
-              <h3 className="text-3xl font-black text-slate-900 mt-1">
+              <h3 className="text-2xl sm:text-3xl font-black text-slate-900 mt-1">
                 {calculateScore().totalScore} / 990 Điểm
               </h3>
               <p className="text-xs text-slate-500 mt-1">
-                Đúng {calculateScore().correctCount} / {questionsList.length} câu • Thời gian làm bài: {Math.floor(timeSpent / 60)}p {timeSpent % 60}s
+                Đúng {calculateScore().correctCount} / {questionsList.length} câu • {Math.floor(timeSpent / 60)}p {timeSpent % 60}s
               </p>
             </div>
 
             {/* Score Split */}
-            <div className="grid grid-cols-2 gap-4 p-4 rounded-2xl bg-slate-50 border border-slate-200">
+            <div className="grid grid-cols-2 gap-3 sm:gap-4 p-3.5 sm:p-4 rounded-2xl bg-slate-50 border border-slate-200">
               <div>
-                <span className="text-xs text-slate-500 block font-medium">Listening Scaled (5-495)</span>
-                <span className="text-2xl font-black text-sky-700">{calculateScore().listeningScore}</span>
+                <span className="text-[11px] sm:text-xs text-slate-500 block font-medium">Listening Scaled</span>
+                <span className="text-xl sm:text-2xl font-black text-sky-700">{calculateScore().listeningScore}</span>
               </div>
               <div>
-                <span className="text-xs text-slate-500 block font-medium">Reading Scaled (5-495)</span>
-                <span className="text-2xl font-black text-emerald-700">{calculateScore().readingScore}</span>
+                <span className="text-[11px] sm:text-xs text-slate-500 block font-medium">Reading Scaled</span>
+                <span className="text-xl sm:text-2xl font-black text-emerald-700">{calculateScore().readingScore}</span>
               </div>
             </div>
 
             {/* Part by Part Performance Breakdown */}
             <div className="space-y-2 text-left">
-              <span className="text-[11px] font-bold uppercase text-slate-400 block">
+              <span className="text-[10px] sm:text-[11px] font-bold uppercase text-slate-400 block">
                 CHI TIẾT ĐỘ CHÍNH XÁC TỪNG PART
               </span>
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
@@ -1069,12 +1144,12 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
                   const pct = Math.round((b.correct / b.total) * 100);
 
                   return (
-                    <div key={p} className="p-2.5 rounded-xl bg-slate-50 border border-slate-200/80 text-xs">
+                    <div key={p} className="p-2 sm:p-2.5 rounded-xl bg-slate-50 border border-slate-200/80 text-xs">
                       <div className="flex items-center justify-between font-bold">
                         <span className="uppercase text-slate-700">{p}</span>
                         <span className={pct >= 70 ? 'text-emerald-600' : 'text-rose-600'}>{pct}%</span>
                       </div>
-                      <div className="text-[11px] text-slate-400">{b.correct}/{b.total} câu</div>
+                      <div className="text-[10px] sm:text-[11px] text-slate-400">{b.correct}/{b.total} câu</div>
                     </div>
                   );
                 })}
@@ -1082,17 +1157,17 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
             </div>
 
             <div className="p-3 bg-amber-50 border border-amber-200 rounded-xl text-xs text-amber-900 text-left">
-              💡 <strong>Nhận xét phòng thi:</strong> Tất cả các câu sai đã được lưu tự động vào <strong>Sổ Tay Câu Sai</strong> để bạn ôn luyện lại bất cứ lúc nào.
+              💡 <strong>Nhận xét:</strong> Tất cả các câu sai đã được lưu tự động vào <strong>Sổ Tay Câu Sai</strong> để bạn ôn luyện lại bất cứ lúc nào.
             </div>
 
-            <div className="flex flex-wrap items-center justify-center gap-3">
+            <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-3">
               <button
                 onClick={() => {
                   setTestCompleted(false);
                   setIsExamMode(false);
                   setCurrentIndex(0);
                 }}
-                className="px-5 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs rounded-xl transition-colors"
+                className="px-4 sm:px-5 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs rounded-xl transition-colors"
               >
                 Xem Lại Từng Câu
               </button>
@@ -1102,7 +1177,7 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
                   setTestCompleted(false);
                   setActiveTest(null);
                 }}
-                className="px-6 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs rounded-xl shadow-md transition-all"
+                className="px-5 sm:px-6 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs rounded-xl shadow-md transition-all"
               >
                 Về Sảnh Phòng Thi
               </button>

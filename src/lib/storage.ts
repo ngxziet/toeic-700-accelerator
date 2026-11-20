@@ -1,64 +1,19 @@
 import { UserProgress, VocabItem } from '../types/toeic';
 
-const STORAGE_KEY = 'toeic_vibe_user_progress_v2';
+const STORAGE_KEY = 'toeic_vibe_user_progress_v4';
 
 const defaultProgress: UserProgress = {
-  streak: 3,
-  lastActiveDate: new Date().toISOString().split('T')[0],
-  completedDays: [1, 2],
+  streak: 0,
+  lastActiveDate: '',
+  completedDays: [], // Starts clean at Day 1
   testedQuestions: {},
   flaggedQuestionIds: [],
-  errorNotebook: [
-    {
-      questionId: 'q-p2-01',
-      userSelected: 'A',
-      failedAt: Date.now() - 86400000,
-      notes: 'Bẫy câu hỏi WH- When không bao giờ trả lời bằng Yes. Phải chọn câu gián tiếp.'
-    },
-    {
-      questionId: 'q-p5-02',
-      userSelected: 'A',
-      failedAt: Date.now() - 43200000,
-      notes: 'Nhầm By và Until. By đi với deadline nộp báo cáo (submit by Friday).'
-    }
-  ],
-  masteredVocabIds: ['v-01', 'v-05'],
-  bookmarkedVocabIds: ['v-06', 'v-20'],
-  customVocabList: [
-    {
-      id: 'custom-1',
-      word: 'contingency plan',
-      phonetic: '/kənˈtɪn.dʒən.si plæn/',
-      partOfSpeech: 'phrase',
-      meaning: 'kế hoạch dự phòng (khi có sự cố bất ngờ)',
-      exampleSentence: 'The management devised a contingency plan in case the supplier went bankrupt.',
-      exampleTranslation: 'Ban quản lý đã xây dựng một kế hoạch dự phòng phòng trường hợp nhà cung ứng phá sản.',
-      toeicCollocation: 'devise a contingency plan / emergency contingency',
-      frequency: 'Từ Khóa Ghi Điểm 650+',
-      topic: 'Từ Vựng Tự Lưu',
-      isCustom: true,
-      createdAt: Date.now()
-    }
-  ],
-  vocabSRSStatus: {
-    'v-01': 'mastered',
-    'v-05': 'mastered',
-    'v-06': 'review',
-    'v-20': 'review'
-  },
-  testScores: [
-    {
-      testId: 'test-full-diagnostic-ets',
-      testTitle: 'ETS Format 2024 - Full Practice Test',
-      date: 'Hôm qua',
-      listeningScore: 335,
-      readingScore: 315,
-      totalScore: 650,
-      correctCount: 16,
-      totalCount: 22,
-      timeSpentSeconds: 1340
-    }
-  ]
+  errorNotebook: [],
+  masteredVocabIds: [],
+  bookmarkedVocabIds: [],
+  customVocabList: [],
+  vocabSRSStatus: {},
+  testScores: []
 };
 
 export const getStoredProgress = (): UserProgress => {
@@ -73,9 +28,12 @@ export const getStoredProgress = (): UserProgress => {
     return {
       ...defaultProgress,
       ...parsed,
+      completedDays: parsed.completedDays || [],
       bookmarkedVocabIds: parsed.bookmarkedVocabIds || [],
       customVocabList: parsed.customVocabList || [],
-      vocabSRSStatus: parsed.vocabSRSStatus || {}
+      vocabSRSStatus: parsed.vocabSRSStatus || {},
+      errorNotebook: parsed.errorNotebook || [],
+      testScores: parsed.testScores || []
     };
   } catch (err) {
     console.error('Failed reading user progress from local storage', err);
@@ -92,13 +50,20 @@ export const saveProgress = (progress: UserProgress): void => {
   }
 };
 
+export const resetAllProgress = (): UserProgress => {
+  if (typeof window !== 'undefined') {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(defaultProgress));
+  }
+  return defaultProgress;
+};
+
 export const markDayCompleted = (day: number): UserProgress => {
   const current = getStoredProgress();
   if (!current.completedDays.includes(day)) {
     current.completedDays.push(day);
     const today = new Date().toISOString().split('T')[0];
     if (current.lastActiveDate !== today) {
-      current.streak += 1;
+      current.streak = (current.streak || 0) + 1;
       current.lastActiveDate = today;
     }
     saveProgress(current);
@@ -146,6 +111,9 @@ export const removeErrorFromNotebook = (questionId: string): UserProgress => {
 
 export const toggleVocabMastered = (vocabId: string): UserProgress => {
   const current = getStoredProgress();
+  if (!current.masteredVocabIds) current.masteredVocabIds = [];
+  if (!current.vocabSRSStatus) current.vocabSRSStatus = {};
+
   if (current.masteredVocabIds.includes(vocabId)) {
     current.masteredVocabIds = current.masteredVocabIds.filter(id => id !== vocabId);
     current.vocabSRSStatus[vocabId] = 'learning';
@@ -173,6 +141,8 @@ export const toggleBookmarkedVocab = (vocabId: string): UserProgress => {
 export const setVocabSRSStatus = (vocabId: string, status: 'learning' | 'review' | 'mastered'): UserProgress => {
   const current = getStoredProgress();
   if (!current.vocabSRSStatus) current.vocabSRSStatus = {};
+  if (!current.masteredVocabIds) current.masteredVocabIds = [];
+
   current.vocabSRSStatus[vocabId] = status;
 
   if (status === 'mastered') {
@@ -194,6 +164,8 @@ export const addCustomVocab = (item: Omit<VocabItem, 'id' | 'isCustom' | 'create
     createdAt: Date.now()
   };
   if (!current.customVocabList) current.customVocabList = [];
+  if (!current.bookmarkedVocabIds) current.bookmarkedVocabIds = [];
+
   current.customVocabList.unshift(newItem);
   current.bookmarkedVocabIds.push(newItem.id);
   saveProgress(current);
@@ -205,8 +177,12 @@ export const deleteCustomVocab = (vocabId: string): UserProgress => {
   if (current.customVocabList) {
     current.customVocabList = current.customVocabList.filter(v => v.id !== vocabId);
   }
-  current.bookmarkedVocabIds = current.bookmarkedVocabIds.filter(id => id !== vocabId);
-  current.masteredVocabIds = current.masteredVocabIds.filter(id => id !== vocabId);
+  if (current.bookmarkedVocabIds) {
+    current.bookmarkedVocabIds = current.bookmarkedVocabIds.filter(id => id !== vocabId);
+  }
+  if (current.masteredVocabIds) {
+    current.masteredVocabIds = current.masteredVocabIds.filter(id => id !== vocabId);
+  }
   saveProgress(current);
   return current;
 };

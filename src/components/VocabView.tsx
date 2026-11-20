@@ -371,7 +371,7 @@ export const VocabView: React.FC<VocabViewProps> = ({
           {/* Card Outer */}
           <div 
             onClick={() => setIsFlipped(!isFlipped)}
-            className="relative w-full h-[400px] sm:h-[420px] rounded-3xl bg-white border border-slate-200 shadow-xl p-6 sm:p-8 flex flex-col justify-between cursor-pointer transition-all duration-300 hover:shadow-2xl hover:border-indigo-300 select-none"
+            className="relative w-full min-h-[360px] sm:min-h-[420px] rounded-3xl bg-white border border-slate-200 shadow-xl p-5 sm:p-8 flex flex-col justify-between cursor-pointer transition-all duration-300 hover:shadow-2xl hover:border-indigo-300 select-none"
           >
             {/* Top Bar of Card */}
             <div className="flex items-center justify-between">
@@ -424,7 +424,7 @@ export const VocabView: React.FC<VocabViewProps> = ({
             {!isFlipped ? (
               <div className="text-center space-y-4 my-auto">
                 <div>
-                  <h2 className="text-3xl sm:text-4xl font-black text-slate-900 tracking-tight">
+                  <h2 className="text-2xl sm:text-4xl font-black text-slate-900 tracking-tight break-words">
                     {currentWord?.word}
                   </h2>
                   <div className="flex items-center justify-center gap-2 mt-2">

@@ -21,13 +21,14 @@ import {
   deleteCustomVocab,
   setVocabSRSStatus,
   importUserDataJSON,
-  saveProgress 
+  saveProgress,
+  resetAllProgress
 } from '../lib/storage';
 
 export default function Home() {
   const [currentTab, setCurrentTab] = useState<string>('dashboard');
   const [userProgress, setUserProgress] = useState<UserProgress | null>(null);
-  const [selectedDayNumber, setSelectedDayNumber] = useState<number>(3);
+  const [selectedDayNumber, setSelectedDayNumber] = useState<number>(1);
   const [selectedTrickId, setSelectedTrickId] = useState<string | undefined>(undefined);
   const [drillQuestionIds, setDrillQuestionIds] = useState<string[] | undefined>(undefined);
   const [isTimerOpen, setIsTimerOpen] = useState<boolean>(false);
@@ -36,7 +37,9 @@ export default function Home() {
   useEffect(() => {
     const progress = getStoredProgress();
     setUserProgress(progress);
-    const nextDay = progress.completedDays.length + 1 <= 40 ? progress.completedDays.length + 1 : 40;
+    const nextDay = progress.completedDays && progress.completedDays.length > 0 
+      ? Math.min(40, progress.completedDays.length + 1)
+      : 1;
     setSelectedDayNumber(nextDay);
   }, []);
 
@@ -55,6 +58,12 @@ export default function Home() {
   const handleMarkDayDone = (day: number) => {
     const updated = markDayCompleted(day);
     setUserProgress({ ...updated });
+  };
+
+  const handleResetProgress = () => {
+    const clean = resetAllProgress();
+    setUserProgress({ ...clean });
+    setSelectedDayNumber(1);
   };
 
   const handleRecordAnswer = (
@@ -114,6 +123,7 @@ export default function Home() {
     timeSpentSeconds: number;
   }) => {
     const current = { ...userProgress };
+    if (!current.testScores) current.testScores = [];
     current.testScores.unshift(scoreData);
     saveProgress(current);
     setUserProgress(current);
@@ -151,7 +161,7 @@ export default function Home() {
       />
 
       {/* Main Body Content */}
-      <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-6 sm:pt-8">
+      <main className="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 lg:px-8 pt-4 sm:pt-8">
         {currentTab === 'dashboard' && (
           <Dashboard
             userProgress={userProgress}
@@ -161,6 +171,7 @@ export default function Home() {
               setCurrentTab('roadmap');
             }}
             onOpenTimer={() => setIsTimerOpen(true)}
+            onResetProgress={handleResetProgress}
           />
         )}
 
@@ -223,15 +234,15 @@ export default function Home() {
       />
 
       {/* Footer */}
-      <footer className="bg-white border-t border-slate-200 mt-auto py-8">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+      <footer className="bg-white border-t border-slate-200 mt-auto py-6 sm:py-8 pb-safe">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500 text-center sm:text-left">
           <div className="flex items-center gap-2">
             <span className="font-extrabold text-indigo-600">TOEIC VIBE 700+</span>
             <span>•</span>
             <span>Chiến Thuật 80/20 &amp; Mẹo Bẫy ETS</span>
           </div>
           <div>
-            Kỷ luật 1 - 1.5h/ngày trong 40 ngày • Tối ưu hóa điểm số nhanh nhất • Lưu trữ dữ liệu mọi lúc mọi nơi
+            Kỷ luật 1 - 1.5h/ngày trong 40 ngày • Tối ưu hóa điểm số nhanh nhất
           </div>
         </div>
       </footer>
