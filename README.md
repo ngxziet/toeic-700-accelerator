@@ -1,45 +1,35 @@
 # TOEIC VIBE 700+ | Accelerator (Aim 600 - 700 TOEIC)
 
-Web ứng dụng học và luyện thi TOEIC cấp tốc nhắm thẳng mục tiêu **600 - 700 điểm (Listening & Reading)** trong **30 - 45 ngày** (1 - 1.5 giờ / ngày).
+Web ứng dụng học và luyện thi TOEIC cấp tốc nhắm thẳng mục tiêu **600 - 700 điểm (Listening & Reading)** trong **40 ngày** (1 - 1.5 giờ / ngày).
 
 Được xây dựng dựa trên nguyên lý **Pareto 80/20**:
-- **Tập trung cao độ vào các dạng câu hỏi có tần suất xuất hiện dày đặc nhất** trong đề thi thật của ETS & Study4.
-- Đi từ trình độ **nền tảng sẵn có (Intermediate) lên nâng cao (Advanced)**, lược bỏ các kiến thức vỡ lòng không cần thiết.
-- Tích hợp kho **Mẹo thực chiến (Tricks) bách phát bách trúng tỉ lệ >90%** (Mẹo bẫy *Being + V3*, mẹo đáp án gián tiếp Part 2, mẹo 5s từ loại Part 5, mẹo bắt Paraphrase Part 3 & 4, mẹo quét từ khóa Part 7).
-- Hệ thống **Sổ tay câu sai (Error Notebook)** tự động lưu vết các câu trả lời sai để rèn luyện lại cho đến khi đạt độ chính xác 100%.
-- Phòng tập trung **Focus Timer (Pomodoro)** căn chuẩn 45m / 60m / 75m / 90m mỗi ngày.
+- **Khởi đầu chuẩn xác từ Ngày 1 (Day 1)**: Người dùng mới bắt đầu với 0 ngày hoàn thành, chuỗi học 0 ngày, sạch sẽ để tự mình chinh phục từng bước.
+- **Tối ưu hóa đa khung hình & thiết bị di động (Mobile-First)**:
+  - Header & Navbar thu gọn, hỗ trợ vùng an toàn tai thỏ (*Safe Area Insets*).
+  - Phòng thi Part 6 & 7 có nút chuyển thông minh giữa *[ 📄 Đọc Đề Bài ]* và *[ ✍️ Làm Câu Hỏi ]*, không lo phải cuộn trang lên xuống liên tục trên màn hình điện thoại.
+  - Phiếu tô trắc nghiệm (Answer Sheet) dạng drawer trượt tiện lợi.
+  - Lộ trình 40 ngày hiển thị ngay nhiệm vụ Ngày hiện tại trên điện thoại, không cần cuộn qua danh sách 40 ngày.
+  - Flashcard từ vựng co giãn chiều cao linh hoạt, chữ không bị tràn trên màn hình nhỏ.
 
 ---
 
-## 🚀 Các Tính Năng Hoàn Chỉnh Vừa Được Cập Nhật
+## 🚀 Tính Năng Hoàn Chỉnh
 
-1. **Phòng Thi Mô Phỏng & Luyện Đầy Đủ 7 Part (Part 1 -> Part 7)**:
-   - **Part 1**: Tranh ảnh miêu tả hành động & đồ vật tĩnh (Bẫy Being + V3).
-   - **Part 2**: Hỏi & Đáp nhanh (WH-, Yes/No, câu hỏi đuôi, câu trần thuật).
-   - **Part 3**: Hội thoại ngắn (bắt cặp từ đồng nghĩa Paraphrase).
-   - **Part 4**: Bài nói ngắn / Thông báo loa sân bay & tin nhắn thoại.
-   - **Part 5**: Ngữ pháp 5 giây, từ loại, liên từ, câu giả định subjunctive.
-   - **Part 6**: Điền đoạn văn hoàn chỉnh (từ vựng, thì, câu văn).
-   - **Part 7**: Đọc hiểu đoạn đơn & đoạn đôi (Double Passage) bắt cầu Cross-reference.
-
-2. **Giao Diện Thi Chuẩn Study4 / ETS**:
-   - Trình phát Audio bản xứ (Native TTS Engine) hỗ trợ chỉnh tốc độ 0.8x, 1.0x, 1.2x.
-   - Phiếu tô trắc nghiệm (Answer Sheet) trực quan, đổi màu theo trạng thái câu.
-   - Chế độ chia đôi màn hình (Dual-Pane) cho Part 6 & 7 kèm **Bút Dạ Quang Highlight**.
-   - Bảng quy đổi điểm ETS chính thức (thang 10 - 990).
-
-3. **Card Từ Vựng Phổ Biến & Kho Lưu Trữ Mọi Lúc Mọi Nơi**:
-   - Lật thẻ Flashcard 3D sinh động, phát âm tiếng Anh chuẩn.
-   - Tự động phát âm (Auto-Pronounce) khi chuyển thẻ.
-   - Nút **"+ Thêm Từ Mới Của Bạn"**: Cho phép người dùng nhập từ vựng mới khi đang giải đề thi hoặc đọc báo, tự động lưu offline vào trình duyệt.
-   - Hệ thống lặp lại ngắt quãng (SRS): Đánh dấu sao (Bookmarked), Cần ôn gấp (Review), Đã thành thục (Mastered).
-   - **Sao lưu & Đồng bộ (JSON Export / Import)**: 1-Click sao chép dữ liệu sao lưu để chuyển đổi linh hoạt giữa điện thoại và máy tính.
+1. **Lộ Trình 40 Ngày (Bắt đầu từ Day 1)**:
+   - Day 1: Part 5 Mẹo 5 giây nhìn 4 đáp án phân biệt từ loại & 15 collocations tuyển dụng.
+   - Quản lý tiến độ chính xác, hỗ trợ nút "Đặt Lại Tiến Độ" bất cứ lúc nào.
+2. **Phòng Thi ETS & Luyện Đầy Đủ 7 Part (Part 1 -> Part 7)**:
+   - Đầy đủ bài nghe, tranh ảnh, đoạn văn, câu hỏi đôi/ba.
+   - Chấm điểm scaled ETS 10 - 990.
+3. **Card Từ Vựng & Lưu Trữ Mọi Lúc Mọi Nơi**:
+   - Thêm từ mới tự do, lưu offline vào trình duyệt.
+   - Sao lưu & đồng bộ JSON giữa các máy.
+4. **Kho Mẹo Thực Chiến Tỉ Lệ >90%**:
+   - Mẹo bẫy Being + V3, Đáp án gián tiếp Part 2, Paraphrase, Liên từ vs Giới từ.
 
 ---
 
 ## 🛠️ Công Nghệ
 
 - **Framework**: Next.js 14 (App Router)
-- **Language**: TypeScript
-- **Styling**: Tailwind CSS & Lucide Icons
 - **Deployment**: Vercel Production
