@@ -9,13 +9,18 @@ import { PracticeView } from '../components/PracticeView';
 import { WrongNotebookView } from '../components/WrongNotebookView';
 import { VocabView } from '../components/VocabView';
 import { FocusTimerModal } from '../components/FocusTimerModal';
-import { UserProgress, ToeicPart } from '../types/toeic';
+import { UserProgress, ToeicPart, VocabItem } from '../types/toeic';
 import { 
   getStoredProgress, 
   markDayCompleted, 
   recordQuestionAnswer, 
   removeErrorFromNotebook, 
   toggleVocabMastered, 
+  toggleBookmarkedVocab,
+  addCustomVocab,
+  deleteCustomVocab,
+  setVocabSRSStatus,
+  importUserDataJSON,
   saveProgress 
 } from '../lib/storage';
 
@@ -31,7 +36,6 @@ export default function Home() {
   useEffect(() => {
     const progress = getStoredProgress();
     setUserProgress(progress);
-    // Default selected day to current progress
     const nextDay = progress.completedDays.length + 1 <= 40 ? progress.completedDays.length + 1 : 40;
     setSelectedDayNumber(nextDay);
   }, []);
@@ -70,6 +74,31 @@ export default function Home() {
 
   const handleToggleVocab = (vocabId: string) => {
     const updated = toggleVocabMastered(vocabId);
+    setUserProgress({ ...updated });
+  };
+
+  const handleToggleBookmark = (vocabId: string) => {
+    const updated = toggleBookmarkedVocab(vocabId);
+    setUserProgress({ ...updated });
+  };
+
+  const handleAddCustomVocab = (item: Omit<VocabItem, 'id' | 'isCustom' | 'createdAt'>) => {
+    const updated = addCustomVocab(item);
+    setUserProgress({ ...updated });
+  };
+
+  const handleDeleteCustomVocab = (vocabId: string) => {
+    const updated = deleteCustomVocab(vocabId);
+    setUserProgress({ ...updated });
+  };
+
+  const handleSetSRSStatus = (vocabId: string, status: 'learning' | 'review' | 'mastered') => {
+    const updated = setVocabSRSStatus(vocabId, status);
+    setUserProgress({ ...updated });
+  };
+
+  const handleImportBackup = (jsonStr: string) => {
+    const updated = importUserDataJSON(jsonStr);
     setUserProgress({ ...updated });
   };
 
@@ -112,7 +141,6 @@ export default function Home() {
       <Navbar
         currentTab={currentTab}
         setCurrentTab={(tab) => {
-          // Reset custom drill filters when user explicitly clicks nav tab
           if (tab === 'practice') {
             setDrillQuestionIds(undefined);
           }
@@ -176,6 +204,11 @@ export default function Home() {
           <VocabView
             userProgress={userProgress}
             onToggleMastered={handleToggleVocab}
+            onToggleBookmark={handleToggleBookmark}
+            onAddCustomVocab={handleAddCustomVocab}
+            onDeleteCustomVocab={handleDeleteCustomVocab}
+            onSetSRSStatus={handleSetSRSStatus}
+            onImportBackup={handleImportBackup}
           />
         )}
       </main>
@@ -198,7 +231,7 @@ export default function Home() {
             <span>Chiến Thuật 80/20 &amp; Mẹo Bẫy ETS</span>
           </div>
           <div>
-            Kỷ luật 1 - 1.5h/ngày trong 40 ngày • Tối ưu hóa điểm số nhanh nhất
+            Kỷ luật 1 - 1.5h/ngày trong 40 ngày • Tối ưu hóa điểm số nhanh nhất • Lưu trữ dữ liệu mọi lúc mọi nơi
           </div>
         </div>
       </footer>

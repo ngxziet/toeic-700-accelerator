@@ -5,6 +5,7 @@ import {
   Play, 
   Pause, 
   Volume2, 
+  VolumeX, 
   RotateCcw, 
   Flag, 
   CheckCircle2, 
@@ -20,7 +21,14 @@ import {
   Highlighter, 
   FileText,
   BookmarkCheck,
-  Check
+  Check,
+  Zap,
+  BookOpen,
+  Filter,
+  Eye,
+  Sliders,
+  ChevronRight,
+  ShieldAlert
 } from 'lucide-react';
 import confetti from 'canvas-confetti';
 import { Question, ExamTest, UserProgress, ToeicPart } from '../types/toeic';
@@ -45,6 +53,58 @@ interface PracticeViewProps {
   initialPart?: ToeicPart | 'all';
 }
 
+const PART_INFO_MAP: Record<ToeicPart, { name: string; section: 'Listening' | 'Reading'; desc: string; count: string; tips: string }> = {
+  part1: {
+    name: 'Part 1: Photographs',
+    section: 'Listening',
+    desc: 'Tranh miêu tả đồ vật và con người',
+    count: '6 câu thi thật',
+    tips: 'Loại ngay câu có "being + V3" nếu tranh không có người. Tránh bẫy từ phát âm na ná.'
+  },
+  part2: {
+    name: 'Part 2: Question - Response',
+    section: 'Listening',
+    desc: 'Hỏi & Đáp nhanh phản xạ tức thì',
+    count: '25 câu thi thật',
+    tips: 'Hỏi WH- tuyệt đối không chọn Yes/No. Đáp án gián tiếp "I don\'t know / Let me check" trúng 95%.'
+  },
+  part3: {
+    name: 'Part 3: Short Conversations',
+    section: 'Listening',
+    desc: 'Hội thoại ngắn giữa 2-3 người',
+    count: '39 câu thi thật',
+    tips: 'Bắt buộc đọc trước 3 câu hỏi trước khi audio phát. Bắt cặp từ đồng nghĩa Paraphrase.'
+  },
+  part4: {
+    name: 'Part 4: Short Talks',
+    section: 'Listening',
+    desc: 'Bài nói chuyện đơn, thông báo loa, tin nhắn',
+    count: '30 câu thi thật',
+    tips: 'Xác định nơi phát thông báo ở 2 câu đầu. Câu hỏi "do next" thường ở câu cuối.'
+  },
+  part5: {
+    name: 'Part 5: Incomplete Sentences',
+    section: 'Reading',
+    desc: 'Điền từ vào câu đơn (Ngữ pháp & Từ vựng)',
+    count: '30 câu thi thật',
+    tips: 'Mẹo 5 giây: Nhìn 4 đáp án phân biệt Từ loại vs Từ vựng. Phân biệt Although vs Despite.'
+  },
+  part6: {
+    name: 'Part 6: Text Completion',
+    section: 'Reading',
+    desc: 'Điền từ và câu vào đoạn văn bản',
+    count: '16 câu thi thật',
+    tips: 'Đọc câu trước và sau để chọn liên từ logic. Câu điền cả câu văn cần bám sát ngữ cảnh toàn bài.'
+  },
+  part7: {
+    name: 'Part 7: Reading Comprehension',
+    section: 'Reading',
+    desc: 'Đọc hiểu đoạn đơn, đoạn đôi & đoạn ba',
+    count: '54 câu thi thật',
+    tips: 'Kỷ luật thời gian: 54 phút cho 54 câu. Đoạn đôi/ba luôn có câu bắt cầu Cross-reference giữa 2 bài.'
+  }
+};
+
 export const PracticeView: React.FC<PracticeViewProps> = ({
   userProgress,
   onRecordAnswer,
@@ -52,13 +112,17 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
   filterQuestionIds,
   initialPart = 'all',
 }) => {
-  // Test selection states
-  const [activeTest, setActiveTest] = useState<ExamTest | null>(null);
-  const [selectedPartFilter, setSelectedPartFilter] = useState<ToeicPart | 'all'>(initialPart);
-  const [isExamMode, setIsExamMode] = useState<boolean>(false); // Immediate feedback vs Submit at end
-  const [currentIndex, setCurrentIndex] = useState<number>(0);
+  // Main view mode: 'exam-room' | 'part-drill' | 'trap-drill'
+  const [activeTabMode, setActiveTabMode] = useState<'exam-room' | 'part-drill' | 'trap-drill'>('exam-room');
 
   // In-session test state
+  const [activeTest, setActiveTest] = useState<ExamTest | null>(null);
+  const [selectedPartFilter, setSelectedPartFilter] = useState<ToeicPart | 'all'>(initialPart);
+  const [selectedScoreFilter, setSelectedScoreFilter] = useState<number | 'all'>('all');
+  const [selectedTrapFilter, setSelectedTrapFilter] = useState<string>('all');
+  const [isExamMode, setIsExamMode] = useState<boolean>(true); // Immediate feedback vs Submit at end
+  const [currentIndex, setCurrentIndex] = useState<number>(0);
+
   const [userAnswers, setUserAnswers] = useState<Record<string, 'A' | 'B' | 'C' | 'D'>>({});
   const [flaggedIds, setFlaggedIds] = useState<string[]>([]);
   const [revealedExplanations, setRevealedExplanations] = useState<Record<string, boolean>>({});
@@ -67,8 +131,10 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
   const [audioSpeed, setAudioSpeed] = useState<number>(1.0);
   const [isPlayingAudio, setIsPlayingAudio] = useState<boolean>(false);
   const [showScript, setShowScript] = useState<boolean>(false);
+  const [showDirections, setShowDirections] = useState<boolean>(false);
+  const [showAnswerSheet, setShowAnswerSheet] = useState<boolean>(false);
 
-  // Highlight state for reading passages
+  // Reading Text highlighter state
   const [highlightActive, setHighlightActive] = useState<boolean>(false);
 
   // Determine active questions set
@@ -76,14 +142,21 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
     if (activeTest) {
       return activeTest.questions;
     }
+    let list = PRACTICE_QUESTIONS;
     if (filterQuestionIds && filterQuestionIds.length > 0) {
-      return PRACTICE_QUESTIONS.filter(q => filterQuestionIds.includes(q.id));
+      list = list.filter(q => filterQuestionIds.includes(q.id));
     }
     if (selectedPartFilter !== 'all') {
-      return PRACTICE_QUESTIONS.filter(q => q.part === selectedPartFilter);
+      list = list.filter(q => q.part === selectedPartFilter);
     }
-    return PRACTICE_QUESTIONS;
-  }, [activeTest, filterQuestionIds, selectedPartFilter]);
+    if (selectedScoreFilter !== 'all') {
+      list = list.filter(q => q.targetScoreLevel === selectedScoreFilter);
+    }
+    if (selectedTrapFilter !== 'all') {
+      list = list.filter(q => q.trapType?.toLowerCase().includes(selectedTrapFilter.toLowerCase()));
+    }
+    return list;
+  }, [activeTest, filterQuestionIds, selectedPartFilter, selectedScoreFilter, selectedTrapFilter]);
 
   const currentQ: Question = questionsList[currentIndex] || questionsList[0];
 
@@ -98,7 +171,7 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
     return () => clearInterval(timer);
   }, [activeTest, testCompleted]);
 
-  // Handle Audio speech synthesis
+  // Audio synthesis player
   const handlePlayAudio = () => {
     if (isPlayingAudio) {
       AudioService.stop();
@@ -106,7 +179,7 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
       return;
     }
 
-    const scriptToPlay = currentQ.audioScript || currentQ.prompt || '';
+    const scriptToPlay = currentQ?.audioScript || currentQ?.prompt || '';
     if (!scriptToPlay) return;
 
     setIsPlayingAudio(true);
@@ -146,19 +219,32 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
     let listeningTotal = 0;
     let readingTotal = 0;
 
+    const partBreakdown: Record<ToeicPart, { correct: number; total: number }> = {
+      part1: { correct: 0, total: 0 },
+      part2: { correct: 0, total: 0 },
+      part3: { correct: 0, total: 0 },
+      part4: { correct: 0, total: 0 },
+      part5: { correct: 0, total: 0 },
+      part6: { correct: 0, total: 0 },
+      part7: { correct: 0, total: 0 },
+    };
+
     questionsList.forEach(q => {
       const isListening = ['part1', 'part2', 'part3', 'part4'].includes(q.part);
       if (isListening) listeningTotal++;
       else readingTotal++;
 
+      partBreakdown[q.part].total++;
+
       if (userAnswers[q.id] === q.correctAnswer) {
         if (isListening) listeningCorrect++;
         else readingCorrect++;
+        partBreakdown[q.part].correct++;
       }
     });
 
-    const lScaled = listeningTotal > 0 ? Math.round((listeningCorrect / listeningTotal) * 495) : 350;
-    const rScaled = readingTotal > 0 ? Math.round((readingCorrect / readingTotal) * 495) : 340;
+    const lScaled = listeningTotal > 0 ? Math.round((listeningCorrect / listeningTotal) * 495) : 340;
+    const rScaled = readingTotal > 0 ? Math.round((readingCorrect / readingTotal) * 495) : 320;
     const totalScaled = Math.min(990, Math.max(10, lScaled + rScaled));
 
     return {
@@ -167,6 +253,7 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
       totalScore: totalScaled,
       correctCount: listeningCorrect + readingCorrect,
       totalCount: questionsList.length,
+      partBreakdown
     };
   };
 
@@ -177,7 +264,7 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
 
     const scores = calculateScore();
     confetti({
-      particleCount: 130,
+      particleCount: 140,
       spread: 90,
       origin: { y: 0.5 }
     });
@@ -195,153 +282,312 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
     });
   };
 
-  // If no test started and not in drill mode, show Test Selector
+  // Launch a Part drill directly
+  const startPartDrill = (part: ToeicPart, mode: 'exam' | 'instant') => {
+    const partQuestions = PRACTICE_QUESTIONS.filter(q => q.part === part);
+    setActiveTest({
+      id: `drill-${part}`,
+      title: `${PART_INFO_MAP[part].name} (${partQuestions.length} Câu Trọng Tâm)`,
+      description: PART_INFO_MAP[part].desc,
+      source: 'Study4 Targeted Drill',
+      totalQuestions: partQuestions.length,
+      durationMinutes: Math.max(5, Math.round(partQuestions.length * 1.2)),
+      partsIncluded: [part],
+      questions: partQuestions
+    });
+    setIsExamMode(mode === 'exam');
+    setCurrentIndex(0);
+    setUserAnswers({});
+    setTestCompleted(false);
+    setTimeSpent(0);
+  };
+
+  // ==========================================
+  // --- HOME / LOBBY SELECTION VIEW ----------
+  // ==========================================
   if (!activeTest && (!filterQuestionIds || filterQuestionIds.length === 0)) {
     return (
       <div className="space-y-8 pb-16">
-        <div>
-          <div className="flex items-center gap-2 mb-1">
-            <span className="px-2.5 py-0.5 text-xs font-bold bg-indigo-100 text-indigo-700 rounded-md">
-              PHÒNG THI &amp; LUYỆN TẬP
-            </span>
-            <span className="text-xs text-slate-500 font-medium">Format chuẩn Study4 &amp; ETS 2024</span>
+        {/* Lobby Header */}
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div>
+            <div className="flex items-center gap-2 mb-1">
+              <span className="px-2.5 py-0.5 text-xs font-bold bg-indigo-100 text-indigo-700 rounded-md">
+                TRUNG TÂM LUYỆN ĐỀ &amp; PHÒNG THI MÔ PHỎNG
+              </span>
+              <span className="text-xs text-slate-500 font-medium">Format chuẩn Study4 &amp; ETS 2024</span>
+            </div>
+            <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900">
+              Phòng Thi Đầy Đủ 7 Part &amp; Bộ Đề Bấm Giờ Chuẩn Hóa
+            </h1>
+            <p className="text-xs sm:text-sm text-slate-500 mt-1">
+              Mô phỏng 100% không gian thi thật: Audio bản xứ, phiếu tô đáp án trắc nghiệm, bài đọc chia đôi màn hình có bút highlight và chấm điểm quy đổi thang 10-990.
+            </p>
           </div>
-          <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900">
-            Luyện Đề Bấm Giờ &amp; Bộ Câu Hỏi Tần Suất 80/20
-          </h1>
-          <p className="text-xs sm:text-sm text-slate-500 mt-1">
-            Mô phỏng chân thực áp lực phòng thi, audio chuẩn giọng người bản xứ, giải thích bẫy cặn kẽ và quy đổi điểm 10-990.
-          </p>
+
+          {/* Mode Tabs */}
+          <div className="flex items-center gap-1 p-1 bg-white border border-slate-200 rounded-2xl shadow-sm self-start md:self-auto">
+            <button
+              onClick={() => setActiveTabMode('exam-room')}
+              className={`px-3.5 py-2 text-xs font-bold rounded-xl transition-all flex items-center gap-1.5 ${
+                activeTabMode === 'exam-room' ? 'bg-indigo-600 text-white shadow-sm' : 'text-slate-600 hover:bg-slate-100'
+              }`}
+            >
+              <Award className="w-4 h-4" />
+              <span>Phòng Thi ETS</span>
+            </button>
+
+            <button
+              onClick={() => setActiveTabMode('part-drill')}
+              className={`px-3.5 py-2 text-xs font-bold rounded-xl transition-all flex items-center gap-1.5 ${
+                activeTabMode === 'part-drill' ? 'bg-indigo-600 text-white shadow-sm' : 'text-slate-600 hover:bg-slate-100'
+              }`}
+            >
+              <Layers className="w-4 h-4" />
+              <span>Luyện 7 Part</span>
+            </button>
+
+            <button
+              onClick={() => setActiveTabMode('trap-drill')}
+              className={`px-3.5 py-2 text-xs font-bold rounded-xl transition-all flex items-center gap-1.5 ${
+                activeTabMode === 'trap-drill' ? 'bg-indigo-600 text-white shadow-sm' : 'text-slate-600 hover:bg-slate-100'
+              }`}
+            >
+              <Zap className="w-4 h-4" />
+              <span>Săn Bẫy 80/20</span>
+            </button>
+          </div>
         </div>
 
-        {/* Featured Mock Tests */}
-        <div className="space-y-4">
-          <h3 className="text-base font-bold text-slate-900 flex items-center gap-2">
-            <Award className="w-5 h-5 text-indigo-600" />
-            <span>Đề Thi Thử Mô Phỏng Chuẩn ETS</span>
-          </h3>
+        {/* TAB 1: PHÒNG THI ETS MÔ PHỎNG */}
+        {activeTabMode === 'exam-room' && (
+          <div className="space-y-6">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+              {MOCK_TESTS.map((test) => (
+                <div 
+                  key={test.id}
+                  className="bg-white rounded-3xl border border-slate-200 shadow-sm p-6 sm:p-7 flex flex-col justify-between card-hover relative overflow-hidden"
+                >
+                  <div className="space-y-3">
+                    <div className="flex items-center justify-between">
+                      <span className="px-2.5 py-0.5 text-[10px] font-black uppercase bg-indigo-50 text-indigo-700 rounded-md border border-indigo-100">
+                        {test.source}
+                      </span>
+                      <span className="text-xs text-slate-400 font-bold flex items-center gap-1">
+                        <Clock className="w-3.5 h-3.5" />
+                        {test.durationMinutes} phút
+                      </span>
+                    </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-            {MOCK_TESTS.map((test) => (
-              <div 
-                key={test.id}
-                className="bg-white rounded-3xl border border-slate-200 shadow-sm p-6 flex flex-col justify-between card-hover"
-              >
-                <div>
-                  <div className="flex items-center justify-between mb-3">
-                    <span className="px-2.5 py-0.5 text-[10px] font-bold bg-indigo-50 text-indigo-700 rounded-md border border-indigo-100">
-                      {test.source}
-                    </span>
-                    <span className="text-xs text-slate-400 font-medium flex items-center gap-1">
-                      <Clock className="w-3.5 h-3.5" />
-                      {test.durationMinutes} phút
-                    </span>
+                    <h3 className="font-extrabold text-base sm:text-lg text-slate-900 leading-snug">
+                      {test.title}
+                    </h3>
+
+                    <p className="text-xs text-slate-500 leading-relaxed">
+                      {test.description}
+                    </p>
+
+                    <div className="flex flex-wrap gap-1.5 pt-1">
+                      {test.partsIncluded.map(p => (
+                        <span key={p} className="px-2 py-0.5 text-[10px] font-bold bg-slate-100 text-slate-700 rounded">
+                          {p.toUpperCase()}
+                        </span>
+                      ))}
+                    </div>
                   </div>
 
-                  <h4 className="font-extrabold text-base text-slate-900 mb-2">
-                    {test.title}
-                  </h4>
+                  <div className="pt-6 border-t border-slate-100 mt-6 flex items-center gap-2">
+                    <button
+                      onClick={() => {
+                        setActiveTest(test);
+                        setIsExamMode(true);
+                        setCurrentIndex(0);
+                        setUserAnswers({});
+                        setTestCompleted(false);
+                        setTimeSpent(0);
+                      }}
+                      className="flex-1 py-3 bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs rounded-xl shadow-md transition-all text-center flex items-center justify-center gap-1.5"
+                    >
+                      <Award className="w-4 h-4" />
+                      <span>Vào Thi Thử Bấm Giờ</span>
+                    </button>
 
-                  <p className="text-xs text-slate-500 leading-relaxed mb-4">
-                    {test.description}
-                  </p>
-
-                  <div className="flex flex-wrap gap-1 mb-4">
-                    {test.partsIncluded.map(p => (
-                      <span key={p} className="px-2 py-0.5 text-[10px] font-bold bg-slate-100 text-slate-600 rounded">
-                        {p.toUpperCase()}
-                      </span>
-                    ))}
+                    <button
+                      onClick={() => {
+                        setActiveTest(test);
+                        setIsExamMode(false);
+                        setCurrentIndex(0);
+                        setUserAnswers({});
+                        setTestCompleted(false);
+                        setTimeSpent(0);
+                      }}
+                      className="px-3.5 py-3 bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-xs rounded-xl transition-all"
+                      title="Luyện tập xem đáp án ngay"
+                    >
+                      <Eye className="w-4 h-4" />
+                    </button>
                   </div>
                 </div>
+              ))}
+            </div>
 
-                <div className="pt-4 border-t border-slate-100 flex items-center gap-2">
-                  <button
-                    onClick={() => {
-                      setActiveTest(test);
-                      setIsExamMode(true);
-                      setCurrentIndex(0);
-                      setUserAnswers({});
-                      setTestCompleted(false);
-                      setTimeSpent(0);
-                    }}
-                    className="flex-1 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs rounded-xl shadow-md transition-all text-center"
+            {/* Exam Room Instructions Card */}
+            <div className="p-6 bg-gradient-to-r from-indigo-50 to-sky-50 rounded-3xl border border-indigo-100 flex flex-col md:flex-row items-center justify-between gap-4">
+              <div className="space-y-1">
+                <span className="text-xs font-bold text-indigo-700 uppercase tracking-wide">Quy chế phòng thi mô phỏng</span>
+                <h4 className="font-extrabold text-base text-slate-900">Chiến thuật phân bổ thời gian đạt 650-700+</h4>
+                <p className="text-xs text-slate-600 max-w-2xl leading-relaxed">
+                  Listening (45 phút liên tục, không quay lại) • Reading (75 phút: Part 5 10p, Part 6 8p, Part 7 54p). Không bao giờ kẹt quá 90 giây ở một câu đọc hiểu.
+                </p>
+              </div>
+
+              <div className="flex items-center gap-3 shrink-0">
+                <div className="text-center px-4 py-2 bg-white rounded-xl border border-indigo-100 shadow-sm">
+                  <span className="text-[10px] text-slate-400 block font-semibold">Listening Scaled</span>
+                  <span className="text-sm font-black text-sky-600">5 - 495</span>
+                </div>
+                <div className="text-center px-4 py-2 bg-white rounded-xl border border-indigo-100 shadow-sm">
+                  <span className="text-[10px] text-slate-400 block font-semibold">Reading Scaled</span>
+                  <span className="text-sm font-black text-emerald-600">5 - 495</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* TAB 2: LUYỆN TẬP CHUYÊN SÂU TỪNG PART (ĐẦY ĐỦ 7 PART) */}
+        {activeTabMode === 'part-drill' && (
+          <div className="space-y-6">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+              {(Object.keys(PART_INFO_MAP) as ToeicPart[]).map((part) => {
+                const info = PART_INFO_MAP[part];
+                const count = PRACTICE_QUESTIONS.filter(q => q.part === part).length;
+                const isListening = info.section === 'Listening';
+
+                return (
+                  <div 
+                    key={part}
+                    className="bg-white rounded-3xl border border-slate-200 shadow-sm p-6 flex flex-col justify-between card-hover"
                   >
-                    Thi Thử Tính Điểm
-                  </button>
+                    <div className="space-y-3">
+                      <div className="flex items-center justify-between">
+                        <span className={`px-2.5 py-0.5 text-[10px] font-black uppercase rounded-md ${
+                          isListening ? 'bg-sky-100 text-sky-700' : 'bg-emerald-100 text-emerald-700'
+                        }`}>
+                          {info.section}
+                        </span>
+                        <span className="text-xs font-bold text-slate-400">
+                          {info.count}
+                        </span>
+                      </div>
 
-                  <button
+                      <h3 className="font-extrabold text-base text-slate-900">
+                        {info.name}
+                      </h3>
+
+                      <p className="text-xs text-slate-500">
+                        {info.desc}
+                      </p>
+
+                      <div className="p-3 bg-slate-50 rounded-xl border border-slate-100 text-[11px] text-slate-600 leading-relaxed">
+                        <strong className="text-indigo-600">💡 Mẹo cốt lõi:</strong> {info.tips}
+                      </div>
+                    </div>
+
+                    <div className="pt-5 border-t border-slate-100 mt-5 flex items-center gap-2">
+                      <button
+                        onClick={() => startPartDrill(part, 'instant')}
+                        className="flex-1 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs rounded-xl shadow-md transition-all text-center flex items-center justify-center gap-1.5"
+                      >
+                        <Zap className="w-3.5 h-3.5 fill-white" />
+                        <span>Luyện {count} Câu ({part.toUpperCase()})</span>
+                      </button>
+
+                      <button
+                        onClick={() => startPartDrill(part, 'exam')}
+                        className="px-3.5 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs rounded-xl transition-all"
+                        title="Thi thử tính điểm"
+                      >
+                        Bấm Giờ
+                      </button>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        )}
+
+        {/* TAB 3: SĂN BẪY ĐIỂM 80/20 */}
+        {activeTabMode === 'trap-drill' && (
+          <div className="space-y-6">
+            <div className="bg-white rounded-3xl border border-slate-200 shadow-sm p-6 sm:p-8 space-y-6">
+              <div className="max-w-2xl">
+                <span className="text-xs font-bold text-amber-700 uppercase tracking-wide">Kho câu hỏi bẫy điểm</span>
+                <h3 className="text-xl font-extrabold text-slate-900 mt-1">Luyện Chuyên Sâu Từng Dạng Bẫy ETS</h3>
+                <p className="text-xs text-slate-500 mt-1">
+                  Chọn đúng loại bẫy mà bạn thường xuyên làm sai nhất để làm quen và biến điểm yếu thành phản xạ tự nhiên.
+                </p>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                {[
+                  { trap: 'Being + V3', label: 'Bẫy Being + V3 (Part 1)', count: 2, icon: '🖼️', part: 'part1' },
+                  { trap: 'Indirect', label: 'Bẫy Câu Trả Lời Gián Tiếp (Part 2)', count: 3, icon: '🎧', part: 'part2' },
+                  { trap: 'Paraphrase', label: 'Bẫy Paraphrase Từ Đồng Nghĩa (Part 3 & 4)', count: 3, icon: '🔄', part: 'part3' },
+                  { trap: 'Từ Loại', label: 'Bẫy Vị Trí Từ Loại N/Adj/Adv (Part 5)', count: 4, icon: '⏱️', part: 'part5' },
+                  { trap: 'Liên từ', label: 'Bẫy Liên Từ vs Giới Từ Although/Despite (Part 5)', count: 2, icon: '⚖️', part: 'part5' },
+                  { trap: 'Cross-Reference', label: 'Bẫy Bắt Cầu Đoạn Đôi & Ba (Part 7)', count: 3, icon: '🔗', part: 'part7' },
+                ].map((item, idx) => (
+                  <div
+                    key={idx}
                     onClick={() => {
-                      setActiveTest(test);
+                      const matched = PRACTICE_QUESTIONS.filter(q => 
+                        q.trapType?.toLowerCase().includes(item.trap.toLowerCase()) ||
+                        q.tags.some(t => t.toLowerCase().includes(item.trap.toLowerCase()))
+                      );
+                      setActiveTest({
+                        id: `trap-drill-${idx}`,
+                        title: `Luyện Bẫy: ${item.label}`,
+                        description: `Tập trung tiêu diệt các bẫy dạng ${item.trap}`,
+                        source: 'ETS Trap Specialist',
+                        totalQuestions: matched.length > 0 ? matched.length : 3,
+                        durationMinutes: 10,
+                        partsIncluded: [item.part as ToeicPart],
+                        questions: matched.length > 0 ? matched : PRACTICE_QUESTIONS.filter(q => q.part === item.part)
+                      });
                       setIsExamMode(false);
                       setCurrentIndex(0);
                       setUserAnswers({});
                       setTestCompleted(false);
-                      setTimeSpent(0);
                     }}
-                    className="px-3 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-xs rounded-xl transition-all"
-                    title="Luyện tập xem đáp án ngay"
+                    className="p-5 rounded-2xl bg-slate-50 hover:bg-amber-50 border border-slate-200 hover:border-amber-300 transition-all cursor-pointer group"
                   >
-                    Xem Ngay
-                  </button>
-                </div>
+                    <div className="flex items-center justify-between mb-2">
+                      <span className="text-2xl">{item.icon}</span>
+                      <span className="text-[10px] font-extrabold uppercase px-2 py-0.5 rounded bg-amber-100 text-amber-800">
+                        {item.count} Câu Mẫu
+                      </span>
+                    </div>
+                    <h4 className="font-extrabold text-sm text-slate-900 group-hover:text-amber-900 mb-1">
+                      {item.label}
+                    </h4>
+                    <p className="text-[11px] text-slate-500">
+                      Nhấn để luyện tập ngay lập tức →
+                    </p>
+                  </div>
+                ))}
               </div>
-            ))}
-          </div>
-        </div>
-
-        {/* Practice by Part Drill Section */}
-        <div className="bg-white rounded-3xl border border-slate-200 shadow-sm p-6 sm:p-8 space-y-4">
-          <div className="flex items-center justify-between">
-            <div>
-              <h3 className="text-base font-bold text-slate-900">Luyện Chuyên Sâu Từng Part (Part-by-Part Drill)</h3>
-              <p className="text-xs text-slate-500">Tập trung rèn phản xạ cho Part bạn đang yếu nhất</p>
             </div>
           </div>
-
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
-            {[
-              { id: 'part1', name: 'Part 1', desc: 'Tranh ảnh (Photos)' },
-              { id: 'part2', name: 'Part 2', desc: 'Hỏi & Đáp (Q&A)' },
-              { id: 'part3', name: 'Part 3', desc: 'Hội thoại ngắn' },
-              { id: 'part5', name: 'Part 5', desc: 'Ngữ pháp & Từ loại' },
-              { id: 'part6', name: 'Part 6', desc: 'Điền đoạn văn' },
-              { id: 'part7', name: 'Part 7', desc: 'Đọc hiểu văn bản' },
-            ].map(p => (
-              <button
-                key={p.id}
-                onClick={() => {
-                  setSelectedPartFilter(p.id as ToeicPart);
-                  setActiveTest({
-                    id: `drill-${p.id}`,
-                    title: `Luyện Tập Tập Trung ${p.name}`,
-                    description: p.desc,
-                    source: 'Study4 Targeted Drill',
-                    totalQuestions: PRACTICE_QUESTIONS.filter(q => q.part === p.id).length,
-                    durationMinutes: 15,
-                    partsIncluded: [p.id as ToeicPart],
-                    questions: PRACTICE_QUESTIONS.filter(q => q.part === p.id)
-                  });
-                  setIsExamMode(false);
-                  setCurrentIndex(0);
-                  setUserAnswers({});
-                  setTestCompleted(false);
-                }}
-                className="p-4 rounded-2xl bg-slate-50 hover:bg-indigo-50 border border-slate-200 hover:border-indigo-300 text-left transition-all group"
-              >
-                <span className="block font-black text-sm text-slate-800 group-hover:text-indigo-600 mb-1">
-                  {p.name}
-                </span>
-                <span className="text-[11px] text-slate-500 line-clamp-1">{p.desc}</span>
-              </button>
-            ))}
-          </div>
-        </div>
+        )}
       </div>
     );
   }
 
-  // --- Active Test or Drill Screen ---
+  // ==========================================
+  // --- ACTIVE EXAM / DRILL SCREEN -----------
+  // ==========================================
   const answeredCount = Object.keys(userAnswers).length;
   const isSelected = userAnswers[currentQ?.id];
   const isFlagged = flaggedIds.includes(currentQ?.id);
@@ -349,7 +595,7 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
   const isListeningQ = ['part1', 'part2', 'part3', 'part4'].includes(currentQ?.part);
 
   return (
-    <div className="space-y-6 pb-20">
+    <div className="space-y-6 pb-24">
       {/* Top Test Navigation Bar */}
       <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 flex flex-wrap items-center justify-between gap-4">
         <div className="flex items-center gap-3">
@@ -359,24 +605,48 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
               setActiveTest(null);
             }}
             className="p-2 rounded-xl text-slate-500 hover:text-slate-800 hover:bg-slate-100 transition-colors"
-            title="Thoát bài thi"
+            title="Thoát phòng thi"
           >
             <ArrowLeft className="w-5 h-5" />
           </button>
           <div>
             <h2 className="font-extrabold text-sm sm:text-base text-slate-900 line-clamp-1">
-              {activeTest?.title || 'Luyện Tập Theo Bộ'}
+              {activeTest?.title || 'Phòng Thi Mô Phỏng'}
             </h2>
             <div className="flex items-center gap-2 text-xs text-slate-500">
               <span className="font-bold text-indigo-600">Câu {currentIndex + 1} / {questionsList.length}</span>
               <span>•</span>
-              <span>Đã trả lời: {answeredCount}/{questionsList.length}</span>
+              <span>Đã làm: {answeredCount}/{questionsList.length}</span>
+              <span>•</span>
+              <span className="font-semibold text-slate-700 uppercase">{currentQ?.part}</span>
             </div>
           </div>
         </div>
 
-        {/* Timer & Controls */}
+        {/* Timer & Floating Controls */}
         <div className="flex items-center gap-2 sm:gap-3">
+          {/* Answer sheet drawer toggle button */}
+          <button
+            onClick={() => setShowAnswerSheet(!showAnswerSheet)}
+            className={`px-3 py-1.5 rounded-xl border text-xs font-bold transition-all flex items-center gap-1.5 ${
+              showAnswerSheet ? 'bg-indigo-600 text-white border-indigo-600 shadow-sm' : 'bg-slate-100 text-slate-700 border-slate-200 hover:bg-slate-200'
+            }`}
+          >
+            <Layers className="w-4 h-4" />
+            <span className="hidden sm:inline">Phiếu Đáp Án</span>
+          </button>
+
+          {/* Directions toggle */}
+          <button
+            onClick={() => setShowDirections(!showDirections)}
+            className="px-3 py-1.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs font-bold transition-all flex items-center gap-1.5"
+            title="Xem hướng dẫn làm bài thi chuẩn ETS"
+          >
+            <HelpCircle className="w-4 h-4 text-indigo-500" />
+            <span className="hidden sm:inline">Directions</span>
+          </button>
+
+          {/* Test Timer */}
           <div className="flex items-center gap-1.5 px-3 py-1.5 bg-slate-900 text-white rounded-xl text-xs font-mono font-bold">
             <Clock className="w-3.5 h-3.5 text-indigo-400" />
             <span>
@@ -385,6 +655,7 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
             </span>
           </div>
 
+          {/* Flag button */}
           <button
             onClick={() => toggleFlag(currentQ.id)}
             className={`p-2 rounded-xl border text-xs font-bold transition-all flex items-center gap-1.5 ${
@@ -395,9 +666,9 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
             title="Đánh dấu câu hỏi cần xem lại"
           >
             <Flag className={`w-4 h-4 ${isFlagged ? 'fill-amber-500 text-amber-500' : ''}`} />
-            <span className="hidden sm:inline">{isFlagged ? 'Đã Gắn Cờ' : 'Gắn Cờ'}</span>
           </button>
 
+          {/* Submit Test Button */}
           <button
             onClick={handleFinishTest}
             className="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold rounded-xl shadow-md transition-all"
@@ -407,7 +678,31 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
         </div>
       </div>
 
-      {/* Listening Audio Player Bar (Shown when question has audio/listening) */}
+      {/* Real ETS Directions Modal / Banner */}
+      {showDirections && (
+        <div className="p-5 bg-indigo-50/90 border border-indigo-200 rounded-2xl animate-fadeIn space-y-2">
+          <div className="flex items-center justify-between">
+            <span className="font-bold text-xs text-indigo-900 uppercase tracking-wide flex items-center gap-1.5">
+              <BookOpen className="w-4 h-4 text-indigo-600" />
+              ETS OFFICIAL DIRECTIONS • {currentQ?.part.toUpperCase()}
+            </span>
+            <button
+              onClick={() => setShowDirections(false)}
+              className="text-xs text-indigo-600 font-bold hover:underline"
+            >
+              Đóng lại
+            </button>
+          </div>
+          <p className="text-xs text-slate-700 leading-relaxed font-medium">
+            <strong>Hướng dẫn:</strong> {PART_INFO_MAP[currentQ.part]?.desc}. Bạn sẽ có thời gian ngắn giữa mỗi câu hỏi để đưa ra lựa chọn trên phiếu trả lời.
+          </p>
+          <div className="p-2.5 bg-white rounded-xl border border-indigo-100 text-[11px] text-indigo-950 font-semibold">
+            🎯 <strong>Chiến thuật phòng thi:</strong> {PART_INFO_MAP[currentQ.part]?.tips}
+          </div>
+        </div>
+      )}
+
+      {/* Listening Audio Player Bar */}
       {isListeningQ && (
         <div className="bg-slate-900 text-white rounded-2xl p-4 flex flex-wrap items-center justify-between gap-4 shadow-md">
           <div className="flex items-center gap-3">
@@ -420,11 +715,11 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
             <div>
               <div className="flex items-center gap-2">
                 <Volume2 className="w-4 h-4 text-indigo-400" />
-                <span className="font-bold text-xs">Audio ETS Native Player</span>
+                <span className="font-bold text-xs">Audio ETS Native Player ({currentQ.part.toUpperCase()})</span>
                 <span className="text-[10px] px-1.5 py-0.5 bg-slate-800 rounded text-slate-300">Giọng Chuẩn Bản Xứ</span>
               </div>
               <p className="text-[11px] text-slate-400 mt-0.5">
-                {isPlayingAudio ? 'Đang phát âm thanh...' : 'Bấm Play để nghe câu hỏi và các phương án'}
+                {isPlayingAudio ? 'Đang phát âm thanh...' : 'Bấm Play để nghe đoạn hội thoại/bài nói'}
               </p>
             </div>
           </div>
@@ -443,7 +738,7 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
               ))}
             </div>
 
-            {/* Show Script Toggle */}
+            {/* Transcript Drawer Toggle */}
             <button
               onClick={() => setShowScript(!showScript)}
               className="px-3 py-1.5 bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold rounded-lg transition-colors border border-slate-700"
@@ -454,7 +749,7 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
         </div>
       )}
 
-      {/* Script Drawer if toggled */}
+      {/* Audio Transcript Drawer if toggled */}
       {showScript && currentQ.audioScript && (
         <div className="p-4 bg-slate-50 border border-slate-200 rounded-2xl animate-fadeIn">
           <span className="text-[10px] font-extrabold uppercase text-slate-500 tracking-wider block mb-1">
@@ -470,11 +765,16 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
       <div className={`grid gap-6 ${currentQ.passage ? 'grid-cols-1 lg:grid-cols-12' : 'grid-cols-1'}`}>
         {/* Left Reading Passage for Part 6 & Part 7 */}
         {currentQ.passage && (
-          <div className="lg:col-span-6 bg-white rounded-3xl border border-slate-200 shadow-sm p-6 space-y-4 max-h-[600px] overflow-y-auto">
+          <div className="lg:col-span-6 bg-white rounded-3xl border border-slate-200 shadow-sm p-6 sm:p-7 space-y-4 max-h-[650px] overflow-y-auto">
             <div className="flex items-center justify-between pb-3 border-b border-slate-100">
               <div className="flex items-center gap-2">
                 <FileText className="w-4 h-4 text-indigo-600" />
                 <span className="text-xs font-bold text-slate-900">{currentQ.passageTitle || 'Reading Passage'}</span>
+                {currentQ.passageType === 'double' && (
+                  <span className="px-2 py-0.5 text-[10px] font-black uppercase rounded bg-amber-100 text-amber-800">
+                    Đoạn Đôi (Double)
+                  </span>
+                )}
               </div>
               <button
                 onClick={() => setHighlightActive(!highlightActive)}
@@ -488,7 +788,9 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
               </button>
             </div>
 
-            <div className="text-xs sm:text-sm text-slate-800 leading-relaxed font-sans whitespace-pre-wrap">
+            <div className={`text-xs sm:text-sm text-slate-800 leading-relaxed font-sans whitespace-pre-wrap ${
+              highlightActive ? 'selection:bg-amber-300 selection:text-slate-950' : ''
+            }`}>
               {currentQ.passage}
             </div>
           </div>
@@ -506,6 +808,9 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
                 <span className="px-2 py-0.5 text-[10px] font-bold rounded-md bg-slate-100 text-slate-600">
                   Tần suất: {currentQ.frequencyLevel}
                 </span>
+                <span className="px-2 py-0.5 text-[10px] font-bold rounded-md bg-sky-50 text-sky-700 border border-sky-100">
+                  Aim {currentQ.targetScoreLevel}+
+                </span>
               </div>
               {currentQ.trapType && (
                 <span className="text-[11px] font-bold text-rose-600 bg-rose-50 px-2.5 py-0.5 rounded-full border border-rose-200">
@@ -514,7 +819,7 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
               )}
             </div>
 
-            {/* Part 1 Image if exists */}
+            {/* Part 1 Photo preview */}
             {currentQ.image && (
               <div className="rounded-2xl overflow-hidden border border-slate-200 shadow-inner max-w-md mx-auto">
                 <img 
@@ -630,6 +935,50 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
         </div>
       </div>
 
+      {/* Answer Sheet Modal / Bottom Drawer */}
+      {showAnswerSheet && (
+        <div className="fixed inset-x-0 bottom-16 z-40 bg-white/95 backdrop-blur-md border-t border-slate-200 p-4 shadow-2xl max-w-4xl mx-auto rounded-t-3xl">
+          <div className="flex items-center justify-between mb-3 pb-2 border-b border-slate-100">
+            <span className="text-xs font-extrabold text-slate-900 uppercase">
+              PHIẾU TÔ ĐÁP ÁN (ANSWER SHEET) • ĐÃ LÀM: {answeredCount}/{questionsList.length}
+            </span>
+            <button
+              onClick={() => setShowAnswerSheet(false)}
+              className="text-xs text-slate-400 hover:text-slate-600 font-bold"
+            >
+              Đóng lại ✕
+            </button>
+          </div>
+
+          <div className="grid grid-cols-5 sm:grid-cols-10 gap-2 max-h-48 overflow-y-auto p-1">
+            {questionsList.map((q, idx) => {
+              const isAns = !!userAnswers[q.id];
+              const isFlag = flaggedIds.includes(q.id);
+              const isCurr = idx === currentIndex;
+
+              let bubbleStyle = 'bg-slate-100 text-slate-700 hover:bg-slate-200';
+              if (isAns) bubbleStyle = 'bg-indigo-600 text-white font-bold';
+              if (isFlag) bubbleStyle += ' ring-2 ring-amber-500';
+              if (isCurr) bubbleStyle += ' ring-2 ring-indigo-900 font-black';
+
+              return (
+                <button
+                  key={q.id}
+                  onClick={() => {
+                    setCurrentIndex(idx);
+                    setShowAnswerSheet(false);
+                  }}
+                  className={`p-2 rounded-xl text-xs transition-all flex flex-col items-center justify-center ${bubbleStyle}`}
+                >
+                  <span className="text-[10px] opacity-75">#{idx + 1}</span>
+                  <span className="font-extrabold">{userAnswers[q.id] || '-'}</span>
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      )}
+
       {/* Bottom Floating Question Palette */}
       <div className="fixed bottom-0 left-0 right-0 z-30 bg-white/95 backdrop-blur-md border-t border-slate-200 py-2.5 px-4 shadow-lg">
         <div className="max-w-7xl mx-auto flex items-center justify-between gap-4">
@@ -678,41 +1027,65 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
 
       {/* Test Completed Modal */}
       {testCompleted && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/70 backdrop-blur-sm animate-fadeIn">
-          <div className="bg-white w-full max-w-lg rounded-3xl shadow-2xl p-6 sm:p-8 text-center space-y-6">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/75 backdrop-blur-sm animate-fadeIn">
+          <div className="bg-white w-full max-w-2xl rounded-3xl shadow-2xl p-6 sm:p-8 text-center space-y-6 max-h-[90vh] overflow-y-auto">
             <div className="w-16 h-16 rounded-2xl bg-indigo-100 text-indigo-600 flex items-center justify-center mx-auto shadow-md">
               <Award className="w-8 h-8" />
             </div>
 
             <div>
               <span className="text-xs font-black uppercase text-indigo-600 tracking-wider">
-                KẾT QUẢ ĐÁNH GIÁ CHUẨN ETS
+                BẢNG BÁO CÁO ĐIỂM SỐ CHUẨN ETS
               </span>
-              <h3 className="text-2xl font-black text-slate-900 mt-1">
+              <h3 className="text-3xl font-black text-slate-900 mt-1">
                 {calculateScore().totalScore} / 990 Điểm
               </h3>
               <p className="text-xs text-slate-500 mt-1">
-                Thời gian làm bài: {Math.floor(timeSpent / 60)} phút {timeSpent % 60} giây
+                Đúng {calculateScore().correctCount} / {questionsList.length} câu • Thời gian làm bài: {Math.floor(timeSpent / 60)}p {timeSpent % 60}s
               </p>
             </div>
 
             {/* Score Split */}
             <div className="grid grid-cols-2 gap-4 p-4 rounded-2xl bg-slate-50 border border-slate-200">
               <div>
-                <span className="text-xs text-slate-500 block">Listening Scaled</span>
-                <span className="text-xl font-black text-sky-700">{calculateScore().listeningScore}</span>
+                <span className="text-xs text-slate-500 block font-medium">Listening Scaled (5-495)</span>
+                <span className="text-2xl font-black text-sky-700">{calculateScore().listeningScore}</span>
               </div>
               <div>
-                <span className="text-xs text-slate-500 block">Reading Scaled</span>
-                <span className="text-xl font-black text-emerald-700">{calculateScore().readingScore}</span>
+                <span className="text-xs text-slate-500 block font-medium">Reading Scaled (5-495)</span>
+                <span className="text-2xl font-black text-emerald-700">{calculateScore().readingScore}</span>
+              </div>
+            </div>
+
+            {/* Part by Part Performance Breakdown */}
+            <div className="space-y-2 text-left">
+              <span className="text-[11px] font-bold uppercase text-slate-400 block">
+                CHI TIẾT ĐỘ CHÍNH XÁC TỪNG PART
+              </span>
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                {(Object.keys(calculateScore().partBreakdown) as ToeicPart[]).map(p => {
+                  const b = calculateScore().partBreakdown[p];
+                  if (b.total === 0) return null;
+                  const pct = Math.round((b.correct / b.total) * 100);
+
+                  return (
+                    <div key={p} className="p-2.5 rounded-xl bg-slate-50 border border-slate-200/80 text-xs">
+                      <div className="flex items-center justify-between font-bold">
+                        <span className="uppercase text-slate-700">{p}</span>
+                        <span className={pct >= 70 ? 'text-emerald-600' : 'text-rose-600'}>{pct}%</span>
+                      </div>
+                      <div className="text-[11px] text-slate-400">{b.correct}/{b.total} câu</div>
+                    </div>
+                  );
+                })}
               </div>
             </div>
 
             <div className="p-3 bg-amber-50 border border-amber-200 rounded-xl text-xs text-amber-900 text-left">
-              💡 <strong>Nhận xét:</strong> Bạn đã đúng {calculateScore().correctCount} / {questionsList.length} câu. Các câu sai đã được hệ thống tự động lưu vào <strong>Sổ Tay Câu Sai</strong> để bạn ôn tập và tái đấu bất cứ lúc nào!
+              💡 <strong>Nhận xét phòng thi:</strong> Tất cả các câu sai đã được lưu tự động vào <strong>Sổ Tay Câu Sai</strong> để bạn ôn luyện lại bất cứ lúc nào.
             </div>
 
-            <div className="flex items-center justify-center gap-3">
+            <div className="flex flex-wrap items-center justify-center gap-3">
               <button
                 onClick={() => {
                   setTestCompleted(false);
@@ -721,7 +1094,7 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
                 }}
                 className="px-5 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs rounded-xl transition-colors"
               >
-                Xem Lại Toàn Bộ Câu
+                Xem Lại Từng Câu
               </button>
 
               <button
@@ -731,7 +1104,7 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
                 }}
                 className="px-6 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs rounded-xl shadow-md transition-all"
               >
-                Về Danh Sách Đề
+                Về Sảnh Phòng Thi
               </button>
             </div>
           </div>

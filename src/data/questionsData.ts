@@ -1,7 +1,9 @@
 import { Question, ExamTest } from '../types/toeic';
 
 export const PRACTICE_QUESTIONS: Question[] = [
-  // --- PART 1 ---
+  // ==========================================
+  // --- PART 1: PHOTOGRAPHS (TRANH MIÊU TẢ) ---
+  // ==========================================
   {
     id: 'q-p1-01',
     part: 'part1',
@@ -65,8 +67,52 @@ export const PRACTICE_QUESTIONS: Question[] = [
     targetScoreLevel: 650,
     tags: ['Part 1', 'Hành động người', 'Inspect']
   },
+  {
+    id: 'q-p1-04',
+    part: 'part1',
+    questionNumber: 4,
+    image: 'https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=800&q=80',
+    prompt: 'Look at the picture and listen to the four statements.',
+    audioScript: '(A) Construction workers are wearing protective helmets.\n(B) Heavy machinery is being loaded onto a cargo ship.\n(C) Scaffolding is being dismantled from the building facade.\n(D) A blueprint is being torn into pieces.',
+    options: [
+      { id: 'A', text: 'Construction workers are wearing protective helmets.' },
+      { id: 'B', text: 'Heavy machinery is being loaded onto a cargo ship.' },
+      { id: 'C', text: 'Scaffolding is being dismantled from the building facade.' },
+      { id: 'D', text: 'A blueprint is being torn into pieces.' }
+    ],
+    correctAnswer: 'A',
+    explanation: 'Tranh chụp công nhân xây dựng đang đội mũ bảo hộ lao động (protective helmets / hard hats) tại công trường. B, C, D đều bịa ra các hành động phá dỡ hoặc bốc dỡ máy móc không có thật.',
+    trapType: 'Bẫy Trang phục bảo hộ (Safety gear)',
+    frequencyLevel: 'High',
+    trickTip: 'Tranh công trường: Chú ý trang phục "protective helmets", "safety vests", "gloves". Thường là đáp án đúng.',
+    targetScoreLevel: 600,
+    tags: ['Part 1', 'Công trường', 'Protective gear']
+  },
+  {
+    id: 'q-p1-05',
+    part: 'part1',
+    questionNumber: 5,
+    image: 'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=800&q=80',
+    prompt: 'Look at the picture and listen to the four statements.',
+    audioScript: '(A) Waiters are clearing plates from empty tables.\n(B) Large umbrellas provide shade for outdoor seating.\n(C) A menu board is being repainted by an artist.\n(D) Customers are waiting in line at a cashier counter.',
+    options: [
+      { id: 'A', text: 'Waiters are clearing plates from empty tables.' },
+      { id: 'B', text: 'Large umbrellas provide shade for outdoor seating.' },
+      { id: 'C', text: 'A menu board is being repainted by an artist.' },
+      { id: 'D', text: 'Customers are waiting in line at a cashier counter.' }
+    ],
+    correctAnswer: 'B',
+    explanation: 'Khu vực bàn ăn ngoài trời có các tán ô lớn che bóng mát (provide shade for outdoor seating). Cụm "cast shadow / provide shade" là cấu trúc kinh điển của ETS.',
+    trapType: 'Cấu trúc miêu tả cảnh quan "provide shade / cast shadows"',
+    frequencyLevel: 'High',
+    trickTip: 'Thấy ô, cây cối che bóng râm ngoài trời -> Rất hay ra đáp án có "shade" hoặc "shadows".',
+    targetScoreLevel: 650,
+    tags: ['Part 1', 'Nhà hàng ngoài trời', 'Shade & Shadows']
+  },
 
-  // --- PART 2 ---
+  // ==========================================
+  // --- PART 2: QUESTION & RESPONSE (HỎI ĐÁP) -
+  // ==========================================
   {
     id: 'q-p2-01',
     part: 'part2',
@@ -143,8 +189,67 @@ export const PRACTICE_QUESTIONS: Question[] = [
     targetScoreLevel: 700,
     tags: ['Part 2', 'Choice Question Or', 'Indirect Choice']
   },
+  {
+    id: 'q-p2-05',
+    part: 'part2',
+    questionNumber: 11,
+    prompt: 'Why was the manufacturing shipment delayed?',
+    audioScript: 'Why was the manufacturing shipment delayed?\n(A) Because of road construction along Highway 101.\n(B) Yes, it arrived very early this morning.\n(C) About twenty crates of electronic components.',
+    options: [
+      { id: 'A', text: 'Because of road construction along Highway 101.' },
+      { id: 'B', text: 'Yes, it arrived very early this morning.' },
+      { id: 'C', text: 'About twenty crates of electronic components.' }
+    ],
+    correctAnswer: 'A',
+    explanation: 'Câu hỏi Why (Tại sao). Loại ngay B vì câu hỏi Why không bao giờ trả lời bằng Yes/No. C trả lời cho câu hỏi How many/much. A nêu nguyên nhân trực tiếp bằng "Because of + Cụm danh từ".',
+    trapType: 'Bẫy Yes/No cho Why & Bẫy số lượng',
+    frequencyLevel: 'Extreme',
+    trickTip: 'Hỏi Why -> Loại Yes/No, tìm câu có "Because / Due to / To + V / The supplier had an issue".',
+    targetScoreLevel: 600,
+    tags: ['Part 2', 'Why question', 'Logistics']
+  },
+  {
+    id: 'q-p2-06',
+    part: 'part2',
+    questionNumber: 12,
+    prompt: 'Our marketing team just exceeded the quarterly sales target by fifteen percent!',
+    audioScript: 'Our marketing team just exceeded the quarterly sales target by fifteen percent!\n(A) Congratulations to everyone who worked on it!\n(B) No, the target was too expensive.\n(C) It starts at three o\'clock sharp.',
+    options: [
+      { id: 'A', text: 'Congratulations to everyone who worked on it!' },
+      { id: 'B', text: 'No, the target was too expensive.' },
+      { id: 'C', text: 'It starts at three o\'clock sharp.' }
+    ],
+    correctAnswer: 'A',
+    explanation: 'Đây là câu trần thuật (Statement) chia sẻ tin vui: "Nhóm tiếp thị vừa vượt chỉ tiêu doanh số 15%!". Phản xạ hội thoại tự nhiên là chúc mừng (Congratulations!). B và C vô nghĩa.',
+    trapType: 'Câu trần thuật (Statement Reaction)',
+    frequencyLevel: 'High',
+    trickTip: 'Câu trần thuật thông báo tin tốt -> Chọn câu chúc mừng, khen ngợi (That\'s great news! / Congratulations!).',
+    targetScoreLevel: 650,
+    tags: ['Part 2', 'Statement', 'Business success']
+  },
+  {
+    id: 'q-p2-07',
+    part: 'part2',
+    questionNumber: 13,
+    prompt: 'Isn\'t the software training workshop scheduled for this Thursday?',
+    audioScript: 'Isn\'t the software training workshop scheduled for this Thursday?\n(A) Actually, it was moved up to Wednesday afternoon.\n(B) No, I haven\'t worn that shirt.\n(C) The train leaves from platform three.',
+    options: [
+      { id: 'A', text: 'Actually, it was moved up to Wednesday afternoon.' },
+      { id: 'B', text: 'No, I haven\'t worn that shirt.' },
+      { id: 'C', text: 'The train leaves from platform three.' }
+    ],
+    correctAnswer: 'A',
+    explanation: 'Câu hỏi phủ định (Isn\'t it...?). Đáp án A dùng từ tín hiệu đảo thông tin "Actually, it was moved up to Wednesday" (Thực ra nó đã được đẩy sớm lên chiều thứ Tư). B phạm bẫy âm "training" - "train".',
+    trapType: 'Từ tín hiệu "Actually" & Bẫy đồng âm (training / train)',
+    frequencyLevel: 'Extreme',
+    trickTip: 'Thấy đáp án có "Actually / In fact / As a matter of fact" -> Tỉ lệ đúng lên tới 96%!',
+    targetScoreLevel: 700,
+    tags: ['Part 2', 'Negative question', 'Actually signal']
+  },
 
-  // --- PART 3 ---
+  // ==========================================
+  // --- PART 3: SHORT CONVERSATIONS (HỘI THOẠI)
+  // ==========================================
   {
     id: 'q-p3-01',
     part: 'part3',
@@ -170,7 +275,7 @@ export const PRACTICE_QUESTIONS: Question[] = [
     part: 'part3',
     questionNumber: 33,
     prompt: 'What does the man explain about tech support?',
-    audioScript: '(Reference same conversation as #32)',
+    audioScript: '(Reference same conversation as #32: Tech support emergency firmware upgrade on routers)',
     options: [
       { id: 'A', text: 'They are hiring new technicians.' },
       { id: 'B', text: 'They are doing an emergency firmware upgrade.' },
@@ -189,7 +294,7 @@ export const PRACTICE_QUESTIONS: Question[] = [
     part: 'part3',
     questionNumber: 34,
     prompt: 'What will the woman most likely do next?',
-    audioScript: '(Reference same conversation as #32)',
+    audioScript: '(Reference same conversation as #32: Woman taking an early lunch break)',
     options: [
       { id: 'A', text: 'Go to lunch early.' },
       { id: 'B', text: 'Call the client immediately.' },
@@ -205,7 +310,73 @@ export const PRACTICE_QUESTIONS: Question[] = [
     tags: ['Part 3', 'Next action', 'Ending sentence trick']
   },
 
-  // --- PART 5 ---
+  // ==========================================
+  // --- PART 4: SHORT TALKS (BÀI NÓI NGẮN) ---
+  // ==========================================
+  {
+    id: 'q-p4-01',
+    part: 'part4',
+    questionNumber: 71,
+    prompt: 'Where is this announcement most likely being made?',
+    audioScript: 'Good afternoon, passengers traveling on SkyAir Flight 408 with nonstop service to Denver. Due to an unscheduled maintenance check on our aircraft\'s hydraulic cooling system, our departure will be delayed by approximately forty-five minutes. Ground crews are currently completing the final safety verification. In the meantime, boarding for Flight 408 has been relocated to Gate B22. Complimentary refreshments are available at the service desk adjacent to the gate. We sincerely apologize for any inconvenience caused to your travel schedule.',
+    options: [
+      { id: 'A', text: 'At a train depot' },
+      { id: 'B', text: 'At an airport terminal' },
+      { id: 'C', text: 'At a ferry harbor' },
+      { id: 'D', text: 'At a bus station' }
+    ],
+    correctAnswer: 'B',
+    explanation: 'Bài thông báo nhắc đến: "passengers traveling on SkyAir Flight 408", "aircraft", "boarding", "Gate B22" -> Rõ ràng đang diễn ra tại ga sân bay (airport terminal).',
+    trapType: 'Nhận diện bối cảnh bằng Keyword',
+    frequencyLevel: 'Extreme',
+    trickTip: 'Nghe 5 giây đầu tiên: từ "Flight", "aircraft", "Gate" -> Chọn ngay Airport.',
+    targetScoreLevel: 600,
+    tags: ['Part 4', 'Announcement', 'Airport', 'Location inference']
+  },
+  {
+    id: 'q-p4-02',
+    part: 'part4',
+    questionNumber: 72,
+    prompt: 'Why has the departure been delayed?',
+    audioScript: '(Reference same flight announcement as #71: Unscheduled maintenance check)',
+    options: [
+      { id: 'A', text: 'Severe thunderstorm in Denver' },
+      { id: 'B', text: 'An unscheduled aircraft maintenance inspection' },
+      { id: 'C', text: 'A shortage of flight attendants' },
+      { id: 'D', text: 'Airport luggage conveyor failure' }
+    ],
+    correctAnswer: 'B',
+    explanation: 'Người phát thanh nêu rõ: "Due to an unscheduled maintenance check on our aircraft\'s hydraulic cooling system..." -> Do kiểm tra bảo dưỡng máy bay ngoài kế hoạch.',
+    trapType: 'Bẫy thời tiết (thường xuất hiện trong các bài hoãn chuyến)',
+    frequencyLevel: 'High',
+    trickTip: 'Nghe sau từ "Due to" hoặc "Because of" để bắt chính xác nguyên nhân hoãn.',
+    targetScoreLevel: 650,
+    tags: ['Part 4', 'Delay reason', 'Maintenance']
+  },
+  {
+    id: 'q-p4-03',
+    part: 'part4',
+    questionNumber: 73,
+    prompt: 'What are passengers offered near the gate?',
+    audioScript: '(Reference same flight announcement as #71: Complimentary refreshments)',
+    options: [
+      { id: 'A', text: 'Complimentary food and drinks' },
+      { id: 'B', text: 'Discount vouchers for future flights' },
+      { id: 'C', text: 'Free hotel room upgrades' },
+      { id: 'D', text: 'Luggage storage lockers' }
+    ],
+    correctAnswer: 'A',
+    explanation: 'Thông báo: "Complimentary refreshments are available at the service desk adjacent to the gate." (Refreshments = đồ ăn nhẹ và nước uống miễn phí).',
+    trapType: 'Paraphrase: complimentary refreshments -> free food and drinks',
+    frequencyLevel: 'Extreme',
+    trickTip: 'Cặp từ vàng: Complimentary = Free; Refreshments = Food & Drinks.',
+    targetScoreLevel: 650,
+    tags: ['Part 4', 'Offer', 'Complimentary refreshments', 'Vocabulary']
+  },
+
+  // ==========================================
+  // --- PART 5: INCOMPLETE SENTENCES (NGỮ PHÁP)
+  // ==========================================
   {
     id: 'q-p5-01',
     part: 'part5',
@@ -320,13 +491,53 @@ export const PRACTICE_QUESTIONS: Question[] = [
     targetScoreLevel: 700,
     tags: ['Part 5', 'Conjunctions', 'Unless', 'Warranty & Legal']
   },
+  {
+    id: 'q-p5-07',
+    part: 'part5',
+    questionNumber: 107,
+    prompt: 'The panel selected Ms. Thornton, _______ architectural design for the civic center won widespread acclaim.',
+    options: [
+      { id: 'A', text: 'who' },
+      { id: 'B', text: 'whose' },
+      { id: 'C', text: 'whom' },
+      { id: 'D', text: 'which' }
+    ],
+    correctAnswer: 'B',
+    explanation: 'Chỗ trống đứng giữa danh từ chỉ người (Ms. Thornton) và cụm danh từ (architectural design). Đây là quan hệ SỞ HỮU: thiết kế kiến trúc CỦA cô Thornton. Đại từ quan hệ sở hữu chỉ có "whose" (whose + Noun). "Who" cần Verb ngay sau, "Whom" cần Subject, "Which" thay cho vật.',
+    trapType: 'Đại từ quan hệ sở hữu "Whose"',
+    frequencyLevel: 'High',
+    trickTip: 'Công thức 3 giây: Danh từ người + WHOSE + Danh từ khác -> Chọn ngay WHOSE!',
+    targetScoreLevel: 650,
+    tags: ['Part 5', 'Relative Pronouns', 'Whose', 'Grammar Rule']
+  },
+  {
+    id: 'q-p5-08',
+    part: 'part5',
+    questionNumber: 108,
+    prompt: 'The human resources director strongly recommended that every senior manager _______ the mandatory diversity workshop.',
+    options: [
+      { id: 'A', text: 'attends' },
+      { id: 'B', text: 'attend' },
+      { id: 'C', text: 'attended' },
+      { id: 'D', text: 'has attended' }
+    ],
+    correctAnswer: 'B',
+    explanation: 'Cấu trúc Giả định thức (Subjunctive Mood): S1 + recommend / suggest / demand / insist + that + S2 + (should) + V-nguyên thể (V-infinitive không chia). Mặc dù chủ ngữ là "every senior manager" (ngôi thứ 3 số ít), động từ vẫn phải ở dạng nguyên thể "attend"!',
+    trapType: 'Bẫy Câu Giả Định (Subjunctive Mood: recommend that S + V-inf)',
+    frequencyLevel: 'Extreme',
+    trickTip: 'Thấy "recommend / suggest / insist that S + ___" -> 100% chọn động từ NGUYÊN THỂ (không thêm -s/-es/-ed).',
+    targetScoreLevel: 700,
+    tags: ['Part 5', 'Subjunctive Mood', 'Recommend that', 'Bẫy 700+']
+  },
 
-  // --- PART 6 ---
+  // ==========================================
+  // --- PART 6: TEXT COMPLETION (ĐOẠN VĂN) ---
+  // ==========================================
   {
     id: 'q-p6-01',
     part: 'part6',
     questionNumber: 131,
-    passageTitle: 'Internal Memo: Office Relocation Notice',
+    passageTitle: 'Internal Memo: Fourth Floor Office Renovation',
     passage: `To: All Staff Members
 From: Facilities Management
 Date: October 14
@@ -358,7 +569,7 @@ Please pack all personal belongings into the labeled storage bins provided by We
     id: 'q-p6-02',
     part: 'part6',
     questionNumber: 132,
-    passageTitle: 'Internal Memo: Office Relocation Notice (Continued)',
+    passageTitle: 'Internal Memo: Fourth Floor Office Renovation (Continued)',
     passage: `(Reference passage from #131 above)\nContext blank [132]: "We understand that this arrangement may create temporary inconveniences. [132] _______, our team has worked diligently to ensure that network cables, docking stations, and meeting spaces on the second floor are fully operational."`,
     prompt: 'Select the best answer for blank [132].',
     options: [
@@ -375,8 +586,52 @@ Please pack all personal belongings into the labeled storage bins provided by We
     targetScoreLevel: 650,
     tags: ['Part 6', 'Transition words', 'However', 'Contrast logic']
   },
+  {
+    id: 'q-p6-03',
+    part: 'part6',
+    questionNumber: 133,
+    passageTitle: 'Internal Memo: Fourth Floor Office Renovation (Continued)',
+    passage: `(Reference passage from #131 above)\nContext blank [133]: "Storage bins left in the hallway [133] _______ by the moving crew starting Thursday at 6:00 P.M."`,
+    prompt: 'Select the best answer for blank [133].',
+    options: [
+      { id: 'A', text: 'transport' },
+      { id: 'B', text: 'will be transported' },
+      { id: 'C', text: 'have transported' },
+      { id: 'D', text: 'are transporting' }
+    ],
+    correctAnswer: 'B',
+    explanation: 'Chủ ngữ là "Storage bins" (thùng đồ vật vô tri) -> Cần thể BỊ ĐỘNG. Thời gian xảy ra vào "starting Thursday at 6:00 P.M." (tương lai) -> Cần thì Tương lai đơn bị động: "will be transported" (sẽ được vận chuyển bởi đội dọn nhà).',
+    trapType: 'Thể bị động thì tương lai đơn',
+    frequencyLevel: 'Extreme',
+    trickTip: 'Chủ ngữ là đồ vật + có "by moving crew" + thời gian tương lai -> Chọn "will be + V3".',
+    targetScoreLevel: 600,
+    tags: ['Part 6', 'Passive Voice', 'Future Tense']
+  },
+  {
+    id: 'q-p6-04',
+    part: 'part6',
+    questionNumber: 134,
+    passageTitle: 'Internal Memo: Fourth Floor Office Renovation (Continued)',
+    passage: `(Reference passage from #131 above)\nContext blank [134]: "[134] _______. If you require special physical assistance during the relocation, please contact Sarah at extension 402 immediately."`,
+    prompt: 'Select the sentence that best fits blank [134].',
+    options: [
+      { id: 'A', text: 'We appreciate your patience and cooperation as we upgrade our facilities.' },
+      { id: 'B', text: 'The catering team will serve refreshments at the party tonight.' },
+      { id: 'C', text: 'All clients must pay their invoices within thirty business days.' },
+      { id: 'D', text: 'The parking garage is reserved exclusively for executive directors.' }
+    ],
+    correctAnswer: 'A',
+    explanation: 'Đây là câu điền nguyên câu văn (Sentence Insertion). Đoạn thông báo về việc sửa văn phòng và chuyển chỗ tạm, câu cuối thư nội bộ luôn là lời cảm ơn sự hợp tác và kiên nhẫn của nhân viên: "We appreciate your patience and cooperation as we upgrade our facilities." Các phương án B, C, D đều lạc đề (tiệc tùng, trả hóa đơn, bãi đậu xe).',
+    trapType: 'Mẹo câu điền cả câu văn kết thúc thông báo nội bộ',
+    frequencyLevel: 'High',
+    trickTip: 'Thông báo sửa chữa / bảo trì: Câu kết luôn là câu cảm ơn sự thông cảm & kiên nhẫn (patience & cooperation).',
+    targetScoreLevel: 650,
+    tags: ['Part 6', 'Sentence Insertion', 'Polite closing']
+  },
 
-  // --- PART 7 ---
+  // ==========================================
+  // --- PART 7: READING COMPREHENSION --------
+  // ==========================================
   {
     id: 'q-p7-01',
     part: 'part7',
@@ -434,38 +689,141 @@ Program Director, 2025 Global AI Summit`,
     trickTip: 'Kỹ thuật Scanning: Mắt quét thẳng tới con số "May 25", đọc câu chứa mốc ngày đó và chọn ngay đáp án có từ đồng nghĩa.',
     targetScoreLevel: 650,
     tags: ['Part 7', 'Scanning Numbers/Dates', 'Specific detail']
+  },
+
+  // --- PART 7: DOUBLE PASSAGE (ĐOẠN ĐÔI - CROSS REFERENCE) ---
+  {
+    id: 'q-p7-05',
+    part: 'part7',
+    questionNumber: 176,
+    passageTitle: 'Double Passage: Workshop Schedule & Online Registration Form',
+    passageType: 'double',
+    passage: `=== DOCUMENT 1: Pinnacle Professional Development Seminars ===
+Date: August 5
+Location: Chicago Executive Training Center
+
+Session A: "Advanced Project Budgeting & Financial Audits"
+Instructor: Brenda Larson, CPA
+Time: 9:00 A.M. - 12:00 P.M. | Room: 301
+Fee: $250 (Materials included)
+
+Session B: "Negotiating High-Stake Vendor Contracts"
+Instructor: Marcus Sterling, Esq.
+Time: 1:30 P.M. - 4:30 P.M. | Room: 305
+Fee: $280 (Materials included)
+
+Session C: "Supply Chain Optimization for Global Manufacturers"
+Instructor: David Hashimoto
+Time: 1:30 P.M. - 4:30 P.M. | Room: 402
+Fee: $260 (Materials included)
+
+* Special Promotion: Participants registering for any afternoon session who complete registration before July 20 will receive a 15% promotional discount on the session fee.
+
+--------------------------------------------------------------
+=== DOCUMENT 2: Online Registration Confirmation ===
+Pinnacle Development Portal - Receipt #PD-8841
+Registered on: July 15
+
+Participant Name: Kevin Patel
+Organization: Apex Global Logistics
+Selected Session: Supply Chain Optimization for Global Manufacturers
+Instructor: David Hashimoto
+Base Fee: $260.00
+Promotional Discount Applied: -$39.00
+Total Charged: $221.00
+Payment Method: Corporate Credit Card (Visa ending in 4491)
+
+Important Note: Please bring photo identification to the front lobby desk upon arrival to collect your access badge. Parking is validated for up to 6 hours in the adjacent garage.`,
+    prompt: 'In Document 1, what is stated about all three seminar sessions?',
+    options: [
+      { id: 'A', text: 'They are taught by the same instructor.' },
+      { id: 'B', text: 'Course materials are included in the tuition fee.' },
+      { id: 'C', text: 'They take place in the morning.' },
+      { id: 'D', text: 'They require prior certification in logistics.' }
+    ],
+    correctAnswer: 'B',
+    explanation: 'Trong Document 1, cả 3 khóa học A, B, C đều có ghi chú cạnh giá tiền: "(Materials included)" -> Tài liệu đã bao gồm trong học phí.',
+    trapType: 'Scanning chi tiết chung trong bảng biểu',
+    frequencyLevel: 'High',
+    trickTip: 'Đọc kỹ thông tin lặp lại ở tất cả các dòng: "(Materials included)" = course materials included in fee.',
+    targetScoreLevel: 650,
+    tags: ['Part 7', 'Double Passage', 'Table detail']
+  },
+  {
+    id: 'q-p7-06',
+    part: 'part7',
+    questionNumber: 177,
+    passageTitle: 'Double Passage: Workshop Schedule & Online Registration Form (Continued)',
+    passageType: 'double',
+    passage: `(Reference Document 1 & Document 2 from #176 above)`,
+    prompt: 'Why did Mr. Patel receive a 15% discount on his registration?',
+    options: [
+      { id: 'A', text: 'He attended previous seminars organized by Pinnacle.' },
+      { id: 'B', text: 'He enrolled in an afternoon session before July 20.' },
+      { id: 'C', text: 'His employer is a corporate sponsor of the event.' },
+      { id: 'D', text: 'He registered in a group of more than five employees.' }
+    ],
+    correctAnswer: 'B',
+    explanation: 'Đây là câu hỏi LIÊN KẾT 2 BÀI ĐỌC (Cross-Reference): Ở Document 1 nêu điều kiện: "Participants registering for any afternoon session who complete registration before July 20 will receive a 15% promotional discount". Chiếu sang Document 2: Mr. Patel đăng ký khóa "Supply Chain" (buổi chiều 1:30 PM) vào ngày July 15 (trước hạn July 20). Do đó anh ấy thỏa mãn điều kiện giảm 15%.',
+    trapType: 'Bẫy Câu Hỏi Bắt Cầu (Cross-Reference) Đoạn Đôi',
+    frequencyLevel: 'Extreme',
+    trickTip: 'Mẹo đoạn đôi: Đối chiếu ngày đăng ký ở Doc 2 (July 15) với điều kiện khuyến mãi ở ghi chú cuối Doc 1 (Before July 20). Chọn B.',
+    targetScoreLevel: 700,
+    tags: ['Part 7', 'Cross Reference', 'Double Passage Master', '700+ Score']
+  },
+  {
+    id: 'q-p7-07',
+    part: 'part7',
+    questionNumber: 178,
+    passageTitle: 'Double Passage: Workshop Schedule & Online Registration Form (Continued)',
+    passageType: 'double',
+    passage: `(Reference Document 1 & Document 2 from #176 above)`,
+    prompt: 'In which room will Mr. Patel most likely attend his session?',
+    options: [
+      { id: 'A', text: 'Room 301' },
+      { id: 'B', text: 'Room 305' },
+      { id: 'C', text: 'Room 402' },
+      { id: 'D', text: 'The Grand Ballroom' }
+    ],
+    correctAnswer: 'C',
+    explanation: 'Ở Document 2, anh Patel đăng ký khóa "Supply Chain Optimization for Global Manufacturers". Dò sang Document 1, khóa học này (Session C) được tổ chức tại "Room: 402".',
+    trapType: 'Cross-Reference khóa học sang số phòng',
+    frequencyLevel: 'High',
+    trickTip: 'Dò tên khóa ở Doc 2 -> Tìm tên khóa ở Doc 1 -> Lấy số phòng Room 402.',
+    targetScoreLevel: 650,
+    tags: ['Part 7', 'Cross Reference', 'Room matching']
   }
 ];
 
 export const MOCK_TESTS: ExamTest[] = [
   {
-    id: 'test-mini-ets-1',
-    title: 'ETS Format 2024 - Mini Diagnostic Test (Mục tiêu 600-700)',
-    description: 'Đề thi rút gọn mô phỏng chuẩn xác tỉ lệ câu hỏi và độ khó đề thi thật của ETS. Đánh giá nhanh trình độ Listening & Reading hiện tại và chỉ ra các bẫy thường gặp.',
-    source: 'Curated ETS 2024 & Study4 Standard',
-    totalQuestions: 15,
-    durationMinutes: 20,
-    partsIncluded: ['part1', 'part2', 'part3', 'part5', 'part6', 'part7'],
+    id: 'test-full-diagnostic-ets',
+    title: 'ETS Format 2024 - Full Practice Test (Mô Phỏng Toàn Diện)',
+    description: 'Đề thi chuẩn hóa mô phỏng đầy đủ cả 7 Part (Part 1 đến Part 7). Chấm điểm chuẩn ETS (10-990), có bảng tính thời gian, phiếu tô trắc nghiệm và lời giải chi tiết.',
+    source: 'ETS 2024 & Study4 Standard Simulation',
+    totalQuestions: PRACTICE_QUESTIONS.length,
+    durationMinutes: 45,
+    partsIncluded: ['part1', 'part2', 'part3', 'part4', 'part5', 'part6', 'part7'],
     questions: PRACTICE_QUESTIONS
   },
   {
-    id: 'test-part5-speed-drill',
-    title: 'Part 5 Speed Run: 15 Câu Ngữ Pháp & Từ Vựng Bẫy Nhất',
-    description: 'Tập trung luyện kỹ năng "5 giây nhìn đáp án", phản xạ nhanh các câu hỏi Từ Loại, Liên Từ, Giới Từ và Đại từ phản thân. Bấm giờ 6 phút cho 15 câu.',
-    source: 'Study4 High-Frequency Drill',
-    totalQuestions: 6,
-    durationMinutes: 6,
-    partsIncluded: ['part5'],
-    questions: PRACTICE_QUESTIONS.filter(q => q.part === 'part5')
+    id: 'test-listening-sprint',
+    title: 'Listening Trap Hunter: Part 1, 2, 3, 4 Phản Xạ Đỉnh Cao',
+    description: 'Tập trung luyện tai nghe bắt bẫy "Being + V3", bẫy từ đồng âm, đáp án gián tiếp và kỹ thuật đọc trước 3 câu hỏi.',
+    source: 'Hacker TOEIC Listening Booster',
+    totalQuestions: PRACTICE_QUESTIONS.filter(q => ['part1', 'part2', 'part3', 'part4'].includes(q.part)).length,
+    durationMinutes: 20,
+    partsIncluded: ['part1', 'part2', 'part3', 'part4'],
+    questions: PRACTICE_QUESTIONS.filter(q => ['part1', 'part2', 'part3', 'part4'].includes(q.part))
   },
   {
-    id: 'test-listening-sprint',
-    title: 'Listening Trap Hunter: Part 1 & Part 2 Phản Xạ Đỉnh Cao',
-    description: 'Luyện tai nghe bắt bẫy "Being + V3", bẫy từ đồng âm, và các câu trả lời gián tiếp có tỉ lệ trúng 95%.',
-    source: 'Hacker TOEIC Listening Booster',
-    totalQuestions: 7,
-    durationMinutes: 10,
-    partsIncluded: ['part1', 'part2'],
-    questions: PRACTICE_QUESTIONS.filter(q => q.part === 'part1' || q.part === 'part2')
+    id: 'test-reading-speed-drill',
+    title: 'Reading Speed Run: Part 5, 6, 7 Tối Ưu Thời Gian 1 Phút / Câu',
+    description: 'Rèn luyện phản xạ ngữ pháp 5 giây, điền từ đoạn văn Part 6 và kỹ thuật bắt cầu Cross-reference Part 7.',
+    source: 'Study4 High-Frequency Reading',
+    totalQuestions: PRACTICE_QUESTIONS.filter(q => ['part5', 'part6', 'part7'].includes(q.part)).length,
+    durationMinutes: 25,
+    partsIncluded: ['part5', 'part6', 'part7'],
+    questions: PRACTICE_QUESTIONS.filter(q => ['part5', 'part6', 'part7'].includes(q.part))
   }
 ];
