@@ -97,7 +97,20 @@ export interface VocabItem {
   createdAt?: number;
 }
 
+export interface DailyActivity {
+  minutes: number;   // focused study minutes (from the focus timer)
+  answered: number;  // questions answered
+  correct: number;   // of which correct
+  vocab: number;     // flashcards reviewed
+  daysDone: number;  // roadmap days marked complete
+}
+
 export interface UserProgress {
+  /** Keyed by local date `YYYY-MM-DD`. */
+  dailyActivity: Record<string, DailyActivity>;
+  dailyGoalMinutes: number;
+  /** Local date `YYYY-MM-DD` of the real exam, or '' if not set. */
+  examDate: string;
   streak: number;
   lastActiveDate: string;
   completedDays: number[];

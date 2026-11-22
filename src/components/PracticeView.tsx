@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useEffect, useMemo } from 'react';
+import React, { useState, useEffect, useMemo, useRef } from 'react';
 import { 
   Play, 
   Pause, 
@@ -31,7 +31,7 @@ import {
   ShieldAlert,
   ChevronDown
 } from 'lucide-react';
-import confetti from 'canvas-confetti';
+import { fireConfetti } from '../lib/confetti';
 import { Question, ExamTest, UserProgress, ToeicPart } from '../types/toeic';
 import { PRACTICE_QUESTIONS, MOCK_TESTS } from '../data/questionsData';
 import { AudioService } from '../lib/audioService';
@@ -164,10 +164,14 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
 
   const currentQ: Question = questionsList[currentIndex] || questionsList[0];
 
-  // Reset mobile reading tab to question when index changes, or passage if requested
+  // Stop any playing audio when moving to another question
   useEffect(() => {
-    // Keep user's context or default to question
-  }, [currentIndex]);
+    AudioService.stop();
+    setIsPlayingAudio(false);
+  }, [currentIndex, activeTest]);
+
+  // Stop audio when leaving the practice tab entirely
+  useEffect(() => () => AudioService.stop(), []);
 
   // Timer for test
   useEffect(() => {
@@ -222,6 +226,42 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
     );
   };
 
+  // Keyboard shortcuts (desktop): A-D / 1-4 answer, ←/→ navigate, Space audio, F flag.
+  // A ref keeps the listener stable while always calling the latest handlers.
+  const shortcutRef = useRef<(e: KeyboardEvent) => void>(() => {});
+  shortcutRef.current = (e: KeyboardEvent) => {
+    const inExamRoom = !!activeTest || (!!filterQuestionIds && filterQuestionIds.length > 0);
+    if (!inExamRoom || testCompleted || showAnswerSheet || !currentQ) return;
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    const target = e.target as HTMLElement | null;
+    if (target && (target.isContentEditable || ['INPUT', 'TEXTAREA', 'SELECT'].includes(target.tagName))) return;
+
+    const key = e.key.toUpperCase();
+    const optionByKey: Record<string, 'A' | 'B' | 'C' | 'D'> = { A: 'A', B: 'B', C: 'C', D: 'D', '1': 'A', '2': 'B', '3': 'C', '4': 'D' };
+    const opt = optionByKey[key];
+    if (opt && currentQ.options.some(o => o.id === opt)) {
+      e.preventDefault();
+      handleSelectOption(opt);
+    } else if (e.key === 'ArrowRight') {
+      e.preventDefault();
+      setCurrentIndex(prev => Math.min(questionsList.length - 1, prev + 1));
+    } else if (e.key === 'ArrowLeft') {
+      e.preventDefault();
+      setCurrentIndex(prev => Math.max(0, prev - 1));
+    } else if (e.key === ' ' && (currentQ.audioScript || ['part1', 'part2', 'part3', 'part4'].includes(currentQ.part))) {
+      e.preventDefault();
+      handlePlayAudio();
+    } else if (key === 'F') {
+      e.preventDefault();
+      toggleFlag(currentQ.id);
+    }
+  };
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => shortcutRef.current(e);
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, []);
+
   const calculateScore = () => {
     let listeningCorrect = 0;
     let readingCorrect = 0;
@@ -272,7 +312,7 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
     setIsPlayingAudio(false);
 
     const scores = calculateScore();
-    confetti({
+    fireConfetti({
       particleCount: 140,
       spread: 90,
       origin: { y: 0.5 }
@@ -723,7 +763,7 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
               <div className="flex items-center gap-1.5">
                 <Volume2 className="w-3.5 h-3.5 text-indigo-400 shrink-0" />
                 <span className="font-bold text-xs truncate">Audio Player ({currentQ.part.toUpperCase()})</span>
-                <span className="text-[9px] px-1.5 py-0.2 bg-slate-800 rounded text-slate-300 shrink-0">Bản Xứ</span>
+                <span className="text-[9px] px-1.5 py-0.5 bg-slate-800 rounded text-slate-300 shrink-0">Bản Xứ</span>
               </div>
               <p className="text-[11px] text-slate-400 mt-0.5 truncate">
                 {isPlayingAudio ? 'Đang phát âm thanh...' : 'Chạm Play để nghe câu hỏi'}
@@ -989,11 +1029,19 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
             <button
               onClick={() => setCurrentIndex(prev => Math.min(questionsList.length - 1, prev + 1))}
               disabled={currentIndex === questionsList.length - 1}
-              className="flex items-center gap-1.5 px-4 sm:px-4.5 py-2 sm:py-2.5 bg-indigo-600 text-white font-bold text-xs rounded-xl disabled:opacity-40 disabled:pointer-events-none hover:bg-indigo-700 active:scale-95 transition-all shadow-md"
+              className="flex items-center gap-1.5 px-4 sm:px-5 py-2 sm:py-2.5 bg-indigo-600 text-white font-bold text-xs rounded-xl disabled:opacity-40 disabled:pointer-events-none hover:bg-indigo-700 active:scale-95 transition-all shadow-md"
             >
               <span>Câu Tiếp</span>
               <ArrowRight className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
             </button>
+          </div>
+
+          {/* Keyboard shortcut hints (desktop only) */}
+          <div className="hidden lg:flex items-center justify-center flex-wrap gap-x-3 gap-y-1 text-[11px] text-slate-400">
+            <span className="flex items-center gap-1"><kbd className="kbd">A</kbd>–<kbd className="kbd">D</kbd> chọn đáp án</span>
+            <span className="flex items-center gap-1"><kbd className="kbd">←</kbd><kbd className="kbd">→</kbd> chuyển câu</span>
+            {isListeningQ && <span className="flex items-center gap-1"><kbd className="kbd">Space</kbd> nghe audio</span>}
+            <span className="flex items-center gap-1"><kbd className="kbd">F</kbd> đánh dấu</span>
           </div>
         </div>
       </div>

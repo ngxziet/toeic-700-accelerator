@@ -1,29 +1,60 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
+import dynamic from 'next/dynamic';
 import { Navbar } from '../components/Navbar';
 import { Dashboard } from '../components/Dashboard';
-import { RoadmapView } from '../components/RoadmapView';
-import { TricksView } from '../components/TricksView';
-import { PracticeView } from '../components/PracticeView';
-import { WrongNotebookView } from '../components/WrongNotebookView';
-import { VocabView } from '../components/VocabView';
-import { FocusTimerModal } from '../components/FocusTimerModal';
-import { UserProgress, ToeicPart, VocabItem } from '../types/toeic';
-import { 
-  getStoredProgress, 
-  markDayCompleted, 
-  recordQuestionAnswer, 
-  removeErrorFromNotebook, 
-  toggleVocabMastered, 
+import { UserProgress, VocabItem } from '../types/toeic';
+import { toDateKey } from '../lib/dates';
+import {
+  getStoredProgress,
+  markDayCompleted,
+  recordQuestionAnswer,
+  removeErrorFromNotebook,
+  toggleVocabMastered,
   toggleBookmarkedVocab,
   addCustomVocab,
   deleteCustomVocab,
   setVocabSRSStatus,
   importUserDataJSON,
-  saveProgress,
-  resetAllProgress
+  addTestScore,
+  addStudyMinutes,
+  setDailyGoalMinutes,
+  setExamDate,
+  resetAllProgress,
+  subscribeProgress
 } from '../lib/storage';
+import { initCloudSync, useCloud } from '../lib/cloudSync';
+import '../lib/pwaInstall'; // start listening for the install prompt early
+
+// Code-split every tab except the Dashboard (the landing tab), so the first
+// load only ships what is needed. The heavy data files (questions, vocab,
+// tricks) travel with the views that use them.
+const loadRoadmap = () => import('../components/RoadmapView').then(m => m.RoadmapView);
+const loadTricks = () => import('../components/TricksView').then(m => m.TricksView);
+const loadPractice = () => import('../components/PracticeView').then(m => m.PracticeView);
+const loadNotebook = () => import('../components/WrongNotebookView').then(m => m.WrongNotebookView);
+const loadVocab = () => import('../components/VocabView').then(m => m.VocabView);
+const loadTimer = () => import('../components/FocusTimerModal').then(m => m.FocusTimerModal);
+
+const ViewLoading = () => (
+  <div className="flex items-center justify-center py-24">
+    <div className="w-8 h-8 border-4 border-indigo-600 border-t-transparent rounded-full animate-spin" />
+  </div>
+);
+
+const RoadmapView = dynamic(loadRoadmap, { ssr: false, loading: ViewLoading });
+const TricksView = dynamic(loadTricks, { ssr: false, loading: ViewLoading });
+const PracticeView = dynamic(loadPractice, { ssr: false, loading: ViewLoading });
+const WrongNotebookView = dynamic(loadNotebook, { ssr: false, loading: ViewLoading });
+const VocabView = dynamic(loadVocab, { ssr: false, loading: ViewLoading });
+const FocusTimerModal = dynamic(loadTimer, { ssr: false });
+const AccountModal = dynamic(() => import('../components/AccountModal').then(m => m.AccountModal), { ssr: false });
+
+type TestScore = UserProgress['testScores'][number];
+
+const TAB_KEY = 'toeic_vibe_last_tab';
+const TABS = ['dashboard', 'roadmap', 'tricks', 'practice', 'notebook', 'vocab'];
 
 export default function Home() {
   const [currentTab, setCurrentTab] = useState<string>('dashboard');
@@ -32,16 +63,79 @@ export default function Home() {
   const [selectedTrickId, setSelectedTrickId] = useState<string | undefined>(undefined);
   const [drillQuestionIds, setDrillQuestionIds] = useState<string[] | undefined>(undefined);
   const [isTimerOpen, setIsTimerOpen] = useState<boolean>(false);
+  // Mount the timer only after it is first opened, then keep it mounted so a
+  // running focus session survives closing the modal.
+  const [timerMounted, setTimerMounted] = useState<boolean>(false);
+  const [isAccountOpen, setIsAccountOpen] = useState<boolean>(false);
+  const cloud = useCloud();
+
+  // Cloud sync: start it, and refresh the UI whenever data arrives from
+  // another device (or another tab).
+  useEffect(() => {
+    const unsubscribe = subscribeProgress((progress, source) => {
+      if (source === 'remote') setUserProgress(progress);
+    });
+    initCloudSync();
+    return unsubscribe;
+  }, []);
+
+  // Opening a password-reset link → show the "set new password" form
+  useEffect(() => {
+    if (cloud.passwordRecovery) setIsAccountOpen(true);
+  }, [cloud.passwordRecovery]);
 
   // Initialize progress from localStorage on client
   useEffect(() => {
     const progress = getStoredProgress();
     setUserProgress(progress);
-    const nextDay = progress.completedDays && progress.completedDays.length > 0 
+    const nextDay = progress.completedDays.length > 0
       ? Math.min(40, progress.completedDays.length + 1)
       : 1;
     setSelectedDayNumber(nextDay);
+    // Resume on the tab the user was last on
+    const lastTab = localStorage.getItem(TAB_KEY);
+    if (lastTab && TABS.includes(lastTab)) setCurrentTab(lastTab);
   }, []);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(TAB_KEY, currentTab);
+    } catch {
+      // ignore quota / private mode errors
+    }
+  }, [currentTab]);
+
+  // Offline support: register the service worker (production builds only,
+  // so it never caches stale code during development).
+  useEffect(() => {
+    if (process.env.NODE_ENV !== 'production' || !('serviceWorker' in navigator)) return;
+    navigator.serviceWorker.register('/sw.js').catch(() => {});
+  }, []);
+
+  // Warm up the other tabs in the background once the browser is idle,
+  // so switching tabs stays instant after code-splitting.
+  useEffect(() => {
+    const preload = () => {
+      [loadRoadmap, loadPractice, loadVocab, loadTricks, loadNotebook, loadTimer].forEach(load => {
+        load().catch(() => {});
+      });
+    };
+    const w = window as Window & {
+      requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number;
+      cancelIdleCallback?: (id: number) => void;
+    };
+    if (w.requestIdleCallback) {
+      const id = w.requestIdleCallback(preload, { timeout: 3000 });
+      return () => w.cancelIdleCallback?.(id);
+    }
+    const t = setTimeout(preload, 1500);
+    return () => clearTimeout(t);
+  }, []);
+
+  // Scroll back to the top when switching tabs (important on mobile)
+  useEffect(() => {
+    window.scrollTo({ top: 0 });
+  }, [currentTab]);
 
   if (!userProgress) {
     return (
@@ -54,15 +148,17 @@ export default function Home() {
     );
   }
 
-  // Action Handlers
-  const handleMarkDayDone = (day: number) => {
-    const updated = markDayCompleted(day);
-    setUserProgress({ ...updated });
+  const openTimer = () => {
+    setTimerMounted(true);
+    setIsTimerOpen(true);
   };
 
+  // Action Handlers — storage helpers return a fresh object each call,
+  // so it can go straight into state.
+  const handleMarkDayDone = (day: number) => setUserProgress(markDayCompleted(day));
+
   const handleResetProgress = () => {
-    const clean = resetAllProgress();
-    setUserProgress({ ...clean });
+    setUserProgress(resetAllProgress());
     setSelectedDayNumber(1);
   };
 
@@ -71,63 +167,22 @@ export default function Home() {
     selected: 'A' | 'B' | 'C' | 'D',
     isCorrect: boolean,
     notes?: string
-  ) => {
-    const updated = recordQuestionAnswer(questionId, selected, isCorrect, notes);
-    setUserProgress({ ...updated });
-  };
+  ) => setUserProgress(recordQuestionAnswer(questionId, selected, isCorrect, notes));
 
-  const handleRemoveError = (questionId: string) => {
-    const updated = removeErrorFromNotebook(questionId);
-    setUserProgress({ ...updated });
-  };
-
-  const handleToggleVocab = (vocabId: string) => {
-    const updated = toggleVocabMastered(vocabId);
-    setUserProgress({ ...updated });
-  };
-
-  const handleToggleBookmark = (vocabId: string) => {
-    const updated = toggleBookmarkedVocab(vocabId);
-    setUserProgress({ ...updated });
-  };
-
-  const handleAddCustomVocab = (item: Omit<VocabItem, 'id' | 'isCustom' | 'createdAt'>) => {
-    const updated = addCustomVocab(item);
-    setUserProgress({ ...updated });
-  };
-
-  const handleDeleteCustomVocab = (vocabId: string) => {
-    const updated = deleteCustomVocab(vocabId);
-    setUserProgress({ ...updated });
-  };
-
-  const handleSetSRSStatus = (vocabId: string, status: 'learning' | 'review' | 'mastered') => {
-    const updated = setVocabSRSStatus(vocabId, status);
-    setUserProgress({ ...updated });
-  };
-
-  const handleImportBackup = (jsonStr: string) => {
-    const updated = importUserDataJSON(jsonStr);
-    setUserProgress({ ...updated });
-  };
-
-  const handleSaveTestScore = (scoreData: {
-    testId: string;
-    testTitle: string;
-    date: string;
-    listeningScore: number;
-    readingScore: number;
-    totalScore: number;
-    correctCount: number;
-    totalCount: number;
-    timeSpentSeconds: number;
-  }) => {
-    const current = { ...userProgress };
-    if (!current.testScores) current.testScores = [];
-    current.testScores.unshift(scoreData);
-    saveProgress(current);
-    setUserProgress(current);
-  };
+  const handleRemoveError = (questionId: string) => setUserProgress(removeErrorFromNotebook(questionId));
+  const handleToggleVocab = (vocabId: string) => setUserProgress(toggleVocabMastered(vocabId));
+  const handleToggleBookmark = (vocabId: string) => setUserProgress(toggleBookmarkedVocab(vocabId));
+  const handleAddCustomVocab = (item: Omit<VocabItem, 'id' | 'isCustom' | 'createdAt'>) =>
+    setUserProgress(addCustomVocab(item));
+  const handleDeleteCustomVocab = (vocabId: string) => setUserProgress(deleteCustomVocab(vocabId));
+  const handleSetSRSStatus = (vocabId: string, status: 'learning' | 'review' | 'mastered') =>
+    setUserProgress(setVocabSRSStatus(vocabId, status));
+  // Throws on invalid input; VocabView catches it and shows an alert.
+  const handleImportBackup = (jsonStr: string) => setUserProgress(importUserDataJSON(jsonStr));
+  const handleSaveTestScore = (scoreData: TestScore) => setUserProgress(addTestScore(scoreData));
+  const handleMinutesStudied = (minutes: number) => setUserProgress(addStudyMinutes(minutes));
+  const handleSetGoal = (minutes: number) => setUserProgress(setDailyGoalMinutes(minutes));
+  const handleSetExamDate = (dateKey: string) => setUserProgress(setExamDate(dateKey));
 
   // Cross-component navigations
   const handleStartDrill = (questionIds: string[]) => {
@@ -138,11 +193,6 @@ export default function Home() {
   const handleViewTrick = (trickId: string) => {
     setSelectedTrickId(trickId);
     setCurrentTab('tricks');
-  };
-
-  const handleRetestQuestions = (questionIds: string[]) => {
-    setDrillQuestionIds(questionIds);
-    setCurrentTab('practice');
   };
 
   return (
@@ -157,7 +207,9 @@ export default function Home() {
           setCurrentTab(tab);
         }}
         userProgress={userProgress}
-        onOpenTimer={() => setIsTimerOpen(true)}
+        onOpenTimer={openTimer}
+        onOpenAccount={() => setIsAccountOpen(true)}
+        cloud={cloud}
       />
 
       {/* Main Body Content */}
@@ -170,8 +222,10 @@ export default function Home() {
               setSelectedDayNumber(day);
               setCurrentTab('roadmap');
             }}
-            onOpenTimer={() => setIsTimerOpen(true)}
+            onOpenTimer={openTimer}
             onResetProgress={handleResetProgress}
+            onSetGoal={handleSetGoal}
+            onSetExamDate={handleSetExamDate}
           />
         )}
 
@@ -183,7 +237,7 @@ export default function Home() {
             onMarkDayDone={handleMarkDayDone}
             onStartDrill={handleStartDrill}
             onViewTrick={handleViewTrick}
-            onOpenTimer={() => setIsTimerOpen(true)}
+            onOpenTimer={openTimer}
           />
         )}
 
@@ -206,7 +260,7 @@ export default function Home() {
         {currentTab === 'notebook' && (
           <WrongNotebookView
             userProgress={userProgress}
-            onRetestQuestions={handleRetestQuestions}
+            onRetestQuestions={handleStartDrill}
             onRemoveError={handleRemoveError}
           />
         )}
@@ -225,13 +279,17 @@ export default function Home() {
       </main>
 
       {/* Study Session Pomodoro Modal */}
-      <FocusTimerModal
-        isOpen={isTimerOpen}
-        onClose={() => setIsTimerOpen(false)}
-        onSessionComplete={(minutes) => {
-          // Can record completed study session
-        }}
-      />
+      {timerMounted && (
+        <FocusTimerModal
+          isOpen={isTimerOpen}
+          onClose={() => setIsTimerOpen(false)}
+          onMinutesStudied={handleMinutesStudied}
+          todayMinutes={userProgress.dailyActivity[toDateKey()]?.minutes ?? 0}
+          goalMinutes={userProgress.dailyGoalMinutes}
+        />
+      )}
+
+      {isAccountOpen && <AccountModal isOpen={isAccountOpen} onClose={() => setIsAccountOpen(false)} />}
 
       {/* Footer */}
       <footer className="bg-white border-t border-slate-200 mt-auto py-6 sm:py-8 pb-safe">

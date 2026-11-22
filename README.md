@@ -27,6 +27,19 @@ Web ứng dụng học và luyện thi TOEIC cấp tốc nhắm thẳng mục ti
 4. **Kho Mẹo Thực Chiến Tỉ Lệ >90%**:
    - Mẹo bẫy Being + V3, Đáp án gián tiếp Part 2, Paraphrase, Liên từ vs Giới từ.
 
+5. **Theo Dõi Học Tập Mỗi Ngày**:
+   - Mục tiêu phút học/ngày (30–120 phút), tự cộng thời gian từ Phòng Tập Trung.
+   - Chuỗi ngày học thật (đứt khi bỏ 1 ngày), tính theo giờ địa phương.
+   - Nhật ký học 15 tuần dạng bản đồ nhiệt + tổng kết 7 ngày gần nhất.
+   - Đếm ngược tới ngày thi thật.
+6. **Phím Tắt Phòng Thi (máy tính)**: `A`–`D` / `1`–`4` chọn đáp án, `←` `→` chuyển câu, `Space` nghe audio, `F` đánh dấu.
+7. **Sao Lưu Bằng File**: tải file `.json` và khôi phục từ file (ngoài copy/paste).
+8. **Tài Khoản & Học Trên Mọi Thiết Bị** (Supabase):
+   - Đăng nhập bằng Google, email + mật khẩu, hoặc link qua email; quên/đổi mật khẩu, đổi tên, xóa tài khoản.
+   - Tự đồng bộ tiến độ, sổ câu sai, từ vựng, điểm thi giữa điện thoại / máy tính; học offline vẫn được, có mạng tự gộp.
+   - Cài đặt: xem [SUPABASE_SETUP.md](SUPABASE_SETUP.md). Không cấu hình thì app vẫn chạy, chỉ lưu trên 1 máy.
+9. **Chạy Offline**: sau lần mở đầu tiên, app hoạt động cả khi mất mạng (service worker) và có thể cài lên màn hình chính.
+
 ---
 
 ## 🛠️ Công Nghệ

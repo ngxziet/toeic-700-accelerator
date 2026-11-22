@@ -16,7 +16,7 @@ import {
   Calendar,
   List
 } from 'lucide-react';
-import confetti from 'canvas-confetti';
+import { fireConfetti } from '../lib/confetti';
 import { DailyLesson, UserProgress } from '../types/toeic';
 import { ROADMAP_DAYS } from '../data/roadmapData';
 import { TOEIC_TRICKS } from '../data/tricksData';
@@ -62,7 +62,7 @@ export const RoadmapView: React.FC<RoadmapViewProps> = ({
 
   const handleCompleteDay = (day: number) => {
     onMarkDayDone(day);
-    confetti({
+    fireConfetti({
       particleCount: 120,
       spread: 80,
       origin: { y: 0.5 }

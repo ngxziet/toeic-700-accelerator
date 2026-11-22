@@ -26,7 +26,7 @@ import {
   Zap,
   Repeat
 } from 'lucide-react';
-import confetti from 'canvas-confetti';
+import { fireConfetti } from '../lib/confetti';
 import { VocabItem, UserProgress, VocabTopic } from '../types/toeic';
 import { HIGH_FREQUENCY_VOCAB } from '../data/vocabData';
 import { AudioService } from '../lib/audioService';
@@ -164,7 +164,7 @@ export const VocabView: React.FC<VocabViewProps> = ({
     if (!currentWord) return;
     onSetSRSStatus(currentWord.id, status);
     if (status === 'mastered') {
-      confetti({
+      fireConfetti({
         particleCount: 60,
         spread: 60,
         origin: { y: 0.6 }
@@ -198,29 +198,61 @@ export const VocabView: React.FC<VocabViewProps> = ({
     setNewTranslation('');
     setIsAddModalOpen(false);
 
-    confetti({
+    fireConfetti({
       particleCount: 80,
       spread: 70,
       origin: { y: 0.5 }
     });
   };
 
-  const handleExportJSON = () => {
+  const handleExportJSON = async () => {
     const rawData = JSON.stringify(userProgress, null, 2);
-    navigator.clipboard.writeText(rawData);
-    setCopySuccess(true);
-    setTimeout(() => setCopySuccess(false), 2500);
+    try {
+      await navigator.clipboard.writeText(rawData);
+      setCopySuccess(true);
+      setTimeout(() => setCopySuccess(false), 2500);
+    } catch {
+      alert('Trình duyệt không cho phép sao chép. Hãy dùng nút "Tải File Sao Lưu" bên dưới.');
+    }
   };
 
-  const handleImportSubmit = () => {
+  const handleDownloadBackup = () => {
+    const blob = new Blob([JSON.stringify(userProgress, null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    const d = new Date();
+    const stamp = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    a.href = url;
+    a.download = `toeic-vibe-backup-${stamp}.json`;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  };
+
+  const importFromText = (text: string) => {
+    if (!confirm('Khôi phục sẽ GHI ĐÈ toàn bộ tiến độ hiện tại trên máy này. Tiếp tục?')) return;
     try {
-      onImportBackup(backupJSONInput);
+      onImportBackup(text);
       setIsBackupModalOpen(false);
       setBackupJSONInput('');
-      confetti({ particleCount: 70, spread: 60 });
+      fireConfetti({ particleCount: 70, spread: 60 });
     } catch {
-      alert('Dữ liệu JSON không hợp lệ!');
+      alert('Dữ liệu sao lưu không hợp lệ!');
     }
+  };
+
+  const handleImportSubmit = () => importFromText(backupJSONInput);
+
+  const handleImportFile = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    e.target.value = ''; // allow re-selecting the same file
+    if (!file) return;
+    if (file.size > 5 * 1024 * 1024) {
+      alert('File quá lớn (tối đa 5MB).');
+      return;
+    }
+    file.text().then(importFromText).catch(() => alert('Không đọc được file.'));
   };
 
   const topicsList = [
@@ -734,11 +766,24 @@ export const VocabView: React.FC<VocabViewProps> = ({
                   </>
                 )}
               </button>
+              <button
+                onClick={handleDownloadBackup}
+                className="w-full py-2.5 bg-white hover:bg-indigo-50 text-indigo-700 border border-indigo-200 font-bold text-xs rounded-xl transition-all flex items-center justify-center gap-2"
+              >
+                <FileText className="w-4 h-4" />
+                <span>Tải File Sao Lưu (.json)</span>
+              </button>
             </div>
 
             {/* Import Section */}
             <div className="p-4 bg-slate-50 rounded-2xl border border-slate-200 space-y-2">
               <span className="text-xs font-bold text-slate-900 block">2. Nhập Dữ Liệu Từ Máy Khác (Import)</span>
+              <label className="w-full py-2.5 bg-white hover:bg-slate-100 text-slate-700 border border-dashed border-slate-300 font-bold text-xs rounded-xl transition-all flex items-center justify-center gap-2 cursor-pointer">
+                <Upload className="w-4 h-4" />
+                <span>Chọn File Sao Lưu (.json)</span>
+                <input type="file" accept="application/json,.json" onChange={handleImportFile} className="sr-only" />
+              </label>
+              <p className="text-[10px] text-slate-400 text-center">hoặc dán mã sao lưu</p>
               <textarea
                 rows={3}
                 value={backupJSONInput}

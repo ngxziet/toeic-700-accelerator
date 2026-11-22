@@ -20,6 +20,8 @@ import {
 import { UserProgress } from '../types/toeic';
 import { ROADMAP_DAYS } from '../data/roadmapData';
 import { TOEIC_TRICKS } from '../data/tricksData';
+import { StudyStatsPanel } from './StudyStatsPanel';
+import { toDateKey } from '../lib/dates';
 
 interface DashboardProps {
   userProgress: UserProgress;
@@ -27,6 +29,8 @@ interface DashboardProps {
   onSelectDay: (day: number) => void;
   onOpenTimer: () => void;
   onResetProgress?: () => void;
+  onSetGoal: (minutes: number) => void;
+  onSetExamDate: (dateKey: string) => void;
 }
 
 export const Dashboard: React.FC<DashboardProps> = ({
@@ -35,6 +39,8 @@ export const Dashboard: React.FC<DashboardProps> = ({
   onSelectDay,
   onOpenTimer,
   onResetProgress,
+  onSetGoal,
+  onSetExamDate,
 }) => {
   // Find current day based on completed days
   const completedCount = userProgress.completedDays?.length || 0;
@@ -44,6 +50,10 @@ export const Dashboard: React.FC<DashboardProps> = ({
   const latestScore = userProgress.testScores && userProgress.testScores.length > 0
     ? userProgress.testScores[0]
     : null;
+
+  const previousScore = userProgress.testScores.length > 1 ? userProgress.testScores[1] : null;
+  const scoreDelta = latestScore && previousScore ? latestScore.totalScore - previousScore.totalScore : null;
+  const studiedToday = userProgress.lastActiveDate === toDateKey();
 
   const highSuccessTricks = TOEIC_TRICKS.filter(t => t.successRate >= 95);
 
@@ -106,7 +116,13 @@ export const Dashboard: React.FC<DashboardProps> = ({
               <span className="text-xl sm:text-3xl font-black text-slate-900">
                 {latestScore ? latestScore.totalScore : 'Chưa thi'}
               </span>
-              <span className="text-[10px] sm:text-xs font-bold text-emerald-600">Aim 700+</span>
+              {scoreDelta !== null && scoreDelta !== 0 ? (
+                <span className={`text-[10px] sm:text-xs font-bold ${scoreDelta > 0 ? 'text-emerald-600' : 'text-rose-600'}`}>
+                  {scoreDelta > 0 ? '▲' : '▼'} {Math.abs(scoreDelta)}
+                </span>
+              ) : (
+                <span className="text-[10px] sm:text-xs font-bold text-emerald-600">Aim 700+</span>
+              )}
             </div>
           </div>
           <div className="mt-2 text-[10px] sm:text-[11px] text-slate-500 flex items-center justify-between">
@@ -141,7 +157,11 @@ export const Dashboard: React.FC<DashboardProps> = ({
             </div>
           </div>
           <p className="mt-2 text-[10px] sm:text-[11px] text-slate-500 truncate">
-            {userProgress.streak > 0 ? 'Duy trì đều đặn' : 'Bắt đầu Ngày 1 hôm nay!'}
+            {userProgress.streak === 0
+              ? 'Học hôm nay để bắt đầu chuỗi!'
+              : studiedToday
+              ? '✓ Đã học hôm nay'
+              : '⚠ Học hôm nay để giữ chuỗi!'}
           </p>
         </div>
 
@@ -189,6 +209,14 @@ export const Dashboard: React.FC<DashboardProps> = ({
           </button>
         </div>
       </div>
+
+      {/* Daily goal, exam countdown & activity heatmap */}
+      <StudyStatsPanel
+        userProgress={userProgress}
+        onOpenTimer={onOpenTimer}
+        onSetGoal={onSetGoal}
+        onSetExamDate={onSetExamDate}
+      />
 
       {/* Today's Mission & Action Card */}
       <div className="bg-white rounded-3xl border border-slate-200 shadow-sm p-5 sm:p-8">
