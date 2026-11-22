@@ -127,6 +127,8 @@ export const describeError = (err: unknown): string => {
   if (m.includes('unable to validate email') || m.includes('invalid email')) return 'Email không hợp lệ.';
   if (m.includes('provider is not enabled')) return 'Cách đăng nhập này chưa được bật trong Supabase.';
   if (m.includes('failed to fetch') || m.includes('network')) return 'Không kết nối được máy chủ. Kiểm tra mạng.';
+  if (m.includes('permission denied'))
+    return 'Máy chủ chưa cấp quyền lưu dữ liệu (chạy lại file supabase/schema.sql trên Supabase).';
   if (m.includes('relation') && m.includes('does not exist'))
     return 'Chưa tạo bảng dữ liệu trên Supabase (chạy file supabase/schema.sql).';
   return msg || 'Đã có lỗi xảy ra.';
