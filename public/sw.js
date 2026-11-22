@@ -1,5 +1,5 @@
 /* TOEIC VIBE service worker — makes the app work offline after the first visit. */
-const VERSION = 'v1';
+const VERSION = 'v2';
 const CACHE = `toeic-vibe-${VERSION}`;
 const APP_SHELL = ['/', '/manifest.webmanifest', '/icon.svg'];
 
@@ -36,8 +36,8 @@ self.addEventListener('fetch', (event) => {
   if (request.mode === 'navigate') {
     event.respondWith(
       fetch(request)
-        .then((res) => putInCache('/', res))
-        .catch(() => caches.match('/'))
+        .then((res) => putInCache(url.pathname === '/' ? '/' : request, res))
+        .catch(() => caches.match(request).then((cached) => cached || caches.match('/')))
     );
     return;
   }

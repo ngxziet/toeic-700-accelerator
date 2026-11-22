@@ -301,6 +301,8 @@ export default function Home() {
           </div>
           <div>
             Kỷ luật 1 - 1.5h/ngày trong 40 ngày • Tối ưu hóa điểm số nhanh nhất
+            {' • '}
+            <a href="/privacy" className="underline hover:text-indigo-600">Quyền riêng tư</a>
           </div>
         </div>
       </footer>
