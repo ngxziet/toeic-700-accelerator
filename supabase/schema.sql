@@ -8,6 +8,11 @@ create table if not exists public.user_progress (
   updated_at timestamptz not null default now()
 );
 
+-- Newer Supabase projects don't grant table access to API roles by default.
+-- Only signed-in users get access; RLS below still limits them to their own row.
+revoke all on table public.user_progress from anon;
+grant select, insert, update, delete on table public.user_progress to authenticated;
+
 -- Row Level Security: every user can only see and change their own row.
 alter table public.user_progress enable row level security;
 
