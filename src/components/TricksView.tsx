@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { 
   Lightbulb, 
   Search, 
@@ -25,9 +25,23 @@ export const TricksView: React.FC<TricksViewProps> = ({
   onPracticeTrick,
   selectedTrickId,
 }) => {
-  const [selectedPart, setSelectedPart] = useState<ToeicPart | 'all'>('all');
+  // Opened from a roadmap day ("Đọc mẹo"): show that trick's part, open it and scroll to it,
+  // so the learner lands on the trick instead of searching a list of 24.
+  const linkedTrick = TOEIC_TRICKS.find(t => t.id === selectedTrickId);
+  const [selectedPart, setSelectedPart] = useState<ToeicPart | 'all'>(linkedTrick?.part ?? 'all');
   const [searchTerm, setSearchTerm] = useState<string>('');
-  const [expandedTrickId, setExpandedTrickId] = useState<string | null>(selectedTrickId || 'trick-p2-indirect');
+  const [expandedTrickId, setExpandedTrickId] = useState<string | null>(linkedTrick?.id ?? null);
+
+  useEffect(() => {
+    if (!linkedTrick) return;
+    setSelectedPart(linkedTrick.part);
+    setSearchTerm('');
+    setExpandedTrickId(linkedTrick.id);
+    const timer = setTimeout(() => {
+      document.getElementById(`trick-${linkedTrick.id}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 50);
+    return () => clearTimeout(timer);
+  }, [linkedTrick]);
 
   const filteredTricks = TOEIC_TRICKS.filter((trick) => {
     const matchesPart = selectedPart === 'all' || trick.part === selectedPart;
@@ -106,7 +120,8 @@ export const TricksView: React.FC<TricksViewProps> = ({
           return (
             <div
               key={trick.id}
-              className={`bg-white rounded-3xl border transition-all overflow-hidden ${
+              id={`trick-${trick.id}`}
+              className={`scroll-mt-32 bg-white rounded-3xl border transition-all overflow-hidden ${
                 isExpanded ? 'border-indigo-400 shadow-md ring-2 ring-indigo-500/10' : 'border-slate-200 shadow-sm hover:border-slate-300'
               }`}
             >

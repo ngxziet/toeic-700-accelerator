@@ -249,6 +249,10 @@ export default function Home() {
           if (tab === 'grammar') {
             setGrammarJump(false);
           }
+          if (tab === 'tricks') {
+            // The tab itself opens the full list; only "Đọc mẹo" links jump to one trick.
+            setSelectedTrickId(undefined);
+          }
           setCurrentTab(tab);
         }}
         userProgress={userProgress}
