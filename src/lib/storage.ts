@@ -19,6 +19,7 @@ export const createDefaultProgress = (): UserProgress => ({
   errorNotebook: [],
   masteredVocabIds: [],
   bookmarkedVocabIds: [],
+  readTrickIds: [],
   customVocabList: [],
   vocabSRSStatus: {},
   testScores: []
@@ -45,6 +46,7 @@ export const normalizeProgress = (raw: unknown): UserProgress => {
     errorNotebook: asArray(data.errorNotebook),
     masteredVocabIds: asArray<string>(data.masteredVocabIds),
     bookmarkedVocabIds: asArray<string>(data.bookmarkedVocabIds),
+    readTrickIds: asArray<string>(data.readTrickIds),
     customVocabList: asArray<VocabItem>(data.customVocabList),
     vocabSRSStatus: asRecord(data.vocabSRSStatus),
     testScores: asArray(data.testScores)
@@ -295,6 +297,15 @@ export const toggleVocabMastered = (vocabId: string): UserProgress => {
     current.masteredVocabIds.push(vocabId);
     current.vocabSRSStatus[vocabId] = 'mastered';
   }
+  saveProgress(current);
+  return current;
+};
+
+export const toggleTrickRead = (trickId: string): UserProgress => {
+  const current = getStoredProgress();
+  current.readTrickIds = current.readTrickIds.includes(trickId)
+    ? current.readTrickIds.filter(id => id !== trickId)
+    : [...current.readTrickIds, trickId];
   saveProgress(current);
   return current;
 };

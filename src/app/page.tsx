@@ -17,6 +17,7 @@ import {
   removeErrorFromNotebook,
   toggleVocabMastered,
   toggleBookmarkedVocab,
+  toggleTrickRead,
   addCustomVocab,
   deleteCustomVocab,
   setVocabSRSStatus,
@@ -188,6 +189,7 @@ export default function Home() {
   const handleRemoveError = (questionId: string) => setUserProgress(removeErrorFromNotebook(questionId));
   const handleToggleVocab = (vocabId: string) => setUserProgress(toggleVocabMastered(vocabId));
   const handleToggleBookmark = (vocabId: string) => setUserProgress(toggleBookmarkedVocab(vocabId));
+  const handleToggleTrickRead = (trickId: string) => setUserProgress(toggleTrickRead(trickId));
   const handleAddCustomVocab = (item: Omit<VocabItem, 'id' | 'isCustom' | 'createdAt'>) =>
     setUserProgress(addCustomVocab(item));
   const handleDeleteCustomVocab = (vocabId: string) => setUserProgress(deleteCustomVocab(vocabId));
@@ -301,6 +303,8 @@ export default function Home() {
 
         {currentTab === 'tricks' && (
           <TricksView
+            userProgress={userProgress}
+            onToggleRead={handleToggleTrickRead}
             onPracticeTrick={handleStartDrill}
             selectedTrickId={selectedTrickId}
           />

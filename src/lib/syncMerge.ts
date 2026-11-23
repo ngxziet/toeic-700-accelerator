@@ -75,6 +75,7 @@ export const mergeProgress = (preferred: UserProgress, other: UserProgress): Use
     errorNotebook,
     masteredVocabIds,
     bookmarkedVocabIds: union(preferred.bookmarkedVocabIds, other.bookmarkedVocabIds),
+    readTrickIds: union(preferred.readTrickIds ?? [], other.readTrickIds ?? []),
     customVocabList,
     vocabSRSStatus,
     testScores,

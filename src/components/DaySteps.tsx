@@ -23,7 +23,7 @@ export interface DayStep {
   detail: string;
   status: string;
   done: boolean;
-  /** False for reading the trick: nothing to check, so it doesn't count towards progress. */
+  /** False only when a step has nothing to check. */
   tracked: boolean;
   onClick: () => void;
 }
@@ -41,7 +41,7 @@ export function buildDaySteps({
   onStartFullTest,
   onOpenGrammar,
 }: DayStepsProps): DayStep[] {
-  const { exam, review, vocabCheck, grammar } = progress;
+  const { exam, review, vocabCheck, grammar, trick } = progress;
   const repeats = lesson.repeatCount ?? 0;
   const drillDetail =
     repeats > 0 && repeats < lesson.practiceQuestionCount
@@ -87,11 +87,19 @@ export function buildDaySteps({
   return [
     {
       key: 'trick',
-      title: 'Đọc mẹo',
+      title: 'Học mẹo',
       detail: lesson.keyTrickTitle,
-      status: 'khoảng 5 phút',
-      done: false,
-      tracked: false,
+      status: !trick
+        ? 'khoảng 5 phút'
+        : trick.status === 'mastered'
+        ? `Nắm vững · đúng ${trick.correct}/${trick.total} câu áp dụng`
+        : trick.answered > 0
+        ? `Đã luyện ${trick.answered}/${trick.total} câu · đúng ${trick.correct}`
+        : trick.read
+        ? `Đã học · còn ${trick.total} câu áp dụng để luyện`
+        : `Chưa học · có ${trick.total} câu áp dụng`,
+      done: progress.trickDone,
+      tracked: !!trick,
       onClick: () => onViewTrick(lesson.keyTrickId),
     },
     practice,

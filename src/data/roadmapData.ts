@@ -7,6 +7,7 @@ import { DRILL_INDEX, rowKinds } from './tests/drillIndex';
 import { QuestionKind, questionKinds } from './questionKinds';
 import { GrammarMastery, grammarMastery, grammarTopic } from './grammar/topics';
 import { vocabQuizId } from './vocabQuiz';
+import { TrickProgress, trickById, trickLearned, trickProgress } from './trickPractice';
 
 const ROADMAP_BASE: DailyLesson[] = [
   // --- PHASE 1: HIGH FREQUENCY FOUNDATION (DAYS 1-10) ---
@@ -748,6 +749,9 @@ export interface LessonProgress {
   /** The day's grammar topics and how far the learner is with each. */
   grammar: { topicId: string; title: string; mastery: GrammarMastery }[];
   grammarDone: boolean;
+  /** The day's trick: marked as read and/or practised. */
+  trick: TrickProgress | null;
+  trickDone: boolean;
   allDone: boolean;
 }
 
@@ -793,6 +797,10 @@ export function lessonProgress(lesson: DailyLesson, progress: UserProgress): Les
   }));
   const grammarDone = grammar.every(g => g.mastery.status === 'mastered');
 
+  const dayTrick = trickById(lesson.keyTrickId);
+  const trick = dayTrick ? trickProgress(dayTrick, progress) : null;
+  const trickDone = !trick || trickLearned(trick);
+
   return {
     drillDone,
     wordsDone,
@@ -803,6 +811,8 @@ export function lessonProgress(lesson: DailyLesson, progress: UserProgress): Les
     vocabCheck,
     grammar,
     grammarDone,
-    allDone: practiceDone && wordsComplete && vocabCheck.done && grammarDone,
+    trick,
+    trickDone,
+    allDone: trickDone && practiceDone && wordsComplete && vocabCheck.done && grammarDone,
   };
 }

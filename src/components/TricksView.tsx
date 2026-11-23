@@ -11,20 +11,37 @@ import {
   ShieldAlert, 
   Award,
   ChevronDown,
-  ChevronUp
+  ChevronUp,
+  BookCheck,
+  RotateCcw,
 } from 'lucide-react';
-import { ToeicPart, ToeicTrick } from '../types/toeic';
+import { ToeicPart, UserProgress } from '../types/toeic';
 import { TOEIC_TRICKS } from '../data/tricksData';
+import { TRICK_PASS_RATE, TrickProgress, trickLearned, trickPracticeIds, trickProgress } from '../data/trickPractice';
 
 interface TricksViewProps {
+  userProgress: UserProgress;
   onPracticeTrick: (questionIds: string[]) => void;
+  onToggleRead: (trickId: string) => void;
   selectedTrickId?: string;
 }
 
+export const TRICK_STATUS: Record<TrickProgress['status'], { label: string; cls: string }> = {
+  new: { label: 'Chưa học', cls: 'bg-slate-100 text-slate-600 border-slate-200' },
+  read: { label: 'Đã học', cls: 'bg-sky-50 text-sky-700 border-sky-200' },
+  practicing: { label: 'Đang luyện', cls: 'bg-amber-50 text-amber-800 border-amber-200' },
+  mastered: { label: 'Nắm vững', cls: 'bg-emerald-50 text-emerald-700 border-emerald-200' },
+};
+
 export const TricksView: React.FC<TricksViewProps> = ({
+  userProgress,
   onPracticeTrick,
+  onToggleRead,
   selectedTrickId,
 }) => {
+  const progressById = Object.fromEntries(TOEIC_TRICKS.map(t => [t.id, trickProgress(t, userProgress)]));
+  const learnedCount = TOEIC_TRICKS.filter(t => trickLearned(progressById[t.id])).length;
+  const masteredCount = TOEIC_TRICKS.filter(t => progressById[t.id].status === 'mastered').length;
   // Opened from a roadmap day ("Đọc mẹo"): show that trick's part, open it and scroll to it,
   // so the learner lands on the trick instead of searching a list of 24.
   const linkedTrick = TOEIC_TRICKS.find(t => t.id === selectedTrickId);
@@ -70,16 +87,27 @@ export const TricksView: React.FC<TricksViewProps> = ({
         <div>
           <div className="flex items-center gap-2 mb-1">
             <span className="px-2.5 py-0.5 text-xs font-bold bg-amber-100 text-amber-800 rounded-md">
-              BÍ KÍP THỰC CHIẾN ETS
+              {TOEIC_TRICKS.length} mẹo cho cả 7 Part
             </span>
-            <span className="text-xs text-slate-500 font-medium">{TOEIC_TRICKS.length} mẹo cho cả 7 Part</span>
           </div>
-          <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900">
-            Mẹo Làm Bài &amp; Nhận Diện Bẫy Đạt Chuẩn 700+
-          </h1>
+          <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900">Mẹo Làm Bài &amp; Nhận Diện Bẫy</h1>
           <p className="text-xs sm:text-sm text-slate-500 mt-1">
-            Được đúc kết từ hàng trăm đề thi ETS và các bộ đề Study4 mới nhất. Bỏ bớt thời gian dịch chữ, tăng gấp đôi tốc độ giải đề.
+            Đọc mẹo, bấm “Đã hiểu mẹo này”, rồi luyện bộ câu áp dụng. Đúng từ {Math.round(TRICK_PASS_RATE * 100)}% cả bộ là nắm vững.
           </p>
+          <div className="mt-3 flex flex-wrap items-center gap-2 text-xs font-bold">
+            <span className="px-2.5 py-1 rounded-lg bg-sky-50 text-sky-700 border border-sky-200">
+              Đã học {learnedCount}/{TOEIC_TRICKS.length}
+            </span>
+            <span className="px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200">
+              Nắm vững {masteredCount}/{TOEIC_TRICKS.length}
+            </span>
+            <span className="w-32 h-2 rounded-full bg-slate-100 overflow-hidden">
+              <span
+                className="block h-full bg-emerald-500 rounded-full"
+                style={{ width: `${(learnedCount / TOEIC_TRICKS.length) * 100}%` }}
+              />
+            </span>
+          </div>
         </div>
 
         {/* Search */}
@@ -116,6 +144,11 @@ export const TricksView: React.FC<TricksViewProps> = ({
       <div className="space-y-4">
         {filteredTricks.map((trick) => {
           const isExpanded = expandedTrickId === trick.id;
+          const tp = progressById[trick.id];
+          const status = TRICK_STATUS[tp.status];
+          const practiceIds = trickPracticeIds(trick);
+          const tested = userProgress.testedQuestions ?? {};
+          const wrongIds = practiceIds.filter(id => tested[id] && !tested[id].isCorrect);
 
           return (
             <div
@@ -138,8 +171,9 @@ export const TricksView: React.FC<TricksViewProps> = ({
                     <span className="px-2 py-0.5 text-[10px] font-bold rounded-md bg-slate-100 text-slate-600">
                       {trick.frequency}
                     </span>
-                    <span className="text-xs font-black text-emerald-600 flex items-center gap-1 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200">
-                      ✓ {trick.successRate}% Thành Công
+                    <span className={`text-[10px] font-bold px-2 py-0.5 rounded-md border ${status.cls}`}>
+                      {status.label}
+                      {tp.answered > 0 && ` · đúng ${tp.correct}/${tp.total}`}
                     </span>
                   </div>
 
@@ -246,15 +280,55 @@ export const TricksView: React.FC<TricksViewProps> = ({
                     </div>
                   </div>
 
-                  {/* Action Practice Button */}
-                  <div className="flex items-center justify-end gap-3 pt-2">
-                    <button
-                      onClick={() => onPracticeTrick(trick.sampleQuestionIds)}
-                      className="flex items-center gap-2 px-5 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold rounded-xl shadow-md transition-all hover:scale-[1.02]"
-                    >
-                      <Zap className="w-4 h-4 fill-white" />
-                      <span>Luyện Tập Mẹo Này Ngay ({trick.sampleQuestionIds.length} câu)</span>
-                    </button>
+                  {/* Mark as learned, then apply it */}
+                  <div className="p-4 rounded-2xl bg-white border border-slate-200 space-y-3">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <p className="text-xs text-slate-600">
+                        Bộ áp dụng: <strong>{tp.total} câu</strong> cùng dạng, lấy từ đề Full Test và ngân hàng câu hỏi.{' '}
+                        {tp.answered > 0 ? (
+                          <span>
+                            Đã làm {tp.answered}/{tp.total}, đúng <strong className="text-emerald-700">{tp.correct}</strong>.
+                          </span>
+                        ) : (
+                          <span>Chưa làm câu nào.</span>
+                        )}
+                      </p>
+                      <span className={`text-[11px] font-bold px-2 py-0.5 rounded-md border ${status.cls}`}>{status.label}</span>
+                    </div>
+                    <div className="h-1.5 rounded-full bg-slate-100 overflow-hidden">
+                      <div
+                        className="h-full rounded-full bg-emerald-500 transition-all"
+                        style={{ width: `${(tp.correct / tp.total) * 100}%` }}
+                      />
+                    </div>
+                    <div className="flex flex-col sm:flex-row gap-2 sm:justify-end">
+                      <button
+                        onClick={() => onToggleRead(trick.id)}
+                        className={`flex items-center justify-center gap-2 px-4 py-2.5 text-xs font-bold rounded-xl border transition-all ${
+                          tp.read
+                            ? 'bg-emerald-50 border-emerald-200 text-emerald-700 hover:bg-emerald-100'
+                            : 'bg-white border-slate-200 text-slate-700 hover:border-emerald-300 hover:text-emerald-700'
+                        }`}
+                      >
+                        <BookCheck className="w-4 h-4" />
+                        {tp.read ? 'Đã hiểu mẹo này ✓' : 'Đánh dấu: đã hiểu mẹo này'}
+                      </button>
+                      {wrongIds.length > 0 && (
+                        <button
+                          onClick={() => onPracticeTrick(wrongIds)}
+                          className="flex items-center justify-center gap-2 px-4 py-2.5 text-xs font-bold rounded-xl border border-rose-200 text-rose-700 bg-white hover:bg-rose-50"
+                        >
+                          <RotateCcw className="w-4 h-4" /> Làm lại {wrongIds.length} câu sai
+                        </button>
+                      )}
+                      <button
+                        onClick={() => onPracticeTrick(practiceIds)}
+                        className="flex items-center justify-center gap-2 px-5 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold rounded-xl shadow-md transition-all"
+                      >
+                        <Zap className="w-4 h-4 fill-white" />
+                        {tp.answered > 0 ? `Luyện lại ${tp.total} câu áp dụng` : `Luyện ${tp.total} câu áp dụng`}
+                      </button>
+                    </div>
                   </div>
                 </div>
               )}

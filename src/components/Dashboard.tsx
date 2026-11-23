@@ -1,12 +1,12 @@
 'use client';
 
 import React from 'react';
-import { Flame, ArrowRight, AlertCircle, CheckCircle2, TrendingUp, Clock, RotateCcw, SpellCheck, Trophy, CalendarDays } from 'lucide-react';
+import { Flame, ArrowRight, AlertCircle, CheckCircle2, TrendingUp, Clock, RotateCcw, Trophy, CalendarDays, Target } from 'lucide-react';
 import { UserProgress } from '../types/toeic';
 import { ROADMAP_DAYS, ROADMAP_PHASES, lessonProgress, nextLessonDay } from '../data/roadmapData';
-import { GRAMMAR_TOPICS, grammarMastery } from '../data/grammar/topics';
 import { DaySteps, buildDaySteps, nextDayStep } from './DaySteps';
 import { StudyStatsPanel } from './StudyStatsPanel';
+import { LearningOverview } from './LearningOverview';
 import { toDateKey } from '../lib/dates';
 
 interface DashboardProps {
@@ -68,8 +68,8 @@ export const Dashboard: React.FC<DashboardProps> = ({
   const previousScore = userProgress.testScores?.[1] ?? null;
   const scoreDelta = latestScore && previousScore ? latestScore.totalScore - previousScore.totalScore : null;
   const studiedToday = userProgress.lastActiveDate === toDateKey();
-  const grammarMastered = GRAMMAR_TOPICS.filter(t => grammarMastery(t.id, userProgress).status === 'mastered').length;
-  const nextGrammarTopic = GRAMMAR_TOPICS.find(t => grammarMastery(t.id, userProgress).status !== 'mastered') ?? GRAMMAR_TOPICS[0];
+  const answers = Object.values(userProgress.testedQuestions ?? {});
+  const correctAnswers = answers.filter(a => a.isCorrect).length;
   const wrongCount = userProgress.errorNotebook?.length || 0;
 
   const tiles = [
@@ -92,12 +92,12 @@ export const Dashboard: React.FC<DashboardProps> = ({
       onClick: onOpenTimer,
     },
     {
-      label: 'Ngữ pháp',
-      value: `${grammarMastered}/${GRAMMAR_TOPICS.length}`,
-      note: grammarMastered === GRAMMAR_TOPICS.length ? 'Đã nắm vững tất cả' : `Tiếp: ${nextGrammarTopic.title.split(' (')[0]}`,
-      icon: SpellCheck,
+      label: 'Câu đã làm',
+      value: String(answers.length),
+      note: answers.length > 0 ? `Đúng ${Math.round((correctAnswers / answers.length) * 100)}% (${correctAnswers} câu)` : 'Chưa làm câu nào',
+      icon: Target,
       tone: 'text-indigo-600 bg-indigo-50',
-      onClick: () => onOpenGrammar(nextGrammarTopic.id),
+      onClick: () => onNavigate('practice'),
     },
     {
       label: 'Sổ câu sai',
@@ -224,6 +224,9 @@ export const Dashboard: React.FC<DashboardProps> = ({
           );
         })}
       </section>
+
+      {/* What has been learned so far: tricks, grammar, words, accuracy per part */}
+      <LearningOverview userProgress={userProgress} onNavigate={onNavigate} onViewTrick={onViewTrick} onOpenGrammar={onOpenGrammar} />
 
       {/* Daily goal, exam countdown & activity heatmap */}
       <StudyStatsPanel userProgress={userProgress} onOpenTimer={onOpenTimer} onSetGoal={onSetGoal} onSetExamDate={onSetExamDate} />

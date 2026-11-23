@@ -148,6 +148,8 @@ export interface UserProgress {
   }[];
   masteredVocabIds: string[];
   bookmarkedVocabIds: string[];
+  /** Tricks the learner marked as read ("Đã hiểu mẹo này"). */
+  readTrickIds: string[];
   customVocabList: VocabItem[];
   vocabSRSStatus: Record<string, 'learning' | 'review' | 'mastered'>;
   testScores: {
