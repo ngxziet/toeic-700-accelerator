@@ -93,15 +93,17 @@ W: That's a good idea. The videos are already performing well, so it should be a
       ['How does the man propose to address the design team\'s workload?', ['Reusing the video clips as advertisements', 'Hiring two more designers', 'Ending the campaign early', 'Outsourcing the banner designs'], 'A', '"Could we reuse the video clips as ads instead?"', 'Bẫy: người nữ đề xuất làm mới thiết kế, không phải người nam'],
     ]),
   ...t.set('part3', 56,
-    `M: Ms. Ortiz, the elevator in the east wing is out of service again. Several tenants have complained about the stairs.
-W: I'm aware of it. The technician was here yesterday and replaced a control board, but it failed this morning.
-M: Then we should consider calling the manufacturer. The repairs keep costing us more than a new elevator would.
-W: I agree, but the board of directors will need to approve a replacement, and that could take months.
-M: Could we at least put up signs advising tenants about the delay?`,
+    `W1: Thanks for joining us, Mr. Lambert. I'm Nina, and this is my colleague, Joanna. We handle event planning for the hotel.
+M: Nice to meet you both. As I mentioned on the phone, my company is holding a two-day sales conference here in May.
+W2: We've reserved the main ballroom for you. Will you also need smaller rooms for group discussions?
+M: Yes, at least four. And our CEO would like to record her opening speech for employees overseas.
+W1: Our audiovisual team can do that. There's an extra charge, but it includes editing.
+M: That's fine. Could you send me a price estimate by Friday?
+W2: Certainly. I'll e-mail it to you tomorrow.`,
     [
-      ['What is the problem?', ['The elevator has broken down repeatedly', 'The stairs are blocked by construction', 'The tenants have not paid their rent', 'The technician has quit'], 'A', '"out of service again" và "it failed this morning" – hỏng nhiều lần.'],
-      ['What does the man suggest?', ['Contacting the manufacturer about the repairs', 'Hiring a new technician', 'Closing the east wing', 'Asking tenants to use another building'], 'A', '"we should consider calling the manufacturer."'],
-      ['Why might a replacement take a long time?', ['The board of directors must approve it', 'The elevator has to be shipped from abroad', 'The tenants refuse to pay for it', 'The building is being demolished'], 'A', '"the board of directors will need to approve a replacement, and that could take months."'],
+      ['What is the man planning?', ['A sales conference', 'A product launch', 'A hotel opening', 'A training trip abroad'], 'A', `"my company is holding a two-day sales conference here in May"`],
+      ['What does the man say the CEO wants?', ['A larger ballroom', 'A recording of her speech', 'A private dinner', 'A translator'], 'B', `"our CEO would like to record her opening speech"`],
+      ['What will Joanna do tomorrow?', ['Show the man the ballroom', 'Send a price estimate', 'Meet the audiovisual team', 'Edit a video'], 'B', `Joanna (giọng nữ thứ hai) nói "I'll e-mail it to you tomorrow" – "it" là bảng báo giá. Hội thoại 3 người: nhớ ai được giới thiệu tên gì.`, 'Bẫy: Friday là hạn chót anh ấy đưa ra'],
     ]),
   ...t.set('part3', 59,
     `W: Excuse me, is this the gate for flight 218 to Denver? The screen says it's been changed.
@@ -114,38 +116,43 @@ W: Oh, well, then I'll grab a coffee and get there with plenty of time.`,
       ['Why is the woman concerned about the boarding time?', ['She has a connecting flight in Denver', 'She has lost her boarding pass', 'She must pick up a friend', 'Her luggage is overweight'], 'A', '"I need to make a connection in Denver."'],
       ['What does the woman imply when she says, "I\'ll grab a coffee"?', ['She has enough time before boarding', 'She is too tired to board', 'She wants the man to bring her a coffee', 'She plans to change her flight'], 'A', 'Cô ấy có đủ thời gian trước khi lên máy bay.', 'Bẫy: "coffee" là chi tiết không quan trọng'],
     ]),
-  ...t.set('part3', 62,
-    `M: Are you attending the safety training on Thursday? It's required for all warehouse staff.
-W: I was planning to, but it overlaps with the inventory audit. I'd have to be in the warehouse at the same time.
-M: Maybe you can ask the supervisor to switch you to the Friday session. It's the same material.
-W: I'll try, but Friday is my day off. I'm not sure I'd want to come in.
-M: Then let me check whether the trainer can add you to a session on Monday.`,
+  ...t.graphic('part3', 62, 'Warehouse Inventory — Office Chairs',
+    'Model 220 (black) — 140 in stock\nModel 220 (gray) — 12 in stock\nModel 350 (black) — 0 in stock\nModel 350 (gray) — 65 in stock',
+    `M: Hi, this is Pedro from Brightline Interiors. I need forty office chairs, Model 350, in black, for a client's new office.
+W: Let me check our inventory. I'm afraid we don't have any of that color right now. The next shipment comes in three weeks.
+M: That's too late. The client moves in on the tenth. Do you have the same model in another color?
+W: We do, and we have more than enough.
+M: Then I'll check with the client. If she agrees, can you deliver by the eighth?
+W: Yes, as long as you confirm the order by Wednesday.`,
     [
-      ['Why is the woman unable to attend the Thursday training?', ['It conflicts with an inventory audit', 'She is on sick leave', 'The training has been canceled', 'She is not a warehouse employee'], 'A', '"it overlaps with the inventory audit."'],
-      ['Why does the woman hesitate to attend the Friday session?', ['It is her day off', 'The material is too difficult', 'The session is held in another city', 'The training is too expensive'], 'A', '"Friday is my day off."'],
-      ['What does the man offer to do?', ['Check whether the trainer can add her to a Monday session', 'Ask the supervisor to cancel the audit', 'Take her place at the audit', 'Pay for her to attend an outside course'], 'A', '"let me check whether the trainer can add you to a session on Monday."'],
+      ['Who most likely is the man?', ['An interior designer', 'A warehouse manager', 'A delivery driver', 'A furniture maker'], 'A', `"Pedro from Brightline Interiors" đặt ghế cho văn phòng mới của khách hàng.`],
+      ['Look at the graphic. How many chairs of the alternative item are in stock?', ['140', '12', '0', '65'], 'D', `Model 350 màu đen hết hàng → cùng mẫu màu khác: Model 350 gray → 65 chiếc (đủ cho 40).`, 'Bẫy: 0 là số của mẫu ban đầu; 12 là Model 220 gray'],
+      ['What must the man do by Wednesday?', ['Pay a deposit', 'Confirm the order', 'Visit the warehouse', 'Meet the client'], 'B', `"as long as you confirm the order by Wednesday"`],
     ]),
-  ...t.set('part3', 65,
-    `W: Have you seen the floor plan for the new office? The marketing team is going to be on the third floor, next to the kitchen.
-M: I saw it. It's noisy near the kitchen, though. Our design team would be distracted all day.
-W: That's a fair point. Could we ask facilities to swap the marketing and design teams?
-M: Maybe, but they've already labeled the rooms. I'd rather we talk to them during the Monday meeting.
-W: Good idea. And could you let the movers know we'll need access to the freight elevator?`,
+  ...t.graphic('part3', 65, 'Medical Center Directory',
+    'Floor 1 — Pharmacy and Reception\nFloor 2 — Children\'s Clinic\nFloor 3 — Eye Care\nFloor 4 — Physical Therapy',
+    `W: Excuse me, I have an appointment with Dr. Hassan at two. I hurt my shoulder playing tennis, and my doctor sent me here for exercises.
+M: Let me see. Yes, you're in the right building. Dr. Hassan works on the top floor.
+W: Thank you. Is there an elevator?
+M: It's around the corner, but it's very slow today. Some patients are using the stairs.
+W: I'll take the stairs, then. Do I need to pay now?
+M: No, you'll pay at the reception desk on the way out.`,
     [
-      ['What is the man\'s concern about the floor plan?', ['The design team would be distracted by noise from the kitchen', 'The office is too small for the team', 'The freight elevator is not working', 'The marketing team will not move in time'], 'A', '"It\'s noisy near the kitchen, though. Our design team would be distracted all day."'],
-      ['Why does the man want to wait until Monday to discuss the change?', ['The rooms have already been labeled', 'The facilities staff is on vacation', 'The movers are not available', 'The budget has not been approved'], 'A', '"they\'ve already labeled the rooms. I\'d rather we talk to them during the Monday meeting."', 'Bẫy: lý do là phòng đã dán nhãn'],
-      ['What will the man do this afternoon?', ['Inform the movers about access to the freight elevator', 'Ask facilities to swap the teams', 'Measure the rooms on the third floor', 'Review the design budget'], 'A', '"I\'ll do that this afternoon." – báo cho đơn vị chuyển nhà về thang hàng.', 'Bẫy: việc đổi phòng chưa được quyết định'],
+      ['Why is the woman visiting the medical center?', ['For an eye exam', 'For shoulder therapy', 'To pick up medicine', 'To bring her child'], 'B', `"I hurt my shoulder... sent me here for exercises" → vật lý trị liệu.`],
+      ['Look at the graphic. Which floor will the woman go to?', ['Floor 1', 'Floor 2', 'Floor 3', 'Floor 4'], 'D', `Dr. Hassan ở tầng trên cùng → Floor 4 (Physical Therapy).`],
+      ['When will the woman pay?', ['Before her appointment', 'When she leaves', 'Next week', 'Online'], 'B', `"you'll pay at the reception desk on the way out"`],
     ]),
-  ...t.set('part3', 68,
-    `W: Hi, I bought this blender last week, but it stopped working after two uses. I'd like a refund, please.
-M: I'm sorry to hear that. Do you have your receipt and the original packaging?
-W: I have the receipt, but I threw the box away. Is that a problem?
-M: It might be. Our policy requires the original packaging for refunds. However, I can offer you an exchange for an identical model.
-W: Hmm, I'd prefer a different brand, then. Could I get store credit instead?
-M: Yes, store credit is possible, but it has to be used within ninety days.`,
+  ...t.graphic('part3', 68, 'Recycling Collection Days',
+    'Paper — Monday\nPlastic — Tuesday\nGlass — Thursday\nElectronics — First Saturday of the month',
+    `M: Hi, Wendy. What are you going to do with all those boxes of old documents?
+W: The confidential ones have to be shredded first. Our shredding company comes on Friday.
+M: Then after that, the shredded paper can go out with the regular recycling.
+W: Right. So it'll be collected the following week. And what about the broken monitors in the storage room?
+M: Those go out on a different day. I'll put a reminder in the office calendar.
+W: Thanks. I'll ask the cleaning staff to help carry everything downstairs.`,
     [
-      ['What is the woman\'s problem?', ['The blender stopped working after only two uses', 'The blender is too large for her kitchen', 'The store charged her twice', 'The receipt has been lost'], 'A', '"it stopped working after two uses."'],
-      ['What is the store\'s policy on refunds?', ['Refunds require the original packaging', 'Refunds are given only in cash', 'Refunds are not allowed after one week', 'Refunds need a manager\'s signature'], 'A', '"Our policy requires the original packaging for refunds."', 'Bẫy: người nữ đã vứt hộp'],
-      ['What does the woman decide to request?', ['Store credit to buy a different brand', 'An identical blender', 'A full refund in cash', 'A repair at the store'], 'A', '"I\'d prefer a different brand, then. Could I get store credit instead?"'],
+      ['What does the woman say will happen on Friday?', ['Documents will be shredded.', 'Monitors will be repaired.', 'The office will close early.', 'New boxes will arrive.'], 'A', `"Our shredding company comes on Friday."`],
+      ['Look at the graphic. When will the shredded paper most likely be collected?', ['On Monday', 'On Tuesday', 'On Thursday', 'On Saturday'], 'A', `Giấy vụn đi cùng rác tái chế giấy, thu vào tuần sau → Paper — Monday.`, 'Bẫy: Saturday là ngày thu đồ điện tử (màn hình hỏng)'],
+      ['What will the woman ask the cleaning staff to do?', ['Shred documents', 'Carry items downstairs', 'Clean the storage room', 'Buy new monitors'], 'B', `"I'll ask the cleaning staff to help carry everything downstairs."`],
     ]),
 ];

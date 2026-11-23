@@ -28,11 +28,11 @@ Subject: Your Upcoming Stay
 
 Dear Ms. Wu,
 
-Thank you for booking a room with us from August 3 to August 6. Unfortunately, the room you reserved is under renovation. We have upgraded you to a suite on the top floor at no additional cost. Breakfast is included in your stay and is served daily from 6:30 to 10:00 A.M. in the Garden Restaurant.
+Thank you for booking a room with us from August 3 to August 6. [1] Unfortunately, the room you reserved is under renovation. [2] We have upgraded you to a suite on the top floor at no additional cost. [3] Breakfast is included in your stay and is served daily from 6:30 to 10:00 A.M. in the Garden Restaurant. [4]
 
 Sincerely,
 Paul Reyes, Reservations Manager`, [
-    ['Why did the hotel send the e-mail?', ['To inform her of a room change', 'To cancel her reservation', 'To ask for payment', 'To invite her to a conference'], 'A', 'Khách sạn thông báo đổi phòng do phòng đặt đang sửa chữa.'],
+    [`In which of the positions marked [1], [2], [3], and [4] does the following sentence best belong? "The suite also has a private balcony with a view of the lake."`, ['[1]', '[2]', '[3]', '[4]'], 'C', `"The suite also has..." phải đứng ngay sau câu nhắc đến "a suite on the top floor" → vị trí [3]. Mẹo: tìm từ nối/đại từ trong câu chèn ("The suite", "also") rồi tìm câu nhắc đến nó.`, 'Chèn câu [1]–[4]'],
     ['What is true about the suite?', ['It costs nothing extra.', 'It has a view of the garden.', 'It is available for one night only.', 'It must be paid for in advance.'], 'A', '"at no additional cost" – không tốn thêm phí.', 'Paraphrase: no additional cost → free'],
   ]),
   ...t.p7(153, 'Advertisement', 'advertisement', `Tech Haven Summer Sale!
@@ -42,7 +42,7 @@ From July 1 to July 10, all laptops are 20% off. Plus, buy any tablet and receiv
   ]),
   ...t.p7(155, 'Article', 'article', `City News — The downtown farmers' market will move to Harbor Square starting next month. Organizers say the new location offers more parking and space for up to 80 vendors. The market, which has operated on Maple Street for 12 years, will continue to open every Saturday morning. Local residents are encouraged to attend the opening day on April 5.`, [
     ['What is the article mainly about?', ['The relocation of a market', 'A new parking law', 'The opening of a restaurant', 'A street festival'], 'A', 'Bài báo nói về việc chợ nông sản chuyển địa điểm.'],
-    ['What is an advantage of the new location?', ['More parking space', 'Lower rent', 'Closer to the train station', 'Shorter opening hours'], 'A', '"offers more parking and space for up to 80 vendors."'],
+    ['The word "offers" in the second sentence is closest in meaning to', ['provides', 'suggests', 'sells', 'requests'], 'A', `"the new location offers more parking and space" = địa điểm mới có/cung cấp thêm chỗ đỗ xe → provides. Câu đồng nghĩa: thay từng đáp án vào câu gốc.`, 'Bẫy: suggests là nghĩa "đề nghị" của offer'],
   ]),
   ...t.p7(157, 'Invoice', 'single', `INVOICE #4418 — Bright Print Shop
 Customer: Greenway Dental
@@ -64,7 +64,7 @@ Payment due within 30 days. A 5% discount applies if paid within 10 days.`, [
   ]),
   ...t.p7(161, 'Customer Review', 'single', `★★★★☆  Posted by Julia M.
 The hotel room was clean and quiet, and the staff were very helpful when I asked for extra towels. However, the Wi-Fi connection kept dropping during the evening, which made it hard to work. Breakfast was excellent, especially the fresh fruit. I would stay here again if the internet were more reliable.`, [
-    ['What does the reviewer say about the staff?', ['They were helpful.', 'They were rude.', 'They were slow.', 'They were absent.'], 'A', '"the staff were very helpful when I asked for extra towels."'],
+    ['The word "reliable" in the last sentence is closest in meaning to', ['dependable', 'expensive', 'popular', 'modern'], 'A', `"if the internet were more reliable" = ổn định, đáng tin cậy → dependable.`],
     ['What was the reviewer\'s main complaint?', ['The Wi-Fi was unreliable.', 'The room was dirty.', 'The breakfast was poor.', 'The room was too noisy.'], 'A', '"the Wi-Fi connection kept dropping" – đây là điều không hài lòng chính.', 'Bẫy: breakfast được khen'],
   ]),
   ...t.p7(163, 'Memo', 'single', `MEMO
@@ -94,9 +94,9 @@ Enjoy food trucks, live music, and children's activities. Admission is free, but
     ['What must visitors pay for at the fair?', ['Pony rides', 'Admission', 'Children\'s activities', 'Volunteer training'], 'A', '"Admission is free, but tickets are required for the pony rides ($2 each)."'],
     ['When should volunteers arrive for setup?', ['Friday at 5:00 P.M.', 'Saturday at 10:00 A.M.', 'Saturday at 4:00 P.M.', 'Sunday morning'], 'A', '"Volunteers are needed for setup on Friday from 5:00 P.M."'],
   ]),
-  ...t.p7(169, 'Business News', 'article', `Local Company Expands — Brightwave Electronics announced Tuesday that it will hire 150 new workers at its Westford plant. The expansion follows strong sales of its energy-efficient home appliances. Production will increase by 30 percent by the end of next year. The company plans to post job openings on its website later this month.`, [
+  ...t.p7(169, 'Business News', 'article', `Local Company Expands — [1] Brightwave Electronics announced Tuesday that it will hire 150 new workers at its Westford plant. [2] The expansion follows strong sales of its energy-efficient home appliances. [3] Production will increase by 30 percent by the end of next year. [4] The company plans to post job openings on its website later this month.`, [
     ['Why is Brightwave Electronics expanding?', ['Its appliances are selling well', 'It is moving to another country', 'Its competitor has closed', 'It received a government fine'], 'A', '"The expansion follows strong sales of its energy-efficient home appliances."'],
-    ['When will the job openings be posted?', ['Later this month', 'Next week', 'Next year', 'On Tuesday'], 'A', '"plans to post job openings on its website later this month."'],
+    [`In which of the positions marked [1], [2], [3], and [4] does the following sentence best belong? "The plant currently employs about 400 people."`, ['[1]', '[2]', '[3]', '[4]'], 'B', `"The plant" cần đứng ngay sau câu nhắc đến "its Westford plant" → vị trí [2].`, 'Chèn câu [1]–[4]'],
   ]),
   ...t.p7(171, 'Registration Form', 'single', `Yoga Class Registration Form
 Name: Priya Shah
@@ -109,7 +109,7 @@ Payment: Please pay at the front desk before the first class.`, [
   ]),
   ...t.p7(173, 'Announcement', 'notice', `Attention, Staff. Starting next Monday, the cafeteria will change its hours. It will open at 7:30 A.M. instead of 8:00 A.M. and close at 2:00 P.M. A new salad bar will be available during lunch. We thank you for your feedback about the menu, and we are working on adding more vegetarian options soon.`, [
     ['What is changing in the cafeteria?', ['It will open earlier.', 'It will close permanently.', 'The menu will be removed.', 'It is moving to another floor.'], 'A', '"open at 7:30 A.M. instead of 8:00 A.M."'],
-    ['What is new in the cafeteria?', ['A salad bar', 'A coffee machine', 'A dessert counter', 'A seating area'], 'A', '"A new salad bar will be available during lunch."'],
+    ['The word "available" in the third sentence is closest in meaning to', ['offered', 'empty', 'possible', 'free'], 'A', `"A new salad bar will be available during lunch" = quầy salad được phục vụ → offered.`, 'Bẫy: free là nghĩa "rảnh" của available (người)'],
     ['What do managers plan to add soon?', ['More vegetarian options', 'Hot breakfast items', 'Outdoor seating', 'Longer hours'], 'A', '"we are working on adding more vegetarian options soon."'],
   ]),
 

@@ -10,9 +10,9 @@ The annual fire safety drill will take place on Wednesday, October 16, at 11:00 
     ['What should staff do when the alarm sounds?', ['Walk to the nearest exit and gather in the east lot', 'Take the elevator downstairs', 'Wait for the wardens inside their offices', 'Call the fire department'], 'A', '"walk calmly to the nearest exit and gather at the assembly point in the east parking lot."'],
   ]),
   ...t.p7(149, 'Article', 'article', `Hospital Launches Mobile Clinic
-Westfield General Hospital has launched a mobile clinic that will travel to rural communities across the county. The van, equipped with two examination rooms and a laboratory, will offer free health screenings twice a week. Hospital director Dr. Helen Park said the clinic aims to reach people who have difficulty traveling to the city.`, [
+[1] Westfield General Hospital has launched a mobile clinic that will travel to rural communities across the county. [2] The van, equipped with two examination rooms and a laboratory, will offer free health screenings twice a week. [3] Hospital director Dr. Helen Park said the clinic aims to reach people who have difficulty traveling to the city. [4]`, [
     ['What is the purpose of the mobile clinic?', ['To provide health services to rural residents', 'To sell medical equipment', 'To train new nurses', 'To advertise the hospital'], 'A', '"aims to reach people who have difficulty traveling to the city."'],
-    ['What can be inferred about people in rural communities?', ['They have difficulty reaching the city hospital.', 'They refuse medical treatment.', 'They already have a mobile clinic.', 'They prefer private hospitals.'], 'A', 'Suy luận từ "people who have difficulty traveling to the city".', 'Suy luận từ thông tin'],
+    [`In which of the positions marked [1], [2], [3], and [4] does the following sentence best belong? "Many of these residents live more than an hour from the nearest hospital."`, ['[1]', '[2]', '[3]', '[4]'], 'D', `"these residents" chỉ "people who have difficulty traveling to the city" ở câu cuối → vị trí [4].`, 'Chèn câu [1]–[4]'],
   ]),
   ...t.p7(151, 'E-mail', 'email', `From: Rachel Torres
 To: Jason Lee
@@ -24,7 +24,7 @@ Hi Jason, I've booked my flight to Toronto for the conference on May 14. I'm arr
   ]),
   ...t.p7(153, 'Advertisement', 'advertisement', `Summer Learning Camp — Ages 8–14
 Our camp combines outdoor activities with science experiments and creative writing. Sessions run from June 23 to August 1. Early bird registration closes May 31, and siblings receive a 10 percent discount. Transportation is not included, but a free shuttle is available from three city locations.`, [
-    ['Who is the camp for?', ['Children between eight and fourteen years old', 'Adults who want to learn science', 'Teachers', 'Children under eight'], 'A', '"Ages 8–14"'],
+    ['The word "combines" in the second sentence is closest in meaning to', ['mixes', 'compares', 'replaces', 'limits'], 'A', `"combines outdoor activities with science experiments" = kết hợp → mixes.`],
     ['What is NOT included in the camp fee?', ['Transportation', 'Outdoor activities', 'Science experiments', 'Creative writing'], 'A', '"Transportation is not included." – dạng câu hỏi NOT.', 'Dạng câu hỏi NOT'],
   ]),
   ...t.p7(155, 'Invoice', 'single', `INVOICE #5512 — Parkside Print Co.
@@ -73,7 +73,7 @@ Subject: Quarterly Targets
 
 Beginning next quarter, sales targets will be based on new client accounts rather than total revenue. Representatives who secure at least five new accounts will receive a bonus of $1,000. Training on the revised CRM system will be held on August 20.`, [
     ['What is the main change described in the memo?', ['Targets will be based on new client accounts', 'Targets will be based on total revenue', 'Bonuses will be eliminated', 'The sales team will be merged'], 'A', '"sales targets will be based on new client accounts rather than total revenue."'],
-    ['When will the CRM training take place?', ['On August 20', 'On August 9', 'Next quarter', 'On August 1'], 'A', '"Training on the revised CRM system will be held on August 20."'],
+    ['The word "secure" in the second sentence is closest in meaning to', ['obtain', 'protect', 'lock', 'fasten'], 'A', `"secure at least five new accounts" = giành được khách hàng mới → obtain.`, 'Bẫy: protect/lock là nghĩa "an toàn, khóa" của secure'],
   ]),
   ...t.p7(165, 'Letter', 'single', `Dear Ms. Okafor,
 Thank you for your application for the research assistant position. After careful consideration, we have decided to invite you for a second interview on Thursday, September 4. Please bring a sample of your published work. If the date is not convenient, you may contact our office to arrange an alternative.
@@ -88,12 +88,12 @@ Date: Saturday, July 19 · Gates open at noon
 Location: Hillside Park
 Tickets are $30 at the gate or $25 online. Children under twelve enter free. Food trucks will be available, but outside food and drinks are not permitted. In case of rain, the event will be moved to the Community Hall.`, [
     ['What is the advantage of buying tickets online?', ['They cost less than at the gate', 'They include food', 'They allow entry at a earlier time', 'They include parking'], 'A', 'Vé online $25, tại cổng $30.'],
-    ['Where will the event be held if it rains?', ['In the Community Hall', 'In Hillside Park', 'At the city stadium', 'It will be canceled'], 'A', '"the event will be moved to the Community Hall."'],
+    ['The word "permitted" in the fourth sentence is closest in meaning to', ['allowed', 'sold', 'provided', 'cooked'], 'A', `"outside food and drinks are not permitted" = không được phép → allowed.`],
   ]),
   ...t.p7(169, 'Business News', 'article', `Startup Acquired by Global Firm
-Pacific Analytics announced on Monday that it has acquired Brightline, a startup specializing in data visualization tools. The deal, valued at $45 million, will allow Pacific Analytics to expand its product line. Brightline\'s founders will remain with the company for at least two years to help integrate the new team.`, [
+[1] Pacific Analytics announced on Monday that it has acquired Brightline, a startup specializing in data visualization tools. [2] The deal, valued at $45 million, will allow Pacific Analytics to expand its product line. [3] Brightline\'s founders will remain with the company for at least two years to help integrate the new team. [4]`, [
     ['What did Pacific Analytics do?', ['It acquired a data visualization startup', 'It sold its main product', 'It moved its headquarters', 'It closed a factory'], 'A', '"has acquired Brightline, a startup specializing in data visualization tools."'],
-    ['How long will Brightline\'s founders stay with the company?', ['At least two years', 'Six months', 'Until the deal ends', 'Only one week'], 'A', '"remain with the company for at least two years."'],
+    [`In which of the positions marked [1], [2], [3], and [4] does the following sentence best belong? "The startup was founded only three years ago and has twenty employees."`, ['[1]', '[2]', '[3]', '[4]'], 'B', `"The startup" chỉ Brightline, "a startup specializing in..." ở câu đầu → vị trí [2].`, 'Chèn câu [1]–[4]'],
   ]),
   ...t.p7(171, 'Application Form', 'single', `SCHOLARSHIP APPLICATION FORM
 Applicant: Min-jun Park

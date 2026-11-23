@@ -14,13 +14,13 @@ Team, the trade show booth must be fully set up by 7:00 A.M. on Friday because i
   ]),
   ...t.p7(149, 'Notice', 'notice', `Notice to Tenants
 The building's water supply will be shut off from 8:00 A.M. to 2:00 P.M. this Saturday for pipe replacement. Please store enough water for the day. Tenants on the top three floors may experience low pressure until Sunday morning.`, [
-    ['Who is the notice most likely addressed to?', ['Building tenants', 'Plumbers', 'City officials', 'Tourists'], 'A', 'Thông báo gửi cho cư dân tòa nhà.'],
+    ['The word "store" in the third sentence is closest in meaning to', ['keep', 'sell', 'shop', 'display'], 'A', `"Please store enough water for the day" = trữ, giữ sẵn nước → keep.`, 'Bẫy: sell/shop liên quan nghĩa "cửa hàng" của store'],
     ['According to the notice, what might tenants on the top floors experience?', ['Low water pressure until Sunday morning', 'A power outage', 'Higher rent', 'Noisy construction'], 'A', '"may experience low pressure until Sunday morning."'],
   ]),
   ...t.p7(151, 'Article', 'article', `Museum Attendance Rises
-The Harbor Museum reported a 35 percent increase in visitors last year, the highest since it opened in 1995. Director Julia Ortiz attributed the growth to a new children's wing and extended weekend hours. She said the museum plans to add a rooftop café next spring.`, [
+[1] The Harbor Museum reported a 35 percent increase in visitors last year, the highest since it opened in 1995. [2] Director Julia Ortiz attributed the growth to a new children's wing and extended weekend hours. [3] She said the museum plans to add a rooftop café next spring. [4]`, [
     ['What is the main reason for the increase in attendance?', ['A new children\'s wing and extended hours', 'Free admission for everyone', 'A famous traveling exhibition', 'Lower ticket prices'], 'A', '"attributed the growth to a new children\'s wing and extended weekend hours."'],
-    ['What can be inferred about the museum\'s future?', ['It will open a café next spring.', 'It will close its children\'s wing.', 'It will reduce its weekend hours.', 'It will move to a new city.'], 'A', '"plans to add a rooftop café next spring."', 'Suy luận từ thông tin tương lai'],
+    [`In which of the positions marked [1], [2], [3], and [4] does the following sentence best belong? "It will offer views of the harbor and the city skyline."`, ['[1]', '[2]', '[3]', '[4]'], 'D', `"It will offer views" – "It" là quán cà phê trên sân thượng (rooftop café) ở câu cuối → vị trí [4].`, 'Chèn câu [1]–[4]'],
   ]),
   ...t.p7(153, 'Advertisement', 'advertisement', `Brightside Dental — New patients receive a free checkup and X-ray this month. Our experienced team offers evening and Saturday appointments. Mention this ad when booking to receive a 20% discount on teeth whitening.`, [
     ['What is offered to new patients?', ['A free checkup and X-ray', 'A free toothbrush', 'Free parking', 'A year of cleanings'], 'A', '"receive a free checkup and X-ray this month."'],
@@ -65,15 +65,15 @@ Subject: Waste Disposal Changes
 
 Starting next month, the office will remove individual trash bins. Please use the central recycling stations on each floor. Paper, plastic, and glass must be sorted into the marked bins. Failure to sort may result in a service fee.`, [
     ['What is the purpose of the memo?', ['To change waste disposal rules', 'To announce a holiday', 'To hire janitors', 'To order new computers'], 'A', 'Thông báo thay đổi quy định xử lý rác.'],
-    ['What can be inferred about the individual trash bins?', ['They will be removed.', 'They will be moved to the lobby.', 'They are being repaired.', 'They were recycled.'], 'A', '"the office will remove individual trash bins."'],
+    ['The word "marked" in the fourth sentence is closest in meaning to', ['labeled', 'graded', 'noticed', 'damaged'], 'A', `"sorted into the marked bins" = thùng có dán nhãn → labeled.`, 'Bẫy: graded là nghĩa "chấm điểm" của mark'],
   ]),
   ...t.p7(165, 'Letter to the Editor', 'single', `To the Editor,
-I read your article about the proposed bridge with great interest. While the project promises faster commutes, I am concerned that it will reduce the wetland habitat that migrating birds depend on. I urge the council to consider an alternative route.
+[1] I read your article about the proposed bridge with great interest. [2] While the project promises faster commutes, I am concerned that it will reduce the wetland habitat that migrating birds depend on. [3] I urge the council to consider an alternative route. [4]
 
 Sincerely,
 Maria Lopez`, [
     ['Why did Ms. Lopez write the letter?', ['To express concern about a bridge project', 'To praise a local artist', 'To apply for a job', 'To ask for a refund'], 'A', '"I am concerned that it will reduce the wetland habitat"'],
-    ['What does Ms. Lopez urge the council to do?', ['Consider an alternative route', 'Approve the bridge immediately', 'Close the wetland', 'Hire more engineers'], 'A', '"I urge the council to consider an alternative route."'],
+    [`In which of the positions marked [1], [2], [3], and [4] does the following sentence best belong? "Every spring, thousands of these birds stop there to rest."`, ['[1]', '[2]', '[3]', '[4]'], 'C', `"these birds" và "there" chỉ "migrating birds" và "the wetland habitat" ở câu trước → vị trí [3].`, 'Chèn câu [1]–[4]'],
   ]),
   ...t.p7(167, 'Building Notice', 'notice', `NOTICE
 Due to scheduled elevator maintenance in the North Tower, all visitors must use the South Tower elevators between May 3 and May 5. Staff with mobility needs should contact building security to arrange assistance.`, [
@@ -83,7 +83,7 @@ Due to scheduled elevator maintenance in the North Tower, all visitors must use 
   ...t.p7(169, 'Business News', 'article', `Local Startup Wins Grant
 GreenByte, a Riverside startup developing solar-powered sensors for farms, has received a $200,000 government grant. The founders plan to hire ten engineers and test the sensors on five farms this year. The CEO said the grant will accelerate the company's move into international markets.`, [
     ['What will GreenByte use the grant for?', ['Hiring engineers and testing sensors', 'Buying land', 'Paying off loans', 'Building a factory abroad'], 'A', '"plan to hire ten engineers and test the sensors on five farms"'],
-    ['What is suggested about GreenByte\'s future?', ['It will expand into international markets.', 'It will stop developing sensors.', 'It will merge with a larger company.', 'It will end its farm tests.'], 'A', '"will accelerate the company\'s move into international markets."'],
+    ['The word "accelerate" in the last sentence is closest in meaning to', ['speed up', 'pay for', 'slow down', 'announce'], 'A', `"the grant will accelerate the company's move" = đẩy nhanh → speed up.`],
   ]),
   ...t.p7(171, 'Training Request Form', 'single', `EMPLOYEE TRAINING REQUEST
 Employee: Kenji Mori

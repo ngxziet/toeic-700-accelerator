@@ -43,42 +43,42 @@ Subject: Workshop location change
 
 Dear participants,
 
-Due to a water leak in the training center, the Advanced Excel Workshop (131) _____ moved to Conference Room 3 on the second floor. The session will still begin at 9:00 A.M. on Thursday. Please bring your own laptop, (132) _____ the room has limited loaner computers. Our technician (133) _____ the projector before the session starts. If you have questions, (134) _____ me directly at extension 408.
+Due to a water leak in the training center, the Advanced Excel Workshop (131) _____ moved to Conference Room 3 on the second floor. The session will still begin at 9:00 A.M. on Thursday. Please bring your own laptop, (132) _____ the room has limited loaner computers. (133) _____ If you have questions, (134) _____ me directly at extension 408.
 
 Lydia`,
     [
       [['has been', 'have been', 'was being', 'is have'], 'A', 'Chủ ngữ "the workshop" số ít, và hành động đã xảy ra (bị động hiện tại hoàn thành) → has been.'],
       [['since', 'although', 'unless', 'despite'], 'A', 'Nối hai mệnh đề để chỉ lý do: vì phòng có ít máy tính mượn → since.', 'Liên từ chỉ lý do'],
-      [['will check', 'checks', 'checked', 'checking'], 'A', 'Hành động sẽ làm trước buổi học → will check.'],
+      [['A technician will set up the projector before the session starts.', 'The training center was built last year.', 'Lunch will not be served on Thursday.', 'Conference Room 3 is closed for repairs.'], 'A', `Đoạn nói chuẩn bị cho buổi học ở phòng mới (mang laptop) → câu chèn về chuẩn bị máy chiếu nối mạch. "Conference Room 3 is closed" mâu thuẫn với thông báo.`, 'Chọn câu điền'],
       [['contact', 'contacts', 'contacted', 'contacting'], 'A', 'Câu mệnh lệnh lịch sự: động từ nguyên mẫu.'],
     ]),
   ...t.p6(135, 'Notice: Museum Membership Program',
     `Friends of the Riverside Museum,
 
-We are delighted to announce the launch of our new membership program. For a yearly fee of $60, members receive free admission (135) _____ special exhibitions, a 10 percent discount in the museum shop, and early access to events. Members (136) _____ to attend a private evening tour each spring. (137) _____ you join before March 1, you will also receive a complimentary tote bag. (138) _____ more information, please visit our website.
+We are delighted to announce the launch of our new membership program. For a yearly fee of $60, members receive free admission (135) _____ special exhibitions, a 10 percent discount in the museum shop, and early access to events. (136) _____ (137) _____ you join before March 1, you will also receive a complimentary tote bag. (138) _____ more information, please visit our website.
 
 Sincerely,
 Museum Membership Office`,
     [
       [['to', 'at', 'for', 'of'], 'A', 'Cụm admission to = vào cửa đến.'],
-      [['are invited', 'invite', 'invited', 'inviting'], 'A', 'Bị động: thành viên được mời → are invited.', 'Bị động'],
+      [['Members are also invited to a private evening tour each spring.', 'The museum was designed by a famous architect.', 'Ticket prices for non-members will be lowered.', 'Photography is not allowed in the galleries.'], 'A', `Đoạn đang liệt kê quyền lợi hội viên → câu chèn nêu thêm quyền lợi ("also invited").`, 'Chọn câu điền'],
       [['If', 'Unless', 'Although', 'Until'], 'A', 'If = nếu: điều kiện đăng ký trước 1/3.'],
       [['For', 'To', 'Of', 'At'], 'A', 'Cụm For more information = để biết thêm thông tin.', 'Cụm cố định'],
     ]),
   ...t.p6(139, 'News Article: Remote Work Expansion',
     `Remote Work Expansion
 
-Gridline Technologies announced Wednesday that it will allow (139) _____ employees to work from home up to three days a week. The policy, which takes effect in May, applies to all departments (140) _____ manufacturing. Chief executive Helen Ng said the change was (141) _____ by feedback from a company-wide survey. Employees will still be required to attend team meetings in person on Mondays. The company said (142) _____ it would review the policy after six months.`,
+Gridline Technologies announced Wednesday that it will allow (139) _____ employees to work from home up to three days a week. The policy, which takes effect in May, applies to all departments (140) _____ manufacturing. Chief executive Helen Ng said the change was (141) _____ by feedback from a company-wide survey. Employees will still be required to attend team meetings in person on Mondays. (142) _____`,
     [
       [['eligible', 'eligibility', 'eligibly', 'eligibilities'], 'A', 'Tính từ "eligible" (đủ điều kiện) bổ nghĩa cho danh từ "employees".'],
       [['except', 'although', 'during', 'unless'], 'A', 'except = ngoại trừ: áp dụng cho mọi phòng ban trừ sản xuất.'],
       [['inspired', 'inspire', 'inspiring', 'inspiration'], 'A', 'Bị động: sự thay đổi được truyền cảm hứng bởi phản hồi → was inspired.', 'Bị động quá khứ'],
-      [['that', 'which', 'what', 'whether'], 'A', 'Sau "said" cần liên từ that để dẫn mệnh đề.', 'Mệnh đề danh ngữ với that'],
+      [['The company plans to review the policy after six months.', 'Gridline Technologies was founded in 1998.', 'Team meetings will no longer be held.', 'Manufacturing workers will also work from home.'], 'A', `Câu kết bài về chính sách mới: công ty sẽ xem xét lại sau 6 tháng. "Team meetings will no longer be held" và "Manufacturing workers..." mâu thuẫn với bài.`, 'Chọn câu điền'],
     ]),
   ...t.p6(143, 'Letter: Delayed Refund',
     `Dear Mr. Kowalski,
 
-Thank you for your patience while we (143) _____ your refund request. After reviewing your order, we have confirmed that the product was damaged during shipping. A refund of $180 (144) _____ to your original payment method within seven business days. We (145) _____ for the inconvenience this delay may have caused. (146) _____ you have any further concerns, please reply to this letter.
+Thank you for your patience while we (143) _____ your refund request. After reviewing your order, we have confirmed that the product was damaged during shipping. A refund of $180 (144) _____ to your original payment method within seven business days. We (145) _____ for the inconvenience this delay may have caused. (146) _____
 
 Sincerely,
 Customer Care Department`,
@@ -86,6 +86,6 @@ Customer Care Department`,
       [['process', 'processed', 'processing', 'processes'], 'A', 'Trong mệnh đề "while we …" dùng hiện tại đơn: we process.'],
       [['will be returned', 'returns', 'has returning', 'was returning'], 'A', 'Tiền được hoàn lại trong tương lai → bị động tương lai: will be returned.'],
       [['apologize', 'apologized', 'apologizing', 'apologies'], 'A', 'Chủ ngữ "We" + động từ nguyên mẫu → apologize.'],
-      [['Should', 'Would', 'Did', 'Could'], 'A', 'Đảo ngữ với "If" (= If you should have …) mang nghĩa lịch sự.', 'Đảo ngữ điều kiện'],
+      [['If you have any further concerns, please reply to this letter.', 'Our new catalog will be mailed next month.', 'The product you ordered is no longer available.', 'Shipping fees will increase starting in June.'], 'A', `Sau lời xin lỗi, câu kết thư thường mời khách liên hệ nếu còn thắc mắc. Các câu khác lạc chủ đề hoàn tiền.`, 'Chọn câu điền'],
     ]),
 ];

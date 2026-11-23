@@ -26,7 +26,7 @@ We are sorry for any inconvenience. If you need help carrying heavy items, pleas
 
 — Maple Tower Management`, [
     ['What is the purpose of the notice?', ['To announce an elevator inspection', 'To introduce a new manager', 'To explain a rent increase', 'To advertise an apartment'], 'A', '"The elevators in Building A will be inspected on Tuesday."'],
-    ['What should residents do if they need help with heavy items?', ['Use Building B', 'Wait until 1:00 P.M.', 'Contact the building office', 'Hire a moving company'], 'C', '"If you need help carrying heavy items, please contact the building office."'],
+    ['The word "inspected" in the first sentence is closest in meaning to', ['checked', 'painted', 'closed', 'replaced'], 'A', `"The elevators ... will be inspected" = được kiểm tra → checked.`],
   ]),
   ...t.p7(151, 'Advertisement', 'advertisement', `FRESH START CLEANING SERVICE
 
@@ -56,7 +56,7 @@ Best regards,
 Linda Hall
 Page Turner Books`, [
     ['Why did Ms. Hall write to Mr. Wright?', ['To tell him his book is ready', 'To ask him to pay a fee', 'To recommend a new book', 'To change an order number'], 'A', '"The book you ordered... has arrived at our store. You can pick it up."'],
-    ['What is Mr. Wright asked to bring?', ['A credit card', 'A photo ID', 'His order number', 'A library card'], 'C', '"Please bring this e-mail or your order number (#4482)."'],
+    ['The word "hold" in the second paragraph is closest in meaning to', ['keep', 'carry', 'grab', 'support'], 'A', `"We will hold the book for you until May 21" = giữ sách cho bạn → keep.`, 'Bẫy: carry/grab là nghĩa "cầm, nắm" của hold'],
   ]),
   ...t.p7(155, 'Memo', 'notice', `MEMO
 
@@ -76,13 +76,13 @@ Employees who cannot attend on that day may visit City Hospital later and show t
   ]),
   ...t.p7(158, 'Article', 'article', `New Bike Lanes Coming to Downtown
 
-The city of Westfield will add new bike lanes on three downtown streets this summer. The project will begin on June 1 and is expected to be finished by the end of August.
+The city of Westfield will add new bike lanes on three downtown streets this summer. [1] The project will begin on June 1 and is expected to be finished by the end of August.
 
-City officials say the new lanes will make cycling safer and help reduce traffic. "More people are riding bicycles to work every year," said Mayor Helen Ford. "We want to give them a safe way to travel."
+City officials say the new lanes will make cycling safer and help reduce traffic. [2] "More people are riding bicycles to work every year," said Mayor Helen Ford. "We want to give them a safe way to travel." [3]
 
-During construction, some parking spaces on Main Street will be closed. Drivers are asked to use the public parking garage on Second Avenue.`, [
+During construction, some parking spaces on Main Street will be closed. [4] Drivers are asked to use the public parking garage on Second Avenue.`, [
     ['What is the article mainly about?', ['A new parking garage', 'A plan to build bike lanes', 'An election for mayor', 'A bicycle race'], 'B', '"The city of Westfield will add new bike lanes on three downtown streets."'],
-    ['According to Mayor Ford, why are the lanes being built?', ['To attract tourists', 'Because more people cycle to work', 'To host a sports event', 'Because the roads are old'], 'B', '"More people are riding bicycles to work every year... We want to give them a safe way to travel."'],
+    [`In which of the positions marked [1], [2], [3], and [4] does the following sentence best belong? "About forty spaces will not be available."`, ['[1]', '[2]', '[3]', '[4]'], 'D', `"About forty spaces" nói rõ số chỗ đỗ xe bị đóng ở câu "some parking spaces on Main Street will be closed" → vị trí [4].`, 'Chèn câu [1]–[4]'],
     ['What are drivers asked to do during construction?', ['Avoid downtown completely', 'Use a parking garage on Second Avenue', 'Pay a higher parking fee', 'Drive more slowly'], 'B', '"Drivers are asked to use the public parking garage on Second Avenue."'],
   ]),
   ...t.p7(161, 'Invoice', 'single', `HOMETOWN OFFICE SUPPLY
@@ -120,19 +120,19 @@ Thank you,
 Ana Silva`, [
     ['Why did Ms. Silva write the e-mail?', ['To order a new product', 'To exchange a product', 'To complain about a late delivery', 'To ask about a race'], 'B', '"I would like to exchange them for a size 39."'],
     ['What is the problem with the shoes?', ['They are the wrong color.', 'They are damaged.', 'They are too small.', 'They arrived late.'], 'C', '"Unfortunately, they are too small."'],
-    ['What does Ms. Silva ask about?', ['The cost of shipping', 'The store\'s opening hours', 'A discount code', 'A new shoe design'], 'A', '"Will I have to pay for shipping?"'],
+    ['The word "kept" in the second paragraph is closest in meaning to', ['saved', 'continued', 'stayed', 'followed'], 'A', `"I have kept the original box" = vẫn giữ lại hộp → saved.`, 'Bẫy: continued là nghĩa "keep doing"'],
     ['What will happen on July 20?', ['The shoes will go on sale.', 'Ms. Silva will run in a race.', 'The store will close.', 'Ms. Silva will move.'], 'B', '"I am running in a race on that day."'],
   ]),
   ...t.p7(168, 'Article', 'article', `Greenway Supermarket Turns 25
 
-Greenway Supermarket celebrated its 25th anniversary last Saturday. The store was opened in 1999 by Robert and Mary Chen, who started with just five employees. Today, Greenway has three stores and more than 120 workers.
+Greenway Supermarket celebrated its 25th anniversary last Saturday. [1] The store was opened in 1999 by Robert and Mary Chen, who started with just five employees. [2] Today, Greenway has three stores and more than 120 workers.
 
-The Chens say the key to their success is fresh food from local farms. About 60 percent of the fruit and vegetables sold at Greenway come from farms within 50 kilometers of the city.
+The Chens say the key to their success is fresh food from local farms. [3] About 60 percent of the fruit and vegetables sold at Greenway come from farms within 50 kilometers of the city.
 
-To celebrate the anniversary, the stores offered free cake and coffee to all shoppers. Next year, the company plans to open a fourth store in the town of Milford. It will be the first Greenway store outside the city.`, [
+To celebrate the anniversary, the stores offered free cake and coffee to all shoppers. [4] Next year, the company plans to open a fourth store in the town of Milford. It will be the first Greenway store outside the city.`, [
     ['What is the article mainly about?', ['A new farm near the city', 'The anniversary of a supermarket', 'A cooking competition', 'The retirement of a store owner'], 'B', '"Greenway Supermarket celebrated its 25th anniversary."'],
     ['How many employees did Greenway have when it opened?', ['Five', 'Twenty-five', 'Sixty', 'One hundred twenty'], 'A', '"Started with just five employees."'],
-    ['According to the Chens, why has Greenway been successful?', ['Low prices', 'Long opening hours', 'Fresh food from local farms', 'A large parking lot'], 'C', '"The key to their success is fresh food from local farms."'],
+    [`In which of the positions marked [1], [2], [3], and [4] does the following sentence best belong? "They visit these farms themselves every month."`, ['[1]', '[2]', '[3]', '[4]'], 'C', `"these farms" chỉ "local farms" ở câu ngay trước → vị trí [3].`, 'Chèn câu [1]–[4]'],
     ['What is indicated about the store in Milford?', ['It opened last Saturday.', 'It will be the company\'s fourth store.', 'It will sell only vegetables.', 'It is the largest Greenway store.'], 'B', '"Next year, the company plans to open a fourth store in the town of Milford."'],
   ]),
   ...t.p7(172, 'Online Chat Discussion', 'single', `Kevin Moore [2:01 P.M.]

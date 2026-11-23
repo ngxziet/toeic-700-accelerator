@@ -40,48 +40,48 @@ export const PART6 = [
     `To: All Employees
 From: Office Administration
 
-Please note that the coffee machine on the fourth floor will be (131) _____ until Thursday for repairs. In the meantime, a temporary machine has been placed in the break room on the second floor. We (132) _____ the inconvenience. Staff who (133) _____ to report a fault should use the online form. (134) _____ the repairs are complete, the machine will be reinstalled on the fourth floor.
+Please note that the coffee machine on the fourth floor will be (131) _____ until Thursday for repairs. In the meantime, a temporary machine has been placed in the break room on the second floor. We (132) _____ the inconvenience. (133) _____ (134) _____ the repairs are complete, the machine will be reinstalled on the fourth floor.
 
 Thank you for your patience.`,
     [
       [['out of order', 'out of stock', 'out of place', 'out of date'], 'A', 'Cụm out of order = hỏng, không hoạt động; dùng ở dạng bị động "be out of order / be being repaired" ở đây.'],
       [['apologize for', 'apologizing for', 'apologized for', 'apologies for'], 'A', 'Chủ ngữ "We" + động từ hiện tại đơn: apologize for.'],
-      [['need', 'needs', 'needed', 'needing'], 'A', 'Đại từ quan hệ who đi với động từ số nhiều: who need.'],
+      [['To report a problem with the temporary machine, please use the online form.', 'Coffee prices in the cafeteria have gone up.', 'The fourth floor will be closed permanently.', 'New employees start work on Monday.'], 'A', `Đoạn nói máy pha cà phê tạm thời → câu chèn chỉ cách báo lỗi. "The fourth floor will be closed permanently" mâu thuẫn với việc lắp lại máy ở tầng 4.`, 'Chọn câu điền'],
       [['Once', 'Despite', 'Unless', 'Although'], 'A', 'Once = khi/sau khi: liên từ thời gian nối với mệnh đề.'],
     ]),
   ...t.p6(135, 'Letter: Job Offer',
     `Dear Ms. Walsh,
 
-We are delighted to offer you the position of Senior Analyst at Northgate Consulting. Your start date will be Monday, July 7. Your salary will be $78,000 per year, (135) _____ paid monthly. Please review the attached contract and (136) _____ it by June 25. If you have any questions regarding benefits, (137) _____ free to contact our HR team. We (138) _____ you to the Northgate family.
+We are delighted to offer you the position of Senior Analyst at Northgate Consulting. Your start date will be Monday, July 7. Your salary will be $78,000 per year, (135) _____ paid monthly. Please review the attached contract and (136) _____ it by June 25. (137) _____ We (138) _____ you to the Northgate family.
 
 Sincerely,
 Richard Osei, HR Director`,
     [
       [['paid', 'paying', 'pays', 'to pay'], 'A', 'Rút gọn mệnh đề bị động: salary (which is) paid monthly.'],
       [['sign', 'signing', 'signed', 'signs'], 'A', 'Sau "and" với "review" (động từ nguyên mẫu) → sign.'],
-      [['feel', 'felt', 'feeling', 'feels'], 'A', 'Câu mệnh lệnh lịch sự: feel free to + V nguyên mẫu.'],
+      [['Information about your health and retirement benefits is also attached.', 'Northgate Consulting was founded in 1985.', 'The position has been filled by another candidate.', 'Our offices are closed on weekends.'], 'A', `Thư mời nhận việc nêu lương, hợp đồng đính kèm → câu chèn về tài liệu phúc lợi cũng được đính kèm. "The position has been filled" mâu thuẫn với thư mời.`, 'Chọn câu điền'],
       [['welcome', 'welcomes', 'welcomed', 'welcoming'], 'A', 'Thì hiện tại đơn với chủ ngữ "We" → welcome.'],
     ]),
   ...t.p6(139, 'Article: Community Garden Project',
     `Community Garden Brings Neighbors Together
 
-The Maple Street Community Garden, which opened in April, has (139) _____ become a favorite meeting place for local families. Organizers say the garden now has more than one hundred plots, and most of them are (140) _____ by volunteers. The project was started by a group of retired teachers who wanted to teach children about healthy food. (141) _____ the garden is small, its impact on the neighborhood has been significant. Visitors can (142) _____ up for a plot at the city office.`,
+The Maple Street Community Garden, which opened in April, has (139) _____ become a favorite meeting place for local families. Organizers say the garden now has more than one hundred plots, and most of them are (140) _____ by volunteers. The project was started by a group of retired teachers who wanted to teach children about healthy food. (141) _____ the garden is small, its impact on the neighborhood has been significant. (142) _____`,
     [
       [['quickly', 'quick', 'quickness', 'quicken'], 'A', 'Trạng từ quickly bổ nghĩa cho động từ hiện tại hoàn thành "has become".'],
       [['maintained', 'maintain', 'maintaining', 'maintains'], 'A', 'Bị động: most of them are maintained by volunteers.'],
       [['Although', 'Because', 'Unless', 'Until'], 'A', 'Although = mặc dù, nối hai ý tương phản.', 'Liên từ nhượng bộ'],
-      [['sign', 'signing', 'signed', 'signs'], 'A', 'Sau "can" là động từ nguyên mẫu: sign up.'],
+      [['Residents who want a plot can sign up at the city office.', 'Retired teachers often travel abroad.', 'The garden will be closed until next April.', 'Fast food is popular with children.'], 'A', `Câu kết bài báo về vườn cộng đồng: cách đăng ký một mảnh vườn. Câu "closed until next April" mâu thuẫn (vườn đã mở từ tháng Tư).`, 'Chọn câu điền'],
     ]),
   ...t.p6(143, 'Notice: Building Maintenance',
     `NOTICE TO TENANTS
 
-The water supply to the Harbor Building will be interrupted on Saturday, April 12, from 8:00 A.M. to 2:00 P.M. The interruption is necessary (143) _____ new pipes are installed. Tenants are advised to store water in advance. Please note that the parking garage will (144) _____ open during this time. Emergency services (145) _____ still available by calling the building office. We (146) _____ for your understanding.
+The water supply to the Harbor Building will be interrupted on Saturday, April 12, from 8:00 A.M. to 2:00 P.M. The interruption is necessary (143) _____ new pipes are installed. Tenants are advised to store water in advance. Please note that the parking garage will (144) _____ open during this time. (145) _____ We (146) _____ for your understanding.
 
 Building Management`,
     [
       [['while', 'despite', 'although', 'unless'], 'A', 'While = trong khi; nối mệnh đề chỉ thời gian tiến hành việc lắp ống.', 'Liên từ while'],
       [['remain', 'remains', 'remaining', 'remained'], 'A', 'Sau động từ khuyết thiếu "will" → động từ nguyên mẫu: remain.'],
-      [['will', 'would', 'did', 'has'], 'A', 'Dịch vụ khẩn cấp sẽ vẫn sẵn có trong tương lai → will be.'],
+      [['In an emergency, please call the building office.', 'The Harbor Building was renovated in 2015.', 'Rent will increase by five percent next year.', 'The garage will be closed all day.'], 'A', `Sau các lưu ý trong thời gian cắt nước → câu chèn hướng dẫn liên hệ khẩn cấp. "The garage will be closed" mâu thuẫn với câu trước.`, 'Chọn câu điền'],
       [['appreciate', 'appreciated', 'appreciating', 'appreciation'], 'A', 'Chủ ngữ "We" + hiện tại đơn: appreciate.'],
     ]),
 ];

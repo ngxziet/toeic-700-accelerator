@@ -92,59 +92,68 @@ M: That sounds reasonable. Let's check in again at the end of the month.`,
       ['What does the man imply when he asks whether something is happening at home?', ['He is worried that personal problems may be affecting Jacob', 'He wants to visit Jacob\'s house', 'He thinks Jacob is lying about his grades', 'He wants to transfer Jacob to a boarding school'], 'A', 'Người nói muốn biết có vấn đề gia đình ảnh hưởng đến Jacob không.'],
     ]),
   ...t.set('part3', 56,
-    `W: Hi, I placed an order for a desk lamp last Tuesday, but the website shows it as shipped to a different address.
-M: I'm sorry about that. Could you give me the order number so I can check the details?
-W: It's 88214. I'm sure I entered my own address, which is on Maple Street.
-M: I see the issue. The system attached your account to an older address from two years ago. The package is still in our local depot, so we can redirect it.
-W: Great. Will that delay the delivery much?
-M: It should arrive the day after tomorrow. I'll send you an updated tracking link by email.`,
+    `M1: Good morning. Welcome to Fairway Motors. I'm Carl, and this is my colleague, Ian.
+W: Hi. I'm interested in leasing a car for my business. I drive to clients all over the region.
+M2: Then you'll want something fuel-efficient. Our hybrid sedans are very popular with sales professionals.
+W: That sounds good. What are the lease terms?
+M1: We offer two-year and three-year leases. The three-year option has lower monthly payments.
+W: I'd prefer the shorter one. My business may grow, and I might need a bigger vehicle later.
+M2: That makes sense. Let me get you a brochure with the prices, and you can take a test drive.`,
     [
-      ['What is the woman\'s problem?', ['Her order was shipped to the wrong address', 'The desk lamp arrived broken', 'The order was charged twice', 'The website is offline'], 'A', '"the website shows it as shipped to a different address."'],
-      ['What caused the problem?', ['Her account was linked to an old address', 'The delivery driver made a mistake', 'She typed the order number incorrectly', 'The depot lost the package'], 'A', '"The system attached your account to an older address from two years ago."', 'Bẫy: người nữ đã nhập đúng địa chỉ mới'],
-      ['What will the man send the woman?', ['An updated tracking link by email', 'A refund for the lamp', 'A new desk lamp', 'A phone number for the depot'], 'A', '"I\'ll send you an updated tracking link by email."'],
+      ['Why does the woman want a car?', ['For her business', 'For a family trip', 'For her son', 'For a short vacation'], 'A', `"I'm interested in leasing a car for my business."`],
+      ['Why does the woman prefer a two-year lease?', ['It has lower payments.', 'She may need a larger car later.', 'She is moving abroad.', 'It includes free repairs.'], 'B', `"My business may grow, and I might need a bigger vehicle later."`, 'Bẫy: lower payments là ưu điểm của gói 3 năm'],
+      ['What will Ian give the woman?', ['A contract', 'A brochure', 'A car key', 'A business card'], 'B', `Ian (giọng nam thứ hai): "Let me get you a brochure with the prices".`],
     ]),
   ...t.set('part3', 59,
-    `M: The apartment on Cedar Road is still available, and the landlord is willing to negotiate the rent. He's asking for eleven hundred a month, but he'd consider nine-fifty if we sign for two years.
-W: Two years is a long time. What's the catch? The kitchen looked a bit old when we visited.
-M: It's been updated since then, actually. He replaced the appliances last month. The only drawback is that the building doesn't have a lift.
-W: That's a problem for my mother, since she has trouble with stairs. But if we're on the second floor, maybe it's manageable.
-M: It's the third floor, I'm afraid. We could ask whether he'll consider a first-floor unit.`,
+    `W1: Kenji, Maria and I have been reviewing the results of the employee wellness survey.
+M: Oh, good. What did people say?
+W2: Most staff want healthier food options in the cafeteria. Right now there's only one salad on the menu.
+W1: And many asked for a quiet room where they can take short breaks.
+M: The cafeteria contract is renewed in July, so we could add healthier dishes then. A quiet room is harder. We don't have extra space.
+W2: What about the small meeting room on the third floor? It's hardly ever used.
+M: Good idea. Let's check the booking records to make sure.`,
     [
-      ['What is the man\'s main point?', ['The landlord may lower the rent for a two-year lease', 'The apartment has been sold', 'The kitchen is too small for them', 'The building has a lift'], 'A', '"he\'d consider nine-fifty if we sign for two years."'],
-      ['What is the woman concerned about?', ['The building has no lift and her mother has difficulty with stairs', 'The rent is too low for the landlord', 'The kitchen appliances are broken', 'The lease is too short'], 'A', '"That\'s a problem for my mother, since she has trouble with stairs."', 'Bẫy: nhà bếp đã được nâng cấp'],
-      ['What does the man suggest?', ['Asking whether a first-floor unit is available', 'Signing a one-year lease instead', 'Visiting the apartment at night', 'Calling a different landlord'], 'A', '"We could ask whether he\'ll consider a first-floor unit."'],
+      ['What are the speakers discussing?', ['The results of a survey', 'A new cafeteria manager', 'A building renovation', 'A health insurance plan'], 'A', `"reviewing the results of the employee wellness survey"`],
+      ['What will happen in July?', ['A survey will be repeated.', 'A cafeteria contract will be renewed.', 'A new floor will open.', 'Staff will move offices.'], 'B', `"The cafeteria contract is renewed in July"`],
+      ['What does Maria suggest?', ['Hiring a new chef', 'Using a meeting room as a quiet room', 'Extending lunch breaks', 'Adding more salads'], 'B', `Maria (W2): "What about the small meeting room on the third floor? It's hardly ever used." → dùng làm phòng nghỉ yên tĩnh.`],
     ]),
-  ...t.set('part3', 62,
-    `W: We need to file an incident report about the forklift that tipped over in aisle seven this morning. Nobody was injured, but the load was damaged.
-M: I saw it happen. The driver was moving too quickly around the corner, and the pallet wasn't secured properly.
-W: Should we bring in the safety officer to review the procedures?
-M: I think that's necessary. We've had two near-misses in that aisle in the past month, so it's clearly a recurring issue.
-W: Agreed. I'll also suspend the forklift until the inspection is complete.`,
+  ...t.graphic('part3', 62, 'Flight Options to Singapore',
+    'Flight 108 — Departs 7:00 — Arrives 15:30 — $640\nFlight 214 — Departs 10:30 — Arrives 19:00 — $520\nFlight 362 — Departs 13:15 — Arrives 21:45 — $480\nFlight 477 — Departs 23:50 — Arrives 8:20 (+1) — $410',
+    `M: Lina, I'm booking your flight to Singapore for the trade fair. Which flight would you like?
+W: The welcome dinner starts at eight in the evening, and I'd really like to be there.
+M: Then the latest you could take would get you there by seven. But it's more expensive than the afternoon one.
+W: That's fine. The dinner is important for meeting new suppliers. The company will approve it.
+M: OK. I'll also book a hotel near the convention center.
+W: Thanks. Please make sure it has a gym.`,
     [
-      ['What happened in aisle seven?', ['A forklift tipped over and damaged a load', 'A worker was injured by a falling box', 'A shelf collapsed under heavy weight', 'A delivery truck blocked the exit'], 'A', '"the forklift that tipped over in aisle seven... the load was damaged."'],
-      ['Why does the man think the safety officer should be involved?', ['The aisle has had repeated near-misses', 'The driver has asked for a transfer', 'The load has to be sent back to the supplier', 'The company is changing its insurance'], 'A', '"We\'ve had two near-misses in that aisle in the past month."', 'Bẫy: tai nạn chưa gây thương tích'],
-      ['What will the woman do?', ['Suspend the forklift until the inspection is complete', 'Fire the forklift driver', 'Repair the damaged load herself', 'Close aisle seven permanently'], 'A', '"I\'ll also suspend the forklift until the inspection is complete."'],
+      ['Why is the woman traveling to Singapore?', ['For a trade fair', 'For a job interview', 'For a vacation', 'For a training course'], 'A', `"your flight to Singapore for the trade fair"`],
+      ['Look at the graphic. Which flight will the woman take?', ['Flight 108', 'Flight 214', 'Flight 362', 'Flight 477'], 'B', `Phải đến trước 7 giờ tối (19:00) để dự tiệc lúc 8 giờ → chuyến muộn nhất là Flight 214 (đến 19:00).`, 'Bẫy: Flight 362 rẻ hơn nhưng đến 21:45'],
+      ['What does the woman ask the man to do?', ['Book a hotel with a gym', 'Cancel the dinner', 'Contact some suppliers', 'Get approval from a manager'], 'A', `"Please make sure it has a gym."`],
     ]),
-  ...t.set('part3', 65,
-    `M: The new feature still crashes when users upload large files. We need to decide whether to delay the release or ship it with a warning message.
-W: Shipping with a warning would upset customers, especially since we promised a fix in the last update. I'd rather wait two more weeks.
-M: The client is expecting delivery next Monday, though. If we miss it, they might look for another vendor.
-W: Then maybe we can ship a limited version with the file-size limit set to ten megabytes. The rest can come in the next update.
-M: That might work. Let me check with the developers whether the limit can be enforced on the server side.`,
+  ...t.graphic('part3', 65, 'Packaging Options',
+    'Plain box — $0.40 per unit\nPrinted box — $0.75 per unit\nRecycled box — $0.55 per unit\nGift box — $1.20 per unit',
+    `W: Mr. Price, we need to choose the packaging for our new line of candles before the factory starts production.
+M: Right. A lot of our customers have been asking us to be more environmentally friendly.
+W: True. But the printed boxes look much more attractive on store shelves.
+M: I think the customer feedback matters more. Let's go with the eco-friendly option.
+W: OK. I'll let the factory know today. Should we order samples first?
+M: Yes, ask them to send us a few before we place the full order.`,
     [
-      ['What problem is the team trying to solve?', ['A feature crashes when users upload large files', 'The client has not paid the invoice', 'The server is running too slowly', 'The release notes are incomplete'], 'A', '"The new feature still crashes when users upload large files."'],
-      ['Why does the woman oppose shipping with a warning message?', ['It would upset customers, who were promised a fix', 'It would violate the client\'s contract', 'It would cost too much to print', 'It would require two more weeks of testing'], 'A', '"would upset customers, especially since we promised a fix in the last update."'],
-      ['What does the woman propose?', ['Shipping a limited version with a ten-megabyte file limit', 'Delaying the release until the next year', 'Canceling the client\'s order', 'Removing the upload feature entirely'], 'A', '"maybe we can ship a limited version with the file-size limit set to ten megabytes."', 'Bẫy: người nam sẽ hỏi lập trình viên, không phải người nữ'],
+      ['What product are the speakers discussing?', ['Candles', 'Soap', 'Perfume', 'Tea'], 'A', `"our new line of candles"`],
+      ['Look at the graphic. How much will the company pay per box?', ['$0.40', '$0.75', '$0.55', '$1.20'], 'C', `Chọn phương án thân thiện môi trường → Recycled box → $0.55.`, 'Bẫy: $0.75 là hộp in đẹp mà người phụ nữ khen'],
+      ['What will the factory be asked to do?', ['Send some samples', 'Lower its prices', 'Start production today', 'Design a new logo'], 'A', `"ask them to send us a few before we place the full order"`],
     ]),
-  ...t.set('part3', 68,
-    `W: Are we on track for the spring gala? I need to know how many tables to order by Thursday.
-M: We've sold about two hundred tickets so far. Our target was three hundred, but the sponsors are still deciding.
-W: If the sponsors confirm this week, can we add a silent auction? It usually raises a lot more money than the raffle.
-M: That's a great idea, but the auction items have to be collected first, and several donors haven't responded yet.
-W: Then let's order tables for two hundred and fifty, and we can add more if the sponsors come through.`,
+  ...t.graphic('part3', 68, 'Staff Training Calendar — June',
+    'June 3 — Customer Service Skills\nJune 10 — Project Management\nJune 17 — Spreadsheet Basics\nJune 24 — Presentation Skills',
+    `M: Hi, Alicia. I see you signed up for the project management training next week.
+W: I did, but my manager just asked me to visit a client in Chicago that day.
+M: That's a shame. The next session on that topic isn't until September.
+W: Hmm. Is there another course in June I could take instead? I'm giving a big talk to the board in July.
+M: Then the one at the end of the month would be very useful.
+W: Great. Could you switch my registration?`,
     [
-      ['What is the status of the ticket sales?', ['About two hundred tickets have been sold, below the target', 'Ticket sales have exceeded the target', 'Ticket sales have been cancelled', 'The sponsors have bought all the tickets'], 'A', '"We\'ve sold about two hundred tickets so far. Our target was three hundred."'],
-      ['Why is the silent auction not yet possible?', ['The donors have not provided the auction items', 'The sponsors have rejected the idea', 'It is too expensive to organize', 'The gala venue does not allow auctions'], 'A', '"the auction items have to be collected first, and several donors haven\'t responded yet."', 'Bẫy: người nữ đề xuất đấu giá, người nam có ý kiến khác'],
-      ['What does the woman decide to do?', ['Order tables for two hundred and fifty guests', 'Order tables for three hundred guests', 'Cancel the order until the sponsors confirm', 'Hire additional staff for the auction'], 'A', '"let\'s order tables for two hundred and fifty, and we can add more."'],
+      ['Why can the woman not attend the training next week?', ['She will be visiting a client.', 'She is going on vacation.', 'The course is full.', 'She has a board meeting.'], 'A', `"my manager just asked me to visit a client in Chicago that day"`],
+      ['Look at the graphic. When will the woman most likely attend a training session?', ['June 3', 'June 10', 'June 17', 'June 24'], 'D', `Cô ấy sắp thuyết trình trước ban giám đốc, khóa cuối tháng hữu ích → June 24 (Presentation Skills).`, 'Bẫy: June 10 là khóa cô ấy phải hủy'],
+      ['What does the woman ask the man to do?', ['Change her registration', 'Call her manager', 'Book a flight', 'Prepare a talk'], 'A', `"Could you switch my registration?"`],
     ]),
 ];

@@ -39,20 +39,20 @@ export const PART6 = [
   ...t.p6(131, 'Notice: Library Membership Renewal',
     `Dear Member,
 
-Your library membership will expire on March 31. To keep (131) _____ our services, please renew before the due date. You can renew online, by phone, or at any branch. Members who renew early (132) _____ a free book bag. The renewal fee is ten dollars, (133) _____ is waived for students and seniors. If you have questions, please (134) _____ the front desk.
+Your library membership will expire on March 31. To keep (131) _____ our services, please renew before the due date. You can renew online, by phone, or at any branch. (132) _____ The renewal fee is ten dollars, (133) _____ is waived for students and seniors. If you have questions, please (134) _____ the front desk.
 
 Sincerely,
 Central Library`,
     [
       [['using', 'use', 'to use', 'used'], 'A', 'keep + V-ing: tiếp tục sử dụng.'],
-      [['will receive', 'receive', 'received', 'are receiving'], 'A', 'Lời hứa về kết quả tương lai → will receive.'],
+      [['Members who renew early will receive a free book bag.', 'The library was founded more than fifty years ago.', 'Overdue books must be returned by Friday.', 'Our parking lot will be repaved next week.'], 'A', `Đoạn đang nói về gia hạn thẻ (khi nào, ở đâu, phí) → câu chèn về quà cho người gia hạn sớm là hợp lý.`, 'Chọn câu điền'],
       [['which', 'who', 'whom', 'whose'], 'A', 'Thay thế cho "the renewal fee" (vật) → which.', 'Đại từ quan hệ which'],
       [['contact', 'contacting', 'contacted', 'contacts'], 'A', 'Câu mệnh lệnh lịch sự: please + động từ nguyên mẫu.'],
     ]),
   ...t.p6(135, 'Letter: Catering Booking',
     `Dear Ms. Patel,
 
-Thank you for choosing Olive Branch Catering for your company party. We (135) _____ your booking for 120 guests on Saturday, June 6. The menu includes grilled chicken, pasta, and a vegetarian option. If you (136) _____ any changes to the menu, please let us know by June 1. Our staff (137) _____ arrive at the venue at 4:30 P.M. to set up. (138) _____ the event, we will provide a full cleanup service.
+Thank you for choosing Olive Branch Catering for your company party. We (135) _____ your booking for 120 guests on Saturday, June 6. The menu includes grilled chicken, pasta, and a vegetarian option. If you (136) _____ any changes to the menu, please let us know by June 1. Our staff (137) _____ arrive at the venue at 4:30 P.M. to set up. (138) _____
 
 Best regards,
 Olive Branch Catering`,
@@ -60,26 +60,26 @@ Olive Branch Catering`,
       [['have confirmed', 'confirm', 'confirming', 'are confirmed'], 'A', 'Hành động vừa hoàn thành, ảnh hưởng hiện tại → have confirmed.'],
       [['wish to make', 'wishing to make', 'wished to make', 'to make'], 'A', 'If + hiện tại đơn (wish to make).'],
       [['will', 'would', 'have', 'did'], 'A', 'Lịch trình trong tương lai → will arrive.'],
-      [['After', 'Although', 'Despite', 'Unless'], 'A', 'After + danh từ: sau sự kiện, dọn dẹp.', 'Liên từ thời gian'],
+      [['After the event, our team will also clean up the venue.', 'Our restaurant is closed on Mondays.', 'The chicken is imported from overseas.', 'Please send your payment in cash only.'], 'A', `Câu trước: nhân viên đến lúc 4:30 để chuẩn bị → câu chèn tiếp tục trình tự: sau tiệc sẽ dọn dẹp.`, 'Chọn câu điền'],
     ]),
   ...t.p6(139, 'News Article: Bike Lanes',
     `City Council Approves Bike Lanes
 
-The city council voted on Tuesday to build 15 kilometers of new bike lanes across downtown. The project, which (139) _____ next spring, will connect the train station to the university. Council members said the lanes would reduce traffic and (140) _____ air pollution. Construction costs are estimated at two million dollars, (141) _____ will be covered by a federal grant. Residents who wish to comment (142) _____ the plan can attend a public hearing next Monday.`,
+The city council voted on Tuesday to build 15 kilometers of new bike lanes across downtown. The project, which (139) _____ next spring, will connect the train station to the university. Council members said the lanes would reduce traffic and (140) _____ air pollution. Construction costs are estimated at two million dollars, (141) _____ will be covered by a federal grant. (142) _____`,
     [
       [['will begin', 'begins', 'began', 'begin'], 'A', 'Dự án sẽ bắt đầu vào mùa xuân năm sau → will begin.'],
       [['reduce', 'reduced', 'reducing', 'reduces'], 'A', 'would reduce … and reduce (hai động từ nguyên mẫu song song).'],
       [['which', 'who', 'where', 'what'], 'A', 'Thay cho "construction costs" (vật) → which.', 'Đại từ quan hệ which'],
-      [['on', 'at', 'for', 'to'], 'A', 'comment on = bình luận về.'],
+      [['Residents can share their opinions at a public hearing next Monday.', 'The train station was built in 1920.', 'The university will raise its fees next year.', 'Parking downtown is now free on weekends.'], 'A', `Bài báo về quyết định của hội đồng thành phố → câu kết hợp lý: cư dân có thể góp ý tại buổi điều trần.`, 'Chọn câu điền'],
     ]),
   ...t.p6(143, 'Notice to Customers',
     `Notice to Customers
 
-Our downtown store will be closed on Monday, July 4, in observance of Independence Day. (143) _____, the store will reopen on Tuesday at 9 A.M. Online orders placed during the holiday will be shipped on July 5. We apologize for any (144) _____. Customers who (145) _____ questions can call our service line. Thank you for your patience, and we (146) _____ forward to serving you again.`,
+Our downtown store will be closed on Monday, July 4, in observance of Independence Day. (143) _____, the store will reopen on Tuesday at 9 A.M. Online orders placed during the holiday will be shipped on July 5. We apologize for any (144) _____. (145) _____ Thank you for your patience, and we (146) _____ forward to serving you again.`,
     [
       [['Afterward', 'Otherwise', 'Furthermore', 'Nevertheless'], 'A', 'Cửa hàng mở lại sau khi đóng cửa → Afterward (sau đó).'],
       [['inconvenience', 'inconvenient', 'inconveniently', 'inconvenienced'], 'A', 'Sau "any" cần danh từ → inconvenience.'],
-      [['have', 'has', 'having', 'to have'], 'A', 'Đại từ quan hệ who + động từ số nhiều have.'],
+      [['Customers with questions can call our service line.', 'Our new store opened last month in the mall.', 'Independence Day is a popular holiday for travel.', 'All employees must attend the safety training.'], 'A', `Sau lời xin lỗi vì bất tiện là hướng dẫn liên hệ khi có thắc mắc; câu sau "Thank you for your patience" nối mạch.`, 'Chọn câu điền'],
       [['look', 'looking', 'looked', 'looks'], 'A', 'we look forward to + V-ing, đây là dạng câu "we look forward to": động từ "look" hiện tại với chủ ngữ "we".', 'Cụm look forward to'],
     ]),
 ];

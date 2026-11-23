@@ -39,46 +39,46 @@ export const PART6 = [
   ...t.p6(131, 'Letter: New Mobile Banking Feature',
     `Dear Valued Customer,
 
-Beginning October 1, Westbank will introduce a new mobile banking feature that allows you to (131) _____ checks by taking a photo. The service is free of charge and will be available to all account holders. You (132) _____ to update your app to the latest version. If you have trouble (133) _____ the feature, please visit any branch. We are confident that this service (134) _____ make banking faster and more convenient.
+Beginning October 1, Westbank will introduce a new mobile banking feature that allows you to (131) _____ checks by taking a photo. The service is free of charge and will be available to all account holders. (132) _____ If you have trouble (133) _____ the feature, please visit any branch. We are confident that this service (134) _____ make banking faster and more convenient.
 
 Sincerely,
 Westbank Customer Service`,
     [
       [['deposit', 'depositing', 'deposited', 'deposits'], 'A', 'Sau động từ allow sb to + V nguyên mẫu → deposit.'],
-      [['will need', 'needed', 'need', 'are needed'], 'A', 'Thông báo cho tương lai → will need.'],
+      [['To use it, you will need to update your app to the latest version.', 'Westbank was founded more than a century ago.', 'Branch hours will be shortened on weekends.', 'Our credit card interest rates have changed.'], 'A', `Đoạn giới thiệu tính năng mới → câu chèn hướng dẫn cách dùng (cập nhật ứng dụng). Câu sau "If you have trouble using the feature" nối mạch.`, 'Chọn câu điền'],
       [['using', 'use', 'used', 'to use'], 'A', 'have trouble + V-ing.'],
       [['will', 'would', 'has', 'was'], 'A', 'Mệnh đề chính trong câu nói về tương lai → will make.'],
     ]),
   ...t.p6(135, 'E-mail: Welcome to Atlas Electronics',
     `Dear Ms. Nakamura,
 
-Welcome to Atlas Electronics! As discussed, your first week will be spent in our Chicago office, where you (135) _____ with the sales team. On Monday, you will receive your laptop and login credentials. Please bring a copy of your ID to the HR department. Your manager, Daniel Ruiz, (136) _____ meet you in the lobby at 8:30 A.M. (137) _____ any questions, do not hesitate to call me. We (138) _____ forward to working with you.
+Welcome to Atlas Electronics! As discussed, your first week will be spent in our Chicago office, where you (135) _____ with the sales team. On Monday, you will receive your laptop and login credentials. Please bring a copy of your ID to the HR department. (136) _____ (137) _____ any questions, do not hesitate to call me. We (138) _____ forward to working with you.
 
 Best regards,
 Greg Hunt, Sales Director`,
     [
       [['will shadow', 'shadowing', 'shadowed', 'shadows'], 'A', 'Hành động sẽ xảy ra trong tuần đầu tiên → will shadow.'],
-      [['will', 'to', 'has', 'does'], 'A', 'Dự định tương lai của người quản lý → will meet.'],
+      [['Your manager, Daniel Ruiz, will meet you in the lobby at 8:30 A.M.', 'Atlas Electronics opened its first store in 1995.', 'Our Chicago office will close at the end of the month.', 'Sales targets for next year have not been set.'], 'A', `Thư chào mừng nêu lịch ngày đầu (nhận laptop, mang giấy tờ) → câu chèn về người đón tiếp nối mạch.`, 'Chọn câu điền'],
       [['Should you have', 'Would you have', 'Had you have', 'Did you have'], 'A', 'Đảo ngữ với Should (= If you should have) mang nghĩa lịch sự.', 'Đảo ngữ điều kiện'],
       [['look', 'looking', 'looked', 'to look'], 'A', 'Cụm look forward to + V-ing; ở đây là dạng "We look forward to working" với chủ ngữ "We".'],
     ]),
   ...t.p6(139, 'News Article: Rooftop Farms',
     `Rooftop Farms Take Root in the City
 
-Across the city, rooftop gardens are growing (139) _____ popular. Many restaurants now grow herbs and vegetables on their roofs, which allows them to serve fresh produce. Experts say these farms (140) _____ reduce heat in summer and capture rainwater. The city government has offered tax credits to property owners (141) _____ install green roofs. Critics, however, point out that such projects are (142) _____ expensive to build, which means they remain limited to wealthier neighborhoods.`,
+Across the city, rooftop gardens are growing (139) _____ popular. Many restaurants now grow herbs and vegetables on their roofs, which allows them to serve fresh produce. Experts say these farms (140) _____ reduce heat in summer and capture rainwater. (141) _____ Critics, however, point out that such projects are (142) _____ expensive to build, which means they remain limited to wealthier neighborhoods.`,
     [
       [['increasingly', 'increase', 'increasing', 'increased'], 'A', 'Trạng từ bổ nghĩa cho "growing popular" → increasingly.'],
       [['can', 'must to', 'are', 'did'], 'A', 'Động từ khuyết thiếu can diễn tả khả năng.'],
-      [['who', 'which', 'whose', 'what'], 'A', 'Thay thế cho "property owners" (người) → who.', 'Đại từ quan hệ chỉ người'],
+      [['The city has also offered tax credits to owners who install green roofs.', 'Most restaurants in the city are open late.', 'Rainwater is not safe for drinking.', 'Heating costs have risen sharply this winter.'], 'A', `Sau lợi ích của nông trại trên mái là chính sách hỗ trợ của thành phố; câu sau "Critics, however..." đối lập với ý tích cực này.`, 'Chọn câu điền'],
       [['often', 'frequent', 'frequency', 'oftenness'], 'A', 'Trạng từ bổ nghĩa cho tính từ expensive → often.'],
     ]),
   ...t.p6(143, 'Notice: Early Registration',
     `Notice: Early Registration Closes Soon
 
-Registration for the Global Health Summit closes on Friday, May 15. Attendees who register by that date will receive a 20 percent discount. Late registrations (143) _____ accepted until May 30, but at the full price. (144) _____ registering, participants must provide their institution's name and a contact phone number. Once payment is received, a confirmation e-mail (145) _____ within 48 hours. We (146) _____ to see you at the summit!`,
+Registration for the Global Health Summit closes on Friday, May 15. Attendees who register by that date will receive a 20 percent discount. Late registrations (143) _____ accepted until May 30, but at the full price. (144) _____ Once payment is received, a confirmation e-mail (145) _____ within 48 hours. We (146) _____ to see you at the summit!`,
     [
       [['will be', 'are', 'will', 'was be'], 'A', 'Bị động tương lai → will be accepted.'],
-      [['Before', 'After', 'When', 'Until'], 'A', 'Before registering = trước khi đăng ký.', 'Liên từ thời gian'],
+      [["When registering, participants must provide their institution's name.", 'The summit was held in Geneva last year.', "Last year's discount was 30 percent.", 'Payment is not required to attend.'], 'A', `Đoạn hướng dẫn đăng ký (hạn, giảm giá, xác nhận) → câu chèn về thông tin cần cung cấp. "Payment is not required" mâu thuẫn với câu sau về thanh toán.`, 'Chọn câu điền'],
       [['will be sent', 'sends', 'is sent to', 'sent'], 'A', 'Email sẽ được gửi trong tương lai → will be sent.'],
       [['hope', 'hoping', 'hoped', 'hopes'], 'A', 'Hiện tại đơn với chủ ngữ "We": hope to see.'],
     ]),

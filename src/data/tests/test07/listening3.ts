@@ -92,58 +92,64 @@ W1: I'll compare three quotes by Wednesday and send them over.`,
       ['What will the woman do by Wednesday?', ['Compare three quotes from suppliers', 'Pay the printing company', 'Cancel the booth upgrade', 'Hire a designer'], 'A', '"I\'ll compare three quotes by Wednesday."'],
     ]),
   ...t.set('part3', 56,
-    `W: Thanks for seeing me, Mr. Hale. I wanted to discuss my long-term career growth at the company.
-M: Of course. You've done excellent work on the Dublin project. We're considering you for a team lead role next year.
-W: That's wonderful to hear. What would I need to do to be ready?
-M: Take the management course we offer in the fall, and start mentoring two junior staff members this quarter.
-W: I'll sign up for the course tomorrow and speak with the team leads about mentoring.`,
+    `W: Leo, did you see the e-mail from the building manager? The elevators will be shut down for maintenance all day on Thursday.
+M: Thursday? That's when the new copy machine is being delivered.
+W: Oh, right. And we're on the ninth floor.
+M: I'll call the supplier and ask if they can deliver on Friday instead.
+W: Good idea. If they can't, maybe the building manager can give us a different day for the maintenance.`,
     [
-      ['What is the purpose of the meeting?', ['To discuss career growth', 'To report a budget error', 'To schedule a holiday', 'To hire an assistant'], 'A', '"I wanted to discuss my long-term career growth."'],
-      ['What role is the woman being considered for?', ['Team lead', 'Project manager', 'Sales director', 'Trainer'], 'A', '"considering you for a team lead role next year."'],
-      ['What does the man recommend she do this quarter?', ['Mentor two junior staff members', 'Take a vacation', 'Move to Dublin', 'Change departments'], 'A', '"start mentoring two junior staff members this quarter."', 'Bẫy: khóa học là mùa thu, không phải quý này'],
+      ['What will happen on Thursday?', ['The elevators will be shut down.', 'The office will close.', 'A new manager will start.', 'The building will be painted.'], 'A', `"The elevators will be shut down for maintenance all day on Thursday."`],
+      [`What does the woman imply when she says, "And we're on the ninth floor"?`, ['The office has a good view.', 'Carrying the machine upstairs would be difficult.', 'The building manager is nearby.', 'They should move to a lower floor.'], 'B', `Thang máy ngừng mà văn phòng ở tầng 9 → khiêng máy photocopy lên rất khó.`],
+      ['What will the man do next?', ['Contact the supplier', 'Meet the building manager', 'Cancel the order', 'Use the stairs'], 'A', `"I'll call the supplier and ask if they can deliver on Friday"`],
     ]),
   ...t.set('part3', 59,
-    `M: The parking garage will be closed this weekend for painting, so we'll need to park on the street.
-W: That's going to be a problem for the visitors coming on Saturday. The street parking fills up quickly.
-M: I already talked to the city. They'll allow us to use the lot behind the library for free.
-W: Great. Let's post a notice on the website and send a reminder email to everyone attending.
-M: I'll draft the notice this afternoon.`,
+    `M: Hi, Ellen. I'm putting together the list of speakers for the industry conference. Would you be interested in giving a talk?
+W: I'd love to, but I'm still new to this field. I've only been here for six months.
+M: Actually, that's why I asked. One session is about starting a career in logistics.
+W: Oh, I see. In that case, I'd be happy to share my experience.
+M: Great. The talk is twenty minutes long. Please send me a title and short summary by the end of the month.`,
     [
-      ['Why is the parking garage closed?', ['It is being painted', 'It has flooded', 'It is being demolished', 'It is reserved for an event'], 'A', '"closed this weekend for painting".'],
-      ['Where will visitors be able to park?', ['In the lot behind the library', 'On the street', 'In the garage', 'In a hotel parking lot'], 'A', '"use the lot behind the library for free."'],
-      ['What will the man do this afternoon?', ['Draft the notice', 'Call the city', 'Repaint the garage', 'Send a reminder'], 'A', '"I\'ll draft the notice this afternoon."', 'Bẫy: người gửi nhắc là người phụ nữ'],
+      ['What does the man ask the woman to do?', ['Speak at a conference', 'Organize a session', 'Attend a training course', 'Write a report'], 'A', `"Would you be interested in giving a talk?"`],
+      [`Why does the man say, "Actually, that's why I asked"?`, ['To apologize for asking too late', 'To explain that her lack of experience suits the session', 'To ask her to work longer hours', 'To suggest she find another speaker'], 'B', `Cô ấy ngại vì mới vào nghề; anh nói đó chính là lý do → phiên nói về khởi đầu sự nghiệp, hợp với người mới.`],
+      ['What should the woman send by the end of the month?', ['A title and summary', 'A registration fee', 'Her résumé', 'A list of speakers'], 'A', `"Please send me a title and short summary by the end of the month."`],
     ]),
-  ...t.set('part3', 62,
-    `W: Dr. Abbott's office, how can I help you?
-M: I need to reschedule my appointment on Thursday. I've been called to a meeting out of town.
-W: I can move you to next Monday morning, or Wednesday at four, if that suits you better.
-M: Wednesday would be fine, but my insurance requires a referral before the visit. Can you check that for me?
-W: Of course. Your referral is still valid until the end of the month, so the Wednesday appointment is covered.`,
+  ...t.graphic('part3', 62, 'Office Seating Plan',
+    'Desk 1 — by the window\nDesk 2 — next to the printer\nDesk 3 — near the kitchen\nDesk 4 — beside the manager\'s office',
+    `M: Hi, Sofia. Welcome to the team! Have you been shown your desk yet?
+W: Not yet. I was told there are a few empty ones.
+M: Yes, there are. The one by the window is taken, though. Tom just moved there.
+W: I see. I'd like to avoid noise if possible. I have a lot of phone calls with clients.
+M: Then don't take the one next to the printer or the one near the kitchen. The last one is quiet.
+W: Perfect, I'll take that one. Could you help me set up my computer?`,
     [
-      ['Why does the man need to reschedule?', ['He must attend a meeting out of town', 'He is feeling better', 'He lost his insurance card', 'The doctor is traveling'], 'A', '"I\'ve been called to a meeting out of town."'],
-      ['Which appointment does the man choose?', ['Wednesday at four', 'Next Monday morning', 'Thursday morning', 'Friday at noon'], 'A', '"Wednesday would be fine".'],
-      ['What does the woman confirm about the referral?', ['It is still valid until the end of the month', 'It has expired', 'It must be renewed by phone', 'It is only valid for Monday'], 'A', '"Your referral is still valid until the end of the month."'],
+      ['Why does the woman want a quiet desk?', ['She makes many calls with clients.', 'She has a headache.', 'She writes long reports.', 'She works the night shift.'], 'A', `"I have a lot of phone calls with clients."`],
+      ['Look at the graphic. Which desk will the woman use?', ['Desk 1', 'Desk 2', 'Desk 3', 'Desk 4'], 'D', `Bàn cạnh cửa sổ đã có người; tránh máy in và bếp → bàn còn lại yên tĩnh: Desk 4.`, 'Bẫy: Desk 1 đã có Tom ngồi'],
+      ['What does the woman ask the man to do?', ['Introduce her to a manager', 'Help her set up a computer', 'Move the printer', 'Show her the kitchen'], 'B', `"Could you help me set up my computer?"`],
     ]),
-  ...t.set('part3', 65,
-    `M: Hi Elena, I want to talk about the mentoring program. Some participants feel they're not getting enough feedback.
-W: That's surprising. We meet every two weeks, and I've been giving detailed notes after each session.
-M: Maybe the notes arrive too late to be useful. Could you send them within twenty-four hours instead?
-W: I can do that, but the mentees also need to take initiative. I'll include some questions to encourage them to reflect.
-M: That sounds balanced. Let's test it for the next two months.`,
+  ...t.graphic('part3', 65, 'Car Rental Rates (per day)',
+    'Compact — $35\nMidsize — $48\nMinivan — $70\nSUV — $85',
+    `W: Hi, I reserved a compact car for three days, but I'm traveling with my coworkers now. There are six of us.
+M: Then you'll need something bigger. A seven-seat vehicle would be the best choice.
+W: OK, and we'll have a lot of bags, too.
+M: The minivan has plenty of room for luggage, and it's cheaper than the SUV.
+W: Great, we'll take that. Is the gas tank full?
+M: Yes, and please return it full, or there will be a fueling fee.`,
     [
-      ['What is the main problem in the mentoring program?', ['Participants feel they get too little feedback', 'The meetings are too long', 'The mentors are too young', 'The budget is too small'], 'A', '"Some participants feel they\'re not getting enough feedback."'],
-      ['What does the man suggest?', ['Sending notes within twenty-four hours', 'Meeting every week', 'Canceling the program', 'Hiring more mentors'], 'A', '"Could you send them within twenty-four hours instead?"'],
-      ['What will the woman add to encourage the mentees?', ['Questions to reflect on', 'A bonus', 'A longer schedule', 'A new mentor'], 'A', '"I\'ll include some questions to encourage them to reflect."'],
+      ['Why does the woman need a different car?', ['More people are traveling with her.', 'Her trip is longer.', 'Her original car is damaged.', 'She wants a cheaper car.'], 'A', `"I'm traveling with my coworkers now. There are six of us."`],
+      ['Look at the graphic. How much will the woman pay per day?', ['$35', '$48', '$70', '$85'], 'C', `Họ chọn minivan (rộng, rẻ hơn SUV) → $70.`, 'Bẫy: $35 là xe compact đã đặt trước'],
+      ['What does the man remind the woman to do?', ['Return the car with a full tank', 'Return the car early', 'Buy insurance', 'Check the tires'], 'A', `"please return it full, or there will be a fueling fee"`],
     ]),
-  ...t.set('part3', 68,
-    `W: The reviews for our new hotel are excellent, but the breakfast service is getting complaints about long lines.
-M: We could add a second buffet station on the terrace during peak hours from seven to nine.
-W: That would require two more staff members. Is there room in the budget?
-M: We can cover it if we reduce the evening snack service, which has very few customers.
-W: That's a reasonable trade-off. I'll prepare a schedule and share it with the team tomorrow.`,
+  ...t.graphic('part3', 68, 'Concert Ticket Prices',
+    'Front section — $95\nMiddle section — $70\nBack section — $45\nBalcony — $30',
+    `M: Hey, Grace. Did you get tickets for the jazz concert next month?
+W: Not yet. I was going to buy them online last night, but the front section was already sold out.
+M: That's too bad. I sat in the balcony last year, and it was hard to see the stage.
+W: Then I'll avoid that area. I'll get seats in the section right behind the front.
+M: Good choice. Let me know if you'd like a ride. I'm driving from the office.
+W: That'd be great, thanks.`,
     [
-      ['What is the problem with the hotel?', ['Long lines at breakfast', 'Dirty rooms', 'Slow check-in', 'Noisy neighbors'], 'A', '"the breakfast service is getting complaints about long lines."'],
-      ['What is the proposed solution?', ['Adding a second buffet station on the terrace', 'Closing the restaurant', 'Raising breakfast prices', 'Removing the buffet'], 'A', '"add a second buffet station on the terrace during peak hours."'],
-      ['How will the extra staff be funded?', ['By reducing the evening snack service', 'By raising room rates', 'By cutting staff salaries', 'By asking guests to pay'], 'A', '"if we reduce the evening snack service"'],
+      ['What are the speakers discussing?', ['A jazz concert', 'A theater play', 'A sports game', 'A business dinner'], 'A', `"tickets for the jazz concert next month"`],
+      ['Look at the graphic. How much will the woman pay for each ticket?', ['$95', '$70', '$45', '$30'], 'B', `Hết vé hàng đầu, tránh ban công, chọn khu ngay sau khu đầu → Middle section $70.`, 'Bẫy: $95 đã bán hết; $30 là ban công khó nhìn'],
+      ['What does the man offer to do?', ['Buy the tickets', 'Give the woman a ride', 'Change his seat', 'Call the box office'], 'B', `"Let me know if you'd like a ride."`],
     ]),
 ];

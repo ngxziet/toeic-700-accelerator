@@ -41,44 +41,44 @@ export const PART6 = [
 From: Facilities Office
 Subject: Parking Changes
 
-Starting June 1, employees who park in the north lot will need a new parking permit. Permits (131) _____ at the front desk of Building C. Each permit costs $15 per month and must be displayed on the dashboard. Staff who (132) _____ the policy will receive a warning. (133) _____, visitors may still park in the south lot. We (134) _____ your cooperation during this transition.
+Starting June 1, employees who park in the north lot will need a new parking permit. Permits (131) _____ at the front desk of Building C. Each permit costs $15 per month and must be displayed on the dashboard. Staff who (132) _____ the policy will receive a warning. (133) _____ We (134) _____ your cooperation during this transition.
 
 Thank you.`,
     [
       [['can be obtained', 'obtain', 'obtaining', 'to obtain'], 'A', 'Permits là vật được lấy → bị động: can be obtained.'],
       [['violate', 'violates', 'violating', 'violation'], 'A', 'Sau "who" và chủ ngữ số nhiều "Staff" → động từ nguyên mẫu violate.'],
-      [['However', 'Otherwise', 'Afterward', 'Instead'], 'A', 'Nối hai ý tương phản: nhân viên bị giới hạn, nhưng khách vẫn được đỗ xe ở bãi phía nam → However.'],
+      [['Visitors, however, may still park in the south lot.', 'The north lot was built ten years ago.', 'Building C will be painted next month.', 'Employees may now work from home on Fridays.'], 'A', `Đoạn nói quy định mới cho nhân viên đỗ ở bãi phía bắc → câu chèn nêu điểm tương phản: khách vẫn được đỗ ở bãi phía nam ("however"). Các câu còn lại không nối mạch.`, 'Chọn câu điền'],
       [['appreciate', 'appreciated', 'are appreciating', 'appreciation'], 'A', 'Thì hiện tại đơn với chủ ngữ "We" → appreciate.'],
     ]),
   ...t.p6(135, 'Notice: Customer Service Workshop',
     `Dear Participants,
 
-Thank you for registering for the Customer Service Workshop on May 12. The session will be held in Conference Room B from 9:00 A.M. to 12:00 P.M. Please bring your laptop, as several exercises (135) _____ online. If you cannot attend, (136) _____ notify us at least 48 hours in advance so we can offer your seat to another employee. Lunch (137) _____ provided. (138) _____ will receive a certificate of completion at the end of the course.`,
+Thank you for registering for the Customer Service Workshop on May 12. The session will be held in Conference Room B from 9:00 A.M. to 12:00 P.M. Please bring your laptop, as several exercises (135) _____ online. If you cannot attend, (136) _____ notify us at least 48 hours in advance so we can offer your seat to another employee. Lunch (137) _____ provided. (138) _____`,
     [
       [['will be completed', 'complete', 'are completing', 'completing'], 'A', 'Bài tập được hoàn thành trực tuyến → bị động tương lai: will be completed.'],
       [['kindly', 'kind', 'kindness', 'kinder'], 'A', 'Trước động từ "notify" cần trạng từ → kindly (vui lòng).'],
       [['will be', 'is being', 'have been', 'being'], 'A', 'Thông tin về tương lai (lunch will be provided) → will be.'],
-      [['Those who complete the course', 'Completing the course', 'Who completes the course', 'Those completing the course'], 'A', 'Cần một cụm danh từ làm chủ ngữ: "Those who complete the course" (những người hoàn thành khóa học).', 'Cụm danh từ làm chủ ngữ'],
+      [['All participants will receive a certificate at the end of the course.', 'The workshop was first held ten years ago.', 'Conference Room B has recently been painted.', 'Laptops can be purchased at a discount.'], 'A', `Thư gửi người tham dự nêu thời gian, đồ cần mang, bữa trưa → câu kết hợp lý: nhận chứng chỉ khi hoàn thành khóa học.`, 'Chọn câu điền'],
     ]),
   ...t.p6(139, 'Business Briefs',
-    `Greenleaf Foods announced on Monday that it will open its third factory in Ohio. The plant, which is expected to (139) _____ 300 jobs, will begin production next spring. Company president Maria Chen said the new facility would help the company (140) _____ growing demand for organic snacks. The project has received financial support from the state government, (141) _____ will cover part of the construction costs. Construction is scheduled to begin in January, and the (142) _____ is expected to take about two years.`,
+    `Greenleaf Foods announced on Monday that it will open its third factory in Ohio. The plant, which is expected to (139) _____ 300 jobs, will begin production next spring. Company president Maria Chen said the new facility would help the company (140) _____ growing demand for organic snacks. The project has received financial support from the state government, (141) _____ will cover part of the construction costs. (142) _____`,
     [
       [['create', 'created', 'creating', 'creates'], 'A', 'Sau "expected to" là động từ nguyên mẫu: create.'],
       [['meet', 'meets', 'meeting', 'met'], 'A', 'help + O + V nguyên mẫu: help the company meet demand.'],
       [['which', 'who', 'whom', 'what'], 'A', 'Đại từ quan hệ thay cho "the state government"/sự hỗ trợ, không chỉ người → which.', 'Đại từ quan hệ which'],
-      [['project', 'projected', 'projection', 'projector'], 'A', 'Cần danh từ làm chủ ngữ ("the project" – dự án) → project.', 'Từ loại: danh từ'],
+      [['Hiring for the new positions will begin this fall.', 'The company was fined for late tax payments.', 'Organic snacks are no longer popular with consumers.', 'The company plans to close its Ohio plant.'], 'A', `Bài nói nhà máy mới tạo 300 việc làm → câu chèn về tuyển dụng nối mạch. Các câu còn lại mâu thuẫn (nhu cầu đang tăng, được bang hỗ trợ, mở nhà máy ở Ohio).`, 'Chọn câu điền'],
     ]),
   ...t.p6(143, 'Letter from a Hotel',
     `Dear Mr. Patel,
 
-Thank you for choosing Harbor View Hotel for your recent stay. We hope you (143) _____ your visit. We have noticed that you left a jacket in Room 408. It (144) _____ at the front desk, and we will gladly ship it to your home address. Please let us know your preferred shipping method. (145) _____ you have any questions, please do not hesitate to contact us. We look forward to welcoming you (146) _____ in the future.
+Thank you for choosing Harbor View Hotel for your recent stay. We hope you (143) _____ your visit. We have noticed that you left a jacket in Room 408. It (144) _____ at the front desk, and we will gladly ship it to your home address. Please let us know your preferred shipping method. (145) _____ We look forward to welcoming you (146) _____ in the future.
 
 Sincerely,
 Harbor View Guest Services`,
     [
       [['enjoyed', 'enjoying', 'enjoy', 'enjoyment'], 'A', 'Sau "hope you" + quá khứ về chuyến đi đã xong → enjoyed.'],
       [['is being kept', 'keeps', 'is keep', 'was keep'], 'A', 'Áo khoác đang được giữ tại quầy → bị động tiếp diễn: is being kept.'],
-      [['Should', 'Would', 'Could', 'Did'], 'A', 'Đảo ngữ điều kiện: Should you have … (= If you have …).', 'Đảo ngữ câu điều kiện'],
+      [['There is no charge for this service.', 'Check-out time is 11 A.M.', 'Our restaurant will be closed for renovations.', 'Please return your room key to the front desk.'], 'A', `Câu trước nói khách sạn sẽ gửi áo khoác về nhà và hỏi cách gửi → câu chèn nói dịch vụ này miễn phí. Các câu khác không liên quan đến việc gửi đồ.`, 'Chọn câu điền'],
       [['again', 'ago', 'already', 'yet'], 'A', '"welcoming you again" – chào đón bạn lần nữa.'],
     ]),
 ];

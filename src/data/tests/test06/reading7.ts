@@ -16,9 +16,9 @@ Effective June 1, all purchases over $500 require written approval from the depa
     ['What will students receive instead of a refund?', ['A credit toward their next session', 'A free towel', 'Extra lesson time', 'A cash payment'], 'A', '"students will receive a credit toward their next session."'],
   ]),
   ...t.p7(151, 'Article', 'article', `City Opens Riverside Park
-After three years of construction, Riverside Park opened to the public on Saturday. The 12-acre park includes a playground, walking trails, and an outdoor theater. Mayor Ruiz praised the project, which was funded partly by private donations. The park will host free concerts every summer.`, [
+[1] After three years of construction, Riverside Park opened to the public on Saturday. [2] The 12-acre park includes a playground, walking trails, and an outdoor theater. [3] Mayor Ruiz praised the project, which was funded partly by private donations. [4] The park will host free concerts every summer.`, [
     ['What is the main topic of the article?', ['The opening of a public park', 'A new housing project', 'A city budget dispute', 'A sports tournament'], 'A', 'Bài báo về khai trương công viên.'],
-    ['What can be inferred about the concerts?', ['They will be held every summer.', 'They require tickets.', 'They will be held only once.', 'They will be sponsored by the city alone.'], 'A', '"will host free concerts every summer."', 'Suy luận: free nên không cần vé'],
+    [`In which of the positions marked [1], [2], [3], and [4] does the following sentence best belong? "More than 300 local residents and businesses contributed."`, ['[1]', '[2]', '[3]', '[4]'], 'D', `"contributed" (đóng góp) nối với "funded partly by private donations" ở câu ngay trước → vị trí [4].`, 'Chèn câu [1]–[4]'],
   ]),
   ...t.p7(153, 'Advertisement', 'advertisement', `Move With Us! Riverside Dance Studio offers classes for all ages, from toddler ballet to adult salsa. New students get their first class free. Our studio is located near the metro station, and we offer evening classes after work.`, [
     ['Who are the classes for?', ['People of all ages', 'Only children', 'Only professionals', 'Only retired people'], 'A', '"classes for all ages"'],
@@ -64,7 +64,7 @@ I'll delete it and upload the correct version now.`, [
   ]),
   ...t.p7(161, 'Product Review', 'single', `★★☆☆☆ — Posted by Mia S.
 The blender is powerful and easy to clean. However, it is extremely loud, and the lid leaked on my first use. Customer service was helpful and sent a replacement lid within two days. I would like the company to improve the design before I recommend it.`, [
-    ['What does the reviewer like about the blender?', ['It is powerful and easy to clean.', 'It is quiet.', 'It is inexpensive.', 'It has many colors.'], 'A', '"powerful and easy to clean"'],
+    ['The word "powerful" in the first sentence is closest in meaning to', ['strong', 'famous', 'important', 'expensive'], 'A', `"The blender is powerful" = máy xay mạnh → strong.`, 'Bẫy: important là nghĩa "quyền lực" của powerful (người)'],
     ['What does the reviewer say about customer service?', ['It sent a replacement lid quickly.', 'It was unhelpful.', 'It refused a refund.', 'It was closed.'], 'A', '"sent a replacement lid within two days."', 'Bẫy: review tổng thể tiêu cực nhưng dịch vụ được khen'],
   ]),
   ...t.p7(163, 'Newsletter Notice', 'notice', `Employee Wellness Program
@@ -73,12 +73,12 @@ Starting in May, employees can join free weekly yoga sessions in the training ro
     ['How many sessions must employees attend to earn the credit?', ['Eight in a quarter', 'Eight in a month', 'Twelve in a year', 'One per week'], 'A', '"at least eight sessions in a quarter"'],
   ]),
   ...t.p7(165, 'Letter to a Customer', 'single', `Dear Mr. Patel,
-Thank you for your recent feedback about our delivery service. We are sorry that your package arrived two days late. We have replaced our courier in your area and added tracking updates. As a gesture of goodwill, we have credited $20 to your account.
+[1] Thank you for your recent feedback about our delivery service. [2] We are sorry that your package arrived two days late. [3] We have replaced our courier in your area and added tracking updates. [4] As a gesture of goodwill, we have credited $20 to your account.
 
 Sincerely,
 Customer Relations`, [
     ['Why did the company write the letter?', ['To respond to a customer complaint', 'To announce a new product', 'To invite Mr. Patel to an event', 'To ask for payment'], 'A', 'Thư phản hồi khiếu nại giao hàng.'],
-    ['What did the company do to improve its service?', ['It replaced the courier and added tracking updates.', 'It lowered all prices.', 'It opened a new warehouse.', 'It hired more managers.'], 'A', '"We have replaced our courier in your area and added tracking updates."'],
+    [`In which of the positions marked [1], [2], [3], and [4] does the following sentence best belong? "We understand how frustrating this delay must have been."`, ['[1]', '[2]', '[3]', '[4]'], 'C', `"this delay" chỉ việc gói hàng đến trễ 2 ngày ở câu trước → vị trí [3].`, 'Chèn câu [1]–[4]'],
   ]),
   ...t.p7(167, 'Trail Notice', 'notice', `NOTICE: The Hilltop Trail will be closed for maintenance from October 3 to October 10. Hikers may use the Pine Ridge Trail instead. Please do not enter the closed area, as falling rocks have been reported. We appreciate your understanding.`, [
     ['Why is the trail closed?', ['For maintenance', 'For a festival', 'For a sports tournament', 'Due to a flood'], 'A', '"closed for maintenance"'],
@@ -87,7 +87,7 @@ Customer Relations`, [
   ...t.p7(169, 'Business News', 'article', `Local Farmers Turn to Solar Power
 Several farms in Greenfield County have installed solar panels, reducing their electricity bills by up to 40 percent. The county offers grants to farmers who switch to renewable energy. Experts predict that more farms will follow as the cost of panels continues to fall.`, [
     ['What is the article mainly about?', ['Farms adopting solar energy', 'Rising food prices', 'New farming tools', 'A county election'], 'A', 'Bài báo về nông trại dùng năng lượng mặt trời.'],
-    ['What is suggested about the future of solar energy on farms?', ['More farms will likely adopt it.', 'It will be banned.', 'The costs will increase.', 'Farmers will move to cities.'], 'A', '"Experts predict that more farms will follow as the cost of panels continues to fall."'],
+    ['The word "follow" in the last sentence is closest in meaning to', ['do the same', 'come after', 'understand', 'chase'], 'A', `"more farms will follow" = sẽ làm theo (cũng lắp pin mặt trời) → do the same.`, 'Bẫy: come after là nghĩa "đi sau" theo thứ tự'],
   ]),
   ...t.p7(171, 'Parking Permit Form', 'single', `PARKING PERMIT APPLICATION
 Name: Rachel Kim
@@ -101,7 +101,7 @@ Status: Awaiting payment`, [
   ]),
   ...t.p7(173, 'Safety Announcement', 'notice', `Attention, all staff! The annual safety inspection will take place on Thursday from 10:00 A.M. to 12:00 P.M. Please keep all emergency exits clear, and make sure your workstation is tidy. Inspectors will check the fire extinguishers on each floor. Anyone with questions can contact the facilities team.`, [
     ['When is the inspection?', ['Thursday morning', 'Friday afternoon', 'Wednesday evening', 'Next month'], 'A', '"Thursday from 10:00 A.M. to 12:00 P.M."'],
-    ['What should staff do before the inspection?', ['Keep emergency exits clear and tidy their workstations', 'Bring their own fire extinguishers', 'Leave the building', 'Submit a written report'], 'A', '"keep all emergency exits clear ... your workstation is tidy."'],
+    ['The word "tidy" in the third sentence is closest in meaning to', ['neat', 'small', 'quiet', 'new'], 'A', `"make sure your workstation is tidy" = gọn gàng → neat.`],
     ['What will the inspectors check?', ['The fire extinguishers on each floor', 'Staff salaries', 'The parking lot', 'The kitchen menu'], 'A', '"Inspectors will check the fire extinguishers on each floor."'],
   ]),
 

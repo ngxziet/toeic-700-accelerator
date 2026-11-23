@@ -91,58 +91,64 @@ W1: I'll also check whether the landing page is confusing people.`,
       ['What will one of the women check?', ['Whether the landing page is confusing', 'The team\'s salaries', 'The office temperature', 'The stock prices'], 'A', '"I\'ll also check whether the landing page is confusing people."'],
     ]),
   ...t.set('part3', 56,
-    `W: Hello, I'm calling about the apartment on Grant Street. The landlord says the rent is going up by eight percent next month.
-M: That's correct. Rent increases are allowed once a year, and the notice period is sixty days.
-W: That's a lot. Could we sign a two-year lease to keep the current price?
-M: We can offer a two-year lease with a three percent increase in year two. You'd need to decide by Friday.
-W: Let me talk to my husband and call you back tomorrow.`,
+    `M: Priya, the client from Hanson Foods just e-mailed. They want to move our presentation from Friday to Wednesday.
+W: Wednesday? We haven't even finished the market research section.
+M: I know. They're traveling on Thursday and want to see it before they leave.
+W: Well, if Daniel can handle the charts, I could focus on writing the research summary.
+M: I'll ask him right now. And I'll let the client know we can do Wednesday afternoon, not morning.`,
     [
-      ['Why is the woman calling?', ['To discuss a rent increase', 'To report a broken door', 'To buy the apartment', 'To ask about parking'], 'A', '"the rent is going up by eight percent next month."'],
-      ['What is offered for a two-year lease?', ['A three percent increase in year two', 'No increase at all', 'Free rent for six months', 'A new kitchen'], 'A', '"a two-year lease with a three percent increase in year two."'],
-      ['When must the woman decide?', ['By Friday', 'Tomorrow', 'Next month', 'In sixty days'], 'A', '"You\'d need to decide by Friday."', 'Bẫy: tomorrow là khi cô gọi lại, không phải hạn quyết định'],
+      ['What did the client request?', ['A lower price', 'An earlier presentation date', 'More market research', 'A different presenter'], 'B', `"They want to move our presentation from Friday to Wednesday." → dời sớm hơn.`],
+      [`What does the woman imply when she says, "We haven't even finished the market research section"?`, ['The new date will be difficult to meet.', 'The research was not useful.', 'The client should do the research.', 'She has lost the research files.'], 'A', `Bị dời sớm 2 ngày mà phần nghiên cứu còn chưa xong → ngụ ý khó kịp.`],
+      ['What will the man tell the client?', ['The presentation will be in the afternoon.', 'The presentation will be canceled.', 'Daniel will present the charts.', 'The research is complete.'], 'A', `"we can do Wednesday afternoon, not morning"`],
     ]),
   ...t.set('part3', 59,
-    `M: The fish delivery didn't arrive this morning. Did the supplier call you?
-W: No, but I got a message saying the truck was delayed by an accident on the highway.
-M: We can't serve the seafood special without it. Can you find another supplier for tonight?
-W: I'll call Harbor Fresh. They usually have spare stock, though it might cost more.
-M: Fine, just make sure the menu is updated before the first guests arrive.`,
+    `W: Hi, I bought this jacket here last week, but the zipper broke the second time I wore it.
+M: I'm sorry about that. Would you like to exchange it for a new one?
+W: Actually, I've already had to come back here once for a different problem.
+M: I understand. In that case, I can give you a full refund to your credit card.
+W: Thank you. That would be better.
+M: I'll just need the receipt and the card you paid with.`,
     [
-      ['What problem has occurred?', ['The seafood delivery has not arrived', 'The kitchen oven is broken', 'A customer complained', 'The menu was printed incorrectly'], 'A', '"The fish delivery didn\'t arrive this morning."'],
-      ['What caused the delay?', ['An accident on the highway', 'A holiday', 'A mistake in the order', 'A lack of trucks'], 'A', '"the truck was delayed by an accident on the highway."'],
-      ['What will the woman do?', ['Call another supplier', 'Cancel the special', 'Drive to the harbor', 'Hire a new chef'], 'A', '"I\'ll call Harbor Fresh."', 'Bẫy: nhà cung cấp mới có thể đắt hơn'],
+      ['What is the problem with the jacket?', ['It is the wrong size.', 'The zipper broke.', 'It has a stain.', 'The color faded.'], 'B', `"the zipper broke the second time I wore it"`],
+      [`Why does the woman say, "I've already had to come back here once for a different problem"?`, ['To ask for a manager', 'To show she would prefer not to exchange the jacket', 'To complain about the store hours', 'To explain why she lost her receipt'], 'B', `Đã phải quay lại một lần → cô ấy không muốn đổi hàng nữa; người bán hiểu ý và đề nghị hoàn tiền.`],
+      ['What does the man ask for?', ['A receipt and a credit card', 'An ID card', 'The original box', 'A phone number'], 'A', `"I'll just need the receipt and the card you paid with."`],
     ]),
-  ...t.set('part3', 62,
-    `W: I've been offered a job in Vancouver, but I'm worried about leaving my friends here.
-M: Vancouver has a great tech scene, and the salary is much higher than what you're getting now.
-W: I know, but moving abroad means a new language and a new health insurance system.
-M: True, but you could visit often. And your company might help with the relocation costs if you ask.
-W: That's a good point. I'll check their relocation policy tomorrow.`,
+  ...t.graphic('part3', 62, 'Lakeview Hotel — Event Rooms',
+    'Cedar Room — 20 guests — $300\nMaple Room — 40 guests — $450\nOak Room — 80 guests — $700\nPine Ballroom — 200 guests — $1,500',
+    `W: Hello, I'm organizing an awards dinner for our company in November. We're expecting about sixty guests.
+M: Congratulations. Let me check what's available. Would you need a stage?
+W: Just a small one for the speeches. And we'd prefer a room with windows.
+M: All our event rooms except the ballroom have lake views. The smallest room that holds your group would be perfect.
+W: Great. Could you send me a contract by e-mail?
+M: Certainly. I'll also include our dinner menu options.`,
     [
-      ['What is the woman considering?', ['A job offer in Vancouver', 'Buying a house', 'Starting a university course', 'Retiring early'], 'A', '"I\'ve been offered a job in Vancouver".'],
-      ['What worries the woman about moving abroad?', ['A new language and health insurance system', 'The weather only', 'Low salary', 'Travel costs to visit home only'], 'A', '"a new language and a new health insurance system."'],
-      ['What will the woman do tomorrow?', ['Check the company\'s relocation policy', 'Accept the job offer', 'Call her friends in Vancouver', 'Book a flight'], 'A', '"I\'ll check their relocation policy tomorrow."'],
+      ['What event is the woman planning?', ['An awards dinner', 'A wedding reception', 'A training workshop', 'A product launch'], 'A', `"I'm organizing an awards dinner"`],
+      ['Look at the graphic. How much will the woman most likely pay for the room?', ['$300', '$450', '$700', '$1,500'], 'C', `60 khách → phòng nhỏ nhất đủ chỗ là Oak Room (80 khách) → $700.`, 'Bẫy: Maple Room chỉ chứa 40'],
+      ['What will the man send with the contract?', ['A floor plan', 'Menu options', 'A discount coupon', 'Photos of the stage'], 'B', `"I'll also include our dinner menu options."`],
     ]),
-  ...t.set('part3', 65,
-    `M: The team-building event is scheduled for Saturday, but half the team already has other plans.
-W: Maybe we should move it to a weekday evening. People would have an easier time attending.
-M: That's an option, but the venue is only available on weekends.
-W: Then how about a shorter event? Two hours at a bowling alley would be less of a commitment.
-M: Good idea. Let's send a poll to the team and see which time works best.`,
+  ...t.graphic('part3', 65, 'Laptop Repair Estimate',
+    'Screen replacement — $180\nKeyboard replacement — $90\nBattery replacement — $120\nVirus removal — $60',
+    `M: Hi, I'm here to pick up my laptop. My name is Ken Watanabe.
+W: Yes, Mr. Watanabe. We found two problems. Your keyboard needs to be replaced, and the battery isn't holding a charge.
+M: Hmm. I really only need the laptop for a few more months. Could you just fix the battery for now? I can use an external keyboard.
+W: Sure. That'll take about an hour.
+M: Fine. I'll get some lunch across the street and come back.
+W: OK. I'll call your cell phone if anything changes.`,
     [
-      ['What problem does the man mention?', ['Half the team has other plans on Saturday', 'The venue is too expensive', 'The budget was cut', 'The team is too small'], 'A', '"half the team already has other plans."'],
-      ['Why can\'t the event be moved to a weekday?', ['The venue is only available on weekends', 'The manager is traveling', 'The team prefers weekends', 'The bowling alley is closed'], 'A', '"the venue is only available on weekends."'],
-      ['What do the speakers decide to do?', ['Send a poll to the team', 'Cancel the event', 'Hire a caterer', 'Book a hotel'], 'A', '"Let\'s send a poll to the team".'],
+      ['Why is the man at the shop?', ['To buy a laptop', 'To pick up a laptop', 'To apply for a job', 'To return a keyboard'], 'B', `"I'm here to pick up my laptop."`],
+      ['Look at the graphic. How much will the man pay?', ['$60', '$90', '$120', '$210'], 'C', `Anh ấy chỉ sửa pin → Battery replacement $120.`, 'Bẫy: $210 là tổng nếu sửa cả bàn phím'],
+      ['What will the man do while he waits?', ['Buy a keyboard', 'Have lunch', 'Make a phone call', 'Go back to work'], 'B', `"I'll get some lunch across the street"`],
     ]),
-  ...t.set('part3', 68,
-    `W: I'd like to book a guided tour for a school group of thirty students next Tuesday.
-M: We can offer a tour in the morning or the afternoon. Morning tours include a hands-on workshop.
-W: The students would love the workshop. How much does that cost?
-M: Groups under forty are charged six dollars per student for the workshop. The tour itself is free.
-W: Great, I'll book the morning session and send the names of the teachers by Monday.`,
+  ...t.graphic('part3', 68, 'Delivery Schedule — Office Supplies',
+    'Monday — Paper and envelopes\nTuesday — Printer ink\nWednesday — Cleaning supplies\nThursday — Coffee and snacks',
+    `W: Raj, we're almost out of printer ink, and I need to print the annual reports tomorrow.
+M: The ink should arrive with the regular delivery. Let me check the schedule. Oh, the delivery for this week was moved one day later because of the holiday on Monday.
+W: So it won't arrive tomorrow?
+M: No, it'll come the day after. But I could buy a couple of cartridges from the store downstairs this afternoon.
+W: That would be great. Please keep the receipt so we can get reimbursed.`,
     [
-      ['What is the woman booking?', ['A guided tour for a school group', 'A birthday party', 'A business lunch', 'A conference room'], 'A', '"a guided tour for a school group of thirty students."'],
-      ['What is included in the morning tour?', ['A hands-on workshop', 'A free lunch', 'A souvenir', 'Transportation'], 'A', '"Morning tours include a hands-on workshop."'],
-      ['What does the woman plan to send by Monday?', ['The names of the teachers', 'Payment for the tour', 'The students\' photos', 'A written complaint'], 'A', '"send the names of the teachers by Monday."', 'Bẫy: tour itself is free'],
+      ['What does the woman need to do tomorrow?', ['Print some reports', 'Attend a meeting', 'Order supplies', 'Take a holiday'], 'A', `"I need to print the annual reports tomorrow"`],
+      ['Look at the graphic. On which day will the ink be delivered this week?', ['On Monday', 'On Tuesday', 'On Wednesday', 'On Thursday'], 'C', `Mực in thường giao thứ Ba, tuần này lùi 1 ngày vì nghỉ lễ → thứ Tư.`, 'Bẫy: Tuesday là lịch thường lệ'],
+      ['What does the woman ask the man to do?', ['Call the supplier', 'Keep a receipt', 'Print the reports', 'Change the schedule'], 'B', `"Please keep the receipt so we can get reimbursed."`],
     ]),
 ];

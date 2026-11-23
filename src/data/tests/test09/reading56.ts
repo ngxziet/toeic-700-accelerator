@@ -42,46 +42,46 @@ FROM: Human Resources
 DATE: April 2
 SUBJECT: Performance review schedule
 
-Quarterly performance reviews will begin on April 15 and continue through April 30. Each team leader (131) _____ to complete review forms for every member of their team. The forms should be (132) _____ to HR by April 12 so that scores can be compiled. Reviews that are submitted late (133) _____ delay the bonus process for the entire department. Please note that the new rating scale has (134) _____ updated to reflect our revised goals.`,
+Quarterly performance reviews will begin on April 15 and continue through April 30. Each team leader (131) _____ to complete review forms for every member of their team. The forms should be (132) _____ to HR by April 12 so that scores can be compiled. (133) _____ Please note that the new rating scale has (134) _____ updated to reflect our revised goals.`,
     [
       [['is required', 'are required', 'required', 'requiring'], 'A', 'Chủ ngữ "each team leader" số ít → bị động: is required.'],
       [['submitted', 'submitting', 'submit', 'submission'], 'A', 'Bị động sau "should be": should be submitted.'],
-      [['could', 'are', 'have', 'being'], 'A', 'Khả năng xảy ra: could delay.'],
+      [['Late submissions could delay bonuses for the entire department.', 'The HR office will move to the fifth floor.', 'All team leaders were promoted last year.', 'The company picnic has been canceled.'], 'A', `Câu trước nêu hạn nộp ngày 12/4 → câu chèn nêu hậu quả nộp trễ.`, 'Chọn câu điền'],
       [['been', 'being', 'be', 'is'], 'A', 'Hiện tại hoàn thành bị động: has been updated.', 'Hiện tại hoàn thành bị động'],
     ]),
   ...t.p6(135, 'Letter: Rent Adjustment',
     `Dear Tenant,
 
-This letter is to inform you that your monthly rent will increase from $1,200 to $1,260, effective June 1. The adjustment (135) _____ rising maintenance costs and higher property taxes. We understand this may be a (136) _____ change, and we are happy to discuss payment options if needed. Please (137) _____ that the new amount applies to all future payments. (138) _____ you have questions, you may contact our office at any time during business hours.
+This letter is to inform you that your monthly rent will increase from $1,200 to $1,260, effective June 1. The adjustment (135) _____ rising maintenance costs and higher property taxes. (136) _____ Please (137) _____ that the new amount applies to all future payments. (138) _____ you have questions, you may contact our office at any time during business hours.
 
 Sincerely,
 Westbrook Property Management`,
     [
       [['reflects', 'reflect', 'reflecting', 'reflected'], 'A', 'Chủ ngữ "the adjustment" số ít → reflects.', 'Hòa hợp chủ – vị'],
-      [['significant', 'significantly', 'significance', 'signify'], 'A', 'Cần tính từ bổ nghĩa cho "change": significant (đáng kể).'],
+      [['We are happy to discuss payment options if this change causes difficulty.', 'The building was painted last summer.', 'Your rent will decrease next year.', 'Pets are not allowed in the building.'], 'A', `Sau thông báo tăng tiền thuê và lý do → câu chèn thể hiện sự thông cảm, đề nghị thảo luận cách thanh toán. "Your rent will decrease" mâu thuẫn.`, 'Chọn câu điền'],
       [['note', 'notes', 'noted', 'noting'], 'A', 'Câu yêu cầu lịch sự: Please note + mệnh đề.'],
       [['Should', 'Unless', 'Once', 'Although'], 'A', 'Đảo ngữ điều kiện: Should you have questions = If you have questions.', 'Đảo ngữ với Should'],
     ]),
   ...t.p6(139, 'Article: Museum Reopening',
     `Museum Reopens After Major Renovation
 
-The Harborview Museum of Art reopened its doors on Saturday after nearly three years of renovation. The project, which cost approximately $40 million, (139) _____ new climate-controlled galleries and an expanded education wing. Museum director Lena Park said the renovation was essential to protect the collection. "Many works had been stored for years," she noted, "and (140) _____ we can finally display them properly is a true milestone." The museum (141) _____ to welcome visitors from across the region this summer, and free admission will be offered on the first Sunday of each month. (142) _____ tickets for the opening weekend sold out within hours, the museum has added extra showings.`,
+The Harborview Museum of Art reopened its doors on Saturday after nearly three years of renovation. The project, which cost approximately $40 million, (139) _____ new climate-controlled galleries and an expanded education wing. Museum director Lena Park said the renovation was essential to protect the collection. "Many works had been stored for years," she noted, "and (140) _____ we can finally display them properly is a true milestone." The museum (141) _____ to welcome visitors from across the region this summer, and free admission will be offered on the first Sunday of each month. (142) _____`,
     [
       [['includes', 'include', 'including', 'included'], 'A', 'Chủ ngữ "the project" số ít → includes.', 'Hòa hợp chủ – vị'],
       [['that', 'what', 'which', 'whether'], 'A', 'Mệnh đề danh từ làm chủ ngữ, mở đầu bằng "that": that we can display… is a milestone.', 'Mệnh đề danh từ với that'],
       [['expects', 'expect', 'expecting', 'expected'], 'A', 'Chủ ngữ "the museum" số ít, hiện tại đơn: expects to welcome.'],
-      [['Because', 'Although', 'Unless', 'Until'], 'A', 'Vé bán hết nên bảo tàng thêm suất chiếu: Because (chỉ nguyên nhân).', 'Liên từ chỉ nguyên nhân'],
+      [['Because opening-weekend tickets sold out quickly, extra showings have been added.', "The museum's gift shop sells books and posters.", 'Ms. Park previously worked as an architect.', 'The museum will close again next month.'], 'A', `Bài nói bảo tàng mở lại và dự kiến đón nhiều khách → câu kết về vé bán hết, thêm suất. "will close again" mâu thuẫn.`, 'Chọn câu điền'],
     ]),
   ...t.p6(143, 'E-mail: Returns and Refunds',
     `Dear Customer,
 
-Thank you for your recent order. If you are not satisfied with your purchase, you may return it within thirty days. Please ensure that the item is in its original packaging, and (143) _____ the return form, which is included in the box. Returns (144) _____ processed within five business days of arrival at our warehouse. Refunds will be issued to the original payment method, (145) _____ store credit if you prefer. We (146) _____ your feedback, so please let us know how we can improve.
+Thank you for your recent order. If you are not satisfied with your purchase, you may return it within thirty days. Please ensure that the item is in its original packaging, and (143) _____ the return form, which is included in the box. Returns (144) _____ processed within five business days of arrival at our warehouse. (145) _____ We (146) _____ your feedback, so please let us know how we can improve.
 
 Customer Care Team`,
     [
       [['complete', 'completes', 'completing', 'completed'], 'A', 'Hai động từ nối bằng "and" cùng là mệnh lệnh: ensure … and complete.'],
       [['are usually', 'is usually', 'usually are', 'have usually'], 'A', 'Chủ ngữ "returns" số nhiều → are usually processed.', 'Hòa hợp chủ – vị'],
-      [['or', 'but', 'so', 'yet'], 'A', '"or" nối hai lựa chọn: payment method hoặc store credit.', 'Liên từ or'],
+      [['Refunds will be issued to your original payment method or as store credit.', 'Shipping is free on orders over $50.', 'Our warehouse is closed on weekends.', 'Our new catalog features over 500 products.'], 'A', `Trình tự đổi trả: đóng gói → xử lý trong 5 ngày → hoàn tiền. Câu chèn về cách hoàn tiền nối đúng mạch.`, 'Chọn câu điền'],
       [['value', 'valued', 'valuing', 'values'], 'A', 'Chủ ngữ "We" + hiện tại đơn: value (trân trọng).'],
     ]),
 ];

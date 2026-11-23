@@ -10,9 +10,9 @@ Volunteers are needed on Saturday, October 4, from 8:00 A.M. to noon, to clear l
     ['What must children under fourteen do?', ['Be accompanied by an adult', 'Bring their own gloves', 'Work only in the morning', 'Register at the community pavilion'], 'A', '"Children under fourteen must be accompanied by an adult."', 'Bẫy: găng tay do ban tổ chức cung cấp'],
   ]),
   ...t.p7(149, 'Article', 'article', `Inventor Secures Funding for Solar Backpack
-A former engineering student has raised $1.2 million to bring her solar-powered backpack to market. The product, which charges a phone during a day of walking, was developed over four years in a small workshop. Investors praised the design but noted that the backpack's price, currently set at $140, may limit its appeal. The founder says production will begin in the spring, with the first shipments going to customers who pre-ordered the product.`, [
+A former engineering student has raised $1.2 million to bring her solar-powered backpack to market. [1] The product, which charges a phone during a day of walking, was developed over four years in a small workshop. [2] Investors praised the design but noted that the backpack's price, currently set at $140, may limit its appeal. [3] The founder says production will begin in the spring, with the first shipments going to customers who pre-ordered the product. [4]`, [
     ['What is the article mainly about?', ['A young inventor getting funding for a new product', 'A new solar power plant in the city', 'The history of engineering schools', 'A discount on backpacks at a store'], 'A', 'Nhà phát minh nhận vốn cho ba lô năng lượng mặt trời.'],
-    ['What concern did investors raise?', ['The price may limit the product\'s appeal', 'The design is too complicated to produce', 'The product cannot charge a phone', 'The workshop is too far from customers'], 'A', '"the backpack\'s price... may limit its appeal."', 'Bẫy: thiết kế được khen, không bị chê'],
+    [`In which of the positions marked [1], [2], [3], and [4] does the following sentence best belong? "The money came from a group of private investors in the region."`, ['[1]', '[2]', '[3]', '[4]'], 'A', `"The money" chỉ khoản $1.2 million ở câu đầu → vị trí [1].`, 'Chèn câu [1]–[4]'],
   ]),
   ...t.p7(151, 'E-mail', 'email', `From: Helen Brooks
 To: Department Staff
@@ -25,7 +25,7 @@ Hi all, the budget review originally planned for Wednesday has been moved to Thu
   ...t.p7(154, 'Advertisement', 'advertisement', `Lakeside Storage — Summer Special
 Need extra space? Rent a climate-controlled unit at Lakeside Storage this summer and get the first month free. Units range from small lockers to large rooms suitable for a car. Access is available from six in the morning to ten at night, seven days a week. Our security cameras and keypad entry keep your belongings safe. Offer ends August 31 and applies to new customers only.`, [
     ['What is the main purpose of the advertisement?', ['To promote a storage rental offer', 'To sell used cars', 'To advertise a moving company', 'To recruit security staff'], 'A', 'Quảng cáo dịch vụ cho thuê kho chứa đồ.'],
-    ['Who can take advantage of the offer?', ['Only new customers', 'Anyone with an existing unit', 'Customers who rent a car', 'Businesses with more than ten employees'], 'A', '"applies to new customers only."', 'Bẫy: ưu đãi kết thúc ngày 31 tháng 8'],
+    ['The word "suitable" in the third sentence is closest in meaning to', ['appropriate', 'available', 'expensive', 'comfortable'], 'A', `"large rooms suitable for a car" = phù hợp để chứa ô tô → appropriate.`],
   ]),
   ...t.p7(156, 'Utility Bill', 'single', `ELECTRIC COMPANY — MONTHLY STATEMENT
 Account holder: Janet Morris
@@ -58,14 +58,14 @@ Mia [4:22 P.M.]: Good idea. I'll make a video call link just in case.`, [
   ...t.p7(162, 'Customer Review', 'single', `★★★☆☆ — Posted by Daniel R., business traveler
 The Crown Hotel is conveniently located near the financial district, and the staff were polite throughout my stay. The room, however, was smaller than advertised, and the desk was too low to work comfortably. The Wi-Fi was excellent, which I appreciated since I had several video meetings. Breakfast was overpriced for what was served. If the rate was lower, I would consider staying again.`, [
     ['What did the reviewer like most?', ['The hotel\'s location and reliable internet', 'The size of the room', 'The breakfast menu', 'The price of the rooms'], 'A', '"conveniently located near the financial district" và "The Wi-Fi was excellent."'],
-    ['What would make the reviewer consider staying again?', ['A lower room rate', 'A larger desk', 'A cheaper breakfast with more variety', 'A room with a better view'], 'A', '"If the rate was lower, I would consider staying again."', 'Bẫy: bữa sáng đắt nhưng không nói là điều kiện chính'],
+    ['The word "rate" in the last sentence is closest in meaning to', ['price', 'speed', 'score', 'level'], 'A', `"If the rate was lower" = giá phòng → price.`, 'Bẫy: score là nghĩa "đánh giá" của rate'],
   ]),
   ...t.p7(164, 'Memo', 'single', `MEMO
 To: All Employees
 From: Facilities Manager
 Subject: Parking assignments
 Beginning April 1, parking spaces in the north garage will be assigned by department rather than first come, first served. Managers should submit their team lists to the facilities office by March 25. Visitor spaces on level one will remain unchanged. Employees who currently park in the north garage without a registered permit will be moved to the overflow lot on Dock Street.`, [
-    ['What is the main change described in the memo?', ['Parking spaces will be assigned by department', 'The north garage will be closed for repairs', 'Visitors will have to pay for parking', 'Employees will receive a parking allowance'], 'A', '"parking spaces in the north garage will be assigned by department rather than first come, first served."'],
+    ['The word "assigned" in the first sentence is closest in meaning to', ['allocated', 'described', 'written', 'sold'], 'A', `"parking spaces ... will be assigned by department" = được phân bổ → allocated.`],
     ['What will happen to employees without a registered permit?', ['They will be moved to the overflow lot on Dock Street', 'They will lose their jobs', 'They will receive a free permit', 'They will be assigned to visitor spaces'], 'A', '"will be moved to the overflow lot on Dock Street."', 'Bẫy: chỗ đỗ khách không thay đổi'],
   ]),
   ...t.p7(166, 'Letter', 'single', `Dear Mr. Tran,
@@ -82,9 +82,9 @@ Children and teens are invited to read at least ten books between June and Augus
     ['What must participants do to register?', ['Complete a form at the library before June 15', 'Send an online form by e-mail', 'Pay a registration fee at the closing party', 'Read ten books before signing up'], 'A', '"sign-up forms must be completed in person at the library before June 15."', 'Bẫy: đăng ký miễn phí và phải làm trực tiếp'],
   ]),
   ...t.p7(171, 'Article', 'article', `Local App Helps Shoppers Cut Food Waste
-A startup in Greenfield has launched a mobile app that connects shoppers with discounted groceries nearing their expiry dates. Partner supermarkets list items at up to half price, and users collect them during a pick-up window. The founders say the app has already prevented more than fifty tons of food from being thrown away. They plan to expand to three neighboring cities next year, but they have not yet confirmed which supermarkets will join.`, [
+A startup in Greenfield has launched a mobile app that connects shoppers with discounted groceries nearing their expiry dates. [1] Partner supermarkets list items at up to half price, and users collect them during a pick-up window. [2] The founders say the app has already prevented more than fifty tons of food from being thrown away. [3] They plan to expand to three neighboring cities next year, but they have not yet confirmed which supermarkets will join. [4]`, [
     ['What is the main purpose of the app?', ['To help shoppers buy discounted food that would otherwise be wasted', 'To deliver groceries to customers\' homes', 'To track the nutritional value of food', 'To compare prices across online stores'], 'A', '"connects shoppers with discounted groceries nearing their expiry dates."'],
-    ['What is uncertain about the expansion plans?', ['The supermarkets that will take part', 'The launch date of the app', 'The number of cities involved', 'The price of the app'], 'A', '"they have not yet confirmed which supermarkets will join."', 'Bẫy: số thành phố đã được nêu rõ là ba'],
+    [`In which of the positions marked [1], [2], [3], and [4] does the following sentence best belong? "Payment is made in the app before the items are collected."`, ['[1]', '[2]', '[3]', '[4]'], 'B', `Câu chèn nói về thanh toán, nối tiếp quy trình "users collect them during a pick-up window" → vị trí [2].`, 'Chèn câu [1]–[4]'],
   ]),
   ...t.p7(173, 'Leave Request Form', 'single', `EMPLOYEE LEAVE REQUEST FORM
 Employee name: Carlos Mendes

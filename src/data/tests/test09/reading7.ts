@@ -7,12 +7,12 @@ export const PART7 = [
   ...t.p7(147, 'Notice', 'notice', `WESTBROOK COMMUNITY POOL — SUMMER SCHEDULE
 Starting June 3, the outdoor pool will open at 10:00 A.M. on weekdays instead of 9:00 A.M. Lap swimming lanes are reserved from 6:00 to 8:00 A.M. for members with a valid membership card. Children's swim lessons have moved from weekday afternoons to Saturday mornings. The pool will close for maintenance on the last Monday of June.`, [
     ['What is the purpose of the notice?', ['To announce changes to the pool schedule', 'To advertise new swimming lessons', 'To ask members to renew their memberships', 'To report a broken lifeguard chair'], 'A', 'Thông báo thay đổi lịch hoạt động của hồ bơi.'],
-    ['Who can use the lap lanes between 6:00 and 8:00 A.M.?', ['Members with a valid membership card', 'Children enrolled in swim lessons', 'Anyone who arrives before nine', 'Lifeguards and staff only'], 'A', '"reserved... for members with a valid membership card."', 'Bẫy: giờ mở cửa mới là 10 giờ, không phải 9 giờ'],
+    ['The word "valid" in the second sentence is closest in meaning to', ['current', 'strong', 'correct', 'reasonable'], 'A', `"a valid membership card" = thẻ còn hiệu lực → current.`, 'Bẫy: reasonable là nghĩa "hợp lý" (a valid point)'],
   ]),
   ...t.p7(149, 'Article', 'article', `Council Approves Downtown Bike Lanes
-The city council voted 7–2 on Monday to build protected bike lanes along Main Street and Oak Avenue. Construction is scheduled to begin in October and is expected to take four months. Supporters argue that the lanes will reduce accidents and encourage residents to cycle to work. However, some business owners worry that the removal of forty parking spaces will reduce their customers. The city has promised to review the impact on local shops six months after the project is complete.`, [
+[1] The city council voted 7–2 on Monday to build protected bike lanes along Main Street and Oak Avenue. [2] Construction is scheduled to begin in October and is expected to take four months. [3] Supporters argue that the lanes will reduce accidents and encourage residents to cycle to work. [4] However, some business owners worry that the removal of forty parking spaces will reduce their customers. The city has promised to review the impact on local shops six months after the project is complete.`, [
     ['What did the city council do?', ['It approved the construction of bike lanes', 'It banned cars from Main Street', 'It rejected a parking proposal', 'It postponed the budget vote'], 'A', '"voted 7–2 on Monday to build protected bike lanes."'],
-    ['What concern do some business owners have?', ['Fewer parking spaces may reduce their customers', 'The bike lanes will be too narrow for cyclists', 'Construction will last more than a year', 'Cyclists will damage their storefronts'], 'A', '"the removal of forty parking spaces will reduce their customers."', 'Bẫy: thời gian thi công là bốn tháng'],
+    [`In which of the positions marked [1], [2], [3], and [4] does the following sentence best belong? "Last year, more than sixty cyclists were injured on these two streets."`, ['[1]', '[2]', '[3]', '[4]'], 'D', `Câu chèn là bằng chứng cho lập luận "reduce accidents" của những người ủng hộ → đứng ngay sau, vị trí [4] (trước ý phản đối "However").`, 'Chèn câu [1]–[4]'],
   ]),
   ...t.p7(151, 'E-mail', 'email', `From: Tom Reyes, Procurement
 To: Accounts Payable
@@ -64,14 +64,14 @@ From: Office Administration
 Subject: Kitchen cleaning schedule
 Starting next week, the shared kitchen will be cleaned every Wednesday at 4:30 P.M. Please remove all personal items from the refrigerator by Wednesday noon. Any food left in the refrigerator after that time will be discarded. The dishwasher should be run only when full, and no one should leave dirty dishes in the sink overnight.`, [
     ['What is the purpose of the memo?', ['To explain new rules for the shared kitchen', 'To announce a change in office hours', 'To request new kitchen appliances', 'To ask staff to bring lunch from home'], 'A', 'Thông báo quy định sử dụng bếp chung.'],
-    ['What will happen to food left in the refrigerator after Wednesday noon?', ['It will be thrown away', 'It will be donated to charity', 'It will be moved to the storage room', 'It will be kept until the next week'], 'A', '"Any food left in the refrigerator after that time will be discarded."'],
+    ['The word "discarded" in the third sentence is closest in meaning to', ['thrown away', 'returned', 'labeled', 'shared'], 'A', `"Any food left ... will be discarded" = bị bỏ đi → thrown away.`],
   ]),
   ...t.p7(166, 'Letter', 'single', `Dear Mr. Grant,
 We sincerely apologize for the delay in delivering your dining set, which was originally scheduled for March 3. A problem with our supplier's production line caused the shipment to be postponed. We have arranged a full refund of the delivery fee, which will appear on your statement within five business days. Your new delivery date is March 19, and a driver will call you the evening before. As a gesture of goodwill, we have also included a discount voucher for your next purchase.
 Regards,
 Customer Support, Harbor Furniture`, [
     ['Why is the company writing to Mr. Grant?', ['To apologize for a late delivery', 'To confirm a new order', 'To ask him to make a payment', 'To invite him to a sale event'], 'A', '"We sincerely apologize for the delay in delivering your dining set."'],
-    ['What will the company do about the delivery fee?', ['Refund it to his account', 'Waive it on his next purchase', 'Double the fee for the new date', 'Ask him to pay it later'], 'A', '"We have arranged a full refund of the delivery fee."', 'Bẫy: voucher không liên quan đến phí giao hàng'],
+    ['The word "postponed" in the second sentence is closest in meaning to', ['delayed', 'canceled', 'damaged', 'divided'], 'A', `"caused the shipment to be postponed" = bị hoãn lại → delayed.`, 'Bẫy: canceled (hủy) khác postponed (hoãn)'],
     ['What is included as a gesture of goodwill?', ['A discount voucher for the next purchase', 'Free furniture', 'A call from the store manager', 'A replacement dining set'], 'A', '"we have also included a discount voucher for your next purchase."'],
   ]),
   ...t.p7(169, 'Notice', 'notice', `NEW SELF-CHECKOUT AT CENTRAL LIBRARY
@@ -80,9 +80,9 @@ Starting Monday, patrons can borrow and return materials using the new self-chec
     ['Which items must still be handled at the desk?', ['Items reserved by another patron', 'Items returned late', 'Items borrowed by children', 'Items without a barcode'], 'A', '"cannot process items that have been reserved by another patron; these must be handled at the desk."'],
   ]),
   ...t.p7(171, 'Article', 'article', `Local Firm Wins National Design Award
-Brightline Studio, a small design agency based in Lakeview, received the National Design Award on Thursday for its redesign of the city's public transport signs. The judges praised the project for its clarity and its accessibility for visually impaired passengers. Founder Ahmed Karim said the team spent eighteen months testing signs with real commuters. "The best designs come from listening," he said. The studio plans to use the prize money to open a second office next year.`, [
+[1] Brightline Studio, a small design agency based in Lakeview, received the National Design Award on Thursday for its redesign of the city's public transport signs. [2] The judges praised the project for its clarity and its accessibility for visually impaired passengers. [3] Founder Ahmed Karim said the team spent eighteen months testing signs with real commuters. "The best designs come from listening," he said. [4] The studio plans to use the prize money to open a second office next year.`, [
     ['What did Brightline Studio win an award for?', ['Redesigning the city\'s public transport signs', 'Designing a new museum building', 'Developing a mobile banking app', 'Building a shopping center'], 'A', '"for its redesign of the city\'s public transport signs."'],
-    ['What is suggested about the studio\'s plans?', ['It will use the prize money to open a second office', 'It will close its Lakeview office', 'It will stop working on public projects', 'It will sell the award to a competitor'], 'A', '"plans to use the prize money to open a second office next year."', 'Bẫy: văn phòng thứ hai, không đóng văn phòng cũ'],
+    [`In which of the positions marked [1], [2], [3], and [4] does the following sentence best belong? "For example, the new signs include raised letters that can be read by touch."`, ['[1]', '[2]', '[3]', '[4]'], 'C', `"For example" minh họa cho "accessibility for visually impaired passengers" (người khiếm thị) ở câu trước → vị trí [3].`, 'Chèn câu [1]–[4]'],
   ]),
   ...t.p7(173, 'Survey Form', 'single', `CUSTOMER SATISFACTION SURVEY — Riverside Dental Clinic
 Visit date: September 14

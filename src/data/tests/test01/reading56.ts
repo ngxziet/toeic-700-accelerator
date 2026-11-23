@@ -74,7 +74,7 @@ const P6_ARTICLE = `Local Bakery Opens Second Location
 
 Sweet Morning Bakery, a popular bakery in the downtown area, will open a second store on Lake Avenue next month. The new store will be [143] _______ than the original one and will have seating for forty customers.
 
-Owner Daniel Ruiz started the bakery five years ago. "Our customers have been asking for a location closer to the lake," he said. [144] _______.
+Owner Daniel Ruiz started the bakery five years ago. "Our customers have been asking for a location closer to the lake," he said. [144] _______
 
 The new store will sell the same breads and cakes as the original, and it will also offer a lunch menu. To celebrate the opening, the bakery [145] _______ free coffee to all customers during the first week. The store will be open from 7:00 A.M. to 6:00 P.M. every day [146] _______ Monday.`;
 
@@ -99,7 +99,7 @@ export const PART6 = [
   ]),
   ...t.p6(143, 'Article: Local Bakery Opens Second Location', P6_ARTICLE, [
     [['large', 'larger', 'largest', 'largely'], 'B', 'Có "than" phía sau → so sánh hơn: larger.', 'So sánh hơn'],
-    [['"We are excited to finally open a store there."', '"Bread is made from flour and water."', '"The lake is very cold in winter."', '"Please pay at the counter."'], 'A', 'Câu trích dẫn tiếp theo của chủ tiệm phải nối mạch với việc khách muốn có cửa hàng gần hồ → "chúng tôi rất vui vì cuối cùng cũng mở được cửa hàng ở đó".', 'Chọn câu điền'],
+    [['He is excited to finally open a store in that area.', 'Bread is made mainly from flour and water.', 'The lake is very cold in winter.', 'Customers should pay at the counter.'], 'A', 'Câu trước: khách muốn có cửa hàng gần hồ → câu chèn phải nối mạch: chủ tiệm vui vì cuối cùng cũng mở được cửa hàng ở khu đó. Các câu khác lạc chủ đề.', 'Chọn câu điền'],
     [['gives', 'will give', 'gave', 'has given'], 'B', 'Cửa hàng mở vào tháng sau → sự kiện tương lai: will give.', 'Thì tương lai'],
     [['except', 'during', 'within', 'along'], 'A', '"every day except Monday" = mọi ngày trừ thứ Hai.', 'Giới từ except'],
   ]),

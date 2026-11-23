@@ -39,37 +39,37 @@ export const PART6 = [
   ...t.p6(131, 'Notice: Office Relocation',
     `Dear Staff,
 
-Our department will relocate to the new building on Fifth Avenue on Monday, June 2. Please (131) _____ all personal items before Friday evening, as the moving team will not be responsible for them. Desk assignments (132) _____ posted on the intranet by Thursday. Employees who have (133) _____ questions should contact the facilities office. We (134) _____ your cooperation during this transition.
+Our department will relocate to the new building on Fifth Avenue on Monday, June 2. Please (131) _____ all personal items before Friday evening, as the moving team will not be responsible for them. Desk assignments (132) _____ posted on the intranet by Thursday. (133) _____ We (134) _____ your cooperation during this transition.
 
 Facilities Management`,
     [
       [['pack', 'packing', 'packed', 'packs'], 'A', 'Câu mệnh lệnh lịch sự: please + động từ nguyên mẫu.'],
       [['will be', 'are', 'was', 'have being'], 'A', 'Sự việc sẽ diễn ra trong tương lai, bị động → will be posted.'],
-      [['any', 'every', 'none', 'each'], 'A', 'Dùng any với "questions" trong câu khẳng định khi nói về "những ai có câu hỏi".'],
+      [['Questions about the move should be sent to the facilities office.', 'The Fifth Avenue building has a large cafeteria.', 'Parking permits will be free next year.', 'The department was founded in 2010.'], 'A', `Thông báo chuyển văn phòng (dọn đồ, sơ đồ chỗ ngồi) → câu chèn hướng dẫn liên hệ khi có thắc mắc; câu sau cảm ơn sự hợp tác.`, 'Chọn câu điền'],
       [['appreciate', 'appreciated', 'appreciating', 'appreciation'], 'A', 'Thì hiện tại đơn với chủ ngữ "We" → appreciate.'],
     ]),
   ...t.p6(135, 'Letter: Event Sponsorship',
     `Dear Mr. Harper,
 
-Thank you for your interest in sponsoring the Autumn Arts Festival. (135) _____ a silver sponsorship, your company will receive recognition on our website and in our printed program. Sponsors (136) _____ the most visibility at the main stage. Please let us know by September 10 if you (137) _____ to participate. We believe this partnership (138) _____ benefit both our organization and your community.
+Thank you for your interest in sponsoring the Autumn Arts Festival. (135) _____ a silver sponsorship, your company will receive recognition on our website and in our printed program. (136) _____ Please let us know by September 10 if you (137) _____ to participate. We believe this partnership (138) _____ benefit both our organization and your community.
 
 Warm regards,
 Festival Committee`,
     [
       [['For', 'To', 'Of', 'With'], 'A', 'For + danh từ: đối với gói tài trợ bạc.'],
-      [['receive', 'received', 'receiving', 'receives'], 'A', 'Sau chủ ngữ "Sponsors" số nhiều → động từ nguyên mẫu.'],
+      [['Gold sponsors also receive additional signs at the main stage.', 'The festival was canceled last year because of rain.', 'Tickets for the festival are now sold out.', 'Our committee members are all volunteers.'], 'A', `Câu trước nêu quyền lợi gói bạc → câu chèn so sánh quyền lợi gói vàng, cùng chủ đề tài trợ.`, 'Chọn câu điền'],
       [['wish', 'wishes', 'wished', 'wishing'], 'A', 'If you wish to … (nếu quý vị muốn …): động từ hiện tại.'],
       [['will', 'would', 'did', 'has'], 'A', 'Dự đoán về tương lai → will.'],
     ]),
   ...t.p6(139, 'Article: Public Library Reopens',
     `Public Library Reopens After Renovation
 
-The Eastport Public Library reopened on Monday after a year-long renovation. The project, (139) _____ cost nearly two million dollars, added new study rooms, a children\'s reading area, and a rooftop garden. Library director Olivia Brooks said the renovation (140) _____ designed to make the building more accessible. Visitors can now borrow up to ten books at a time, (141) _____ was previously limited to five. Staff will offer free computer classes every weekend, and residents (142) _____ to sign up at the front desk.`,
+The Eastport Public Library reopened on Monday after a year-long renovation. The project, (139) _____ cost nearly two million dollars, added new study rooms, a children\'s reading area, and a rooftop garden. Library director Olivia Brooks said the renovation (140) _____ designed to make the building more accessible. Visitors can now borrow up to ten books at a time, (141) _____ was previously limited to five. Staff will offer free computer classes every weekend. (142) _____`,
     [
       [['which', 'who', 'whom', 'whose'], 'A', 'Thay thế cho "the project" (vật) → which.', 'Đại từ quan hệ which'],
       [['was', 'were', 'is', 'been'], 'A', 'Chủ ngữ "the renovation" số ít, quá khứ → was designed.'],
       [['which', 'who', 'what', 'where'], 'A', 'Thay thế cho số lượng sách (vật) → which.', 'Đại từ quan hệ which'],
-      [['are encouraged', 'encourage', 'encouraging', 'encouragement'], 'A', 'Bị động: residents are encouraged to sign up.'],
+      [['Residents are encouraged to sign up at the front desk.', 'The library was built more than a century ago.', 'Book fines have been increased this year.', 'The rooftop garden is closed to the public.'], 'A', `Câu trước nói lớp máy tính miễn phí → câu chèn mời cư dân đăng ký. "The rooftop garden is closed" mâu thuẫn với bài.`, 'Chọn câu điền'],
     ]),
   ...t.p6(143, 'E-mail: Software Subscription',
     `From: Support Team
@@ -78,14 +78,14 @@ Subject: Subscription Renewal
 
 Dear valued customer,
 
-Your annual subscription to CloudDocs will expire on August 31. To (143) _____ uninterrupted access, please renew before the deadline. Renewal (144) _____ easy: simply log into your account and select "Renew Plan." Customers who renew early will receive a discount of 15 percent. If you have (145) _____ questions about billing, please reply to this e-mail. We (146) _____ forward to continuing our service with you.
+Your annual subscription to CloudDocs will expire on August 31. To (143) _____ uninterrupted access, please renew before the deadline. Renewal (144) _____ easy: simply log into your account and select "Renew Plan." Customers who renew early will receive a discount of 15 percent. (145) _____ We (146) _____ forward to continuing our service with you.
 
 Sincerely,
 CloudDocs Support Team`,
     [
       [['maintain', 'maintaining', 'maintained', 'maintains'], 'A', 'To + động từ nguyên mẫu chỉ mục đích: để duy trì.'],
       [['is', 'are', 'be', 'was'], 'A', 'Chủ ngữ "Renewal" (danh động từ, số ít) → is.'],
-      [['any', 'some', 'every', 'none'], 'A', 'If you have any questions: câu điều kiện dùng any.'],
+      [['Questions about billing can be sent by replying to this e-mail.', 'CloudDocs was founded by two university students.', 'Our offices will be closed on national holidays.', 'Free accounts include 5 GB of storage.'], 'A', `Sau phần gia hạn và giảm giá, câu chèn chỉ cách hỏi về thanh toán; câu cuối cảm ơn khách hàng.`, 'Chọn câu điền'],
       [['look', 'looking', 'looked', 'looks'], 'A', 'Chủ ngữ "We" + look forward to: dạng hiện tại đơn.'],
     ]),
 ];

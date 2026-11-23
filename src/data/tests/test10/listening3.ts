@@ -94,58 +94,68 @@ M: I'll make sure he knows. Will the new bottle be ready soon?`,
       ['What advice does the woman give?', ['Avoid driving until the effect is known, and take it with food', 'Double the dose on the first day', 'Stop taking the medicine if he feels drowsy', 'Take the pills only at night'], 'A', '"He should avoid driving... and he should take it with food."'],
     ]),
   ...t.set('part3', 56,
-    `W: Hi Tom, I've reviewed the quarterly figures for the southern region. We're at 82 percent of quota, and I'm worried we won't make the target.
-M: I've noticed the same thing. Two of our largest clients postponed their orders, and that's where most of the shortfall comes from.
-W: Do you think a sales trip would help? I could visit the clients in person before the end of the month.
-M: That's a good idea, but the travel budget is already spent. I'd suggest arranging video calls for now and saving the trip for next quarter.
-W: All right. Could you send me the contact details for both clients?`,
+    `W: Hi, Bruno and Sam. Thanks for stopping by. I wanted to talk about the merger with Kestrel Logistics.
+M1: Sure. Have the two companies agreed on a date?
+W: Yes, it'll be official on April first. Our biggest challenge will be combining the two customer databases.
+M2: Kestrel uses a completely different system from ours. Moving all their data could take months.
+M1: We could hire an outside company that specializes in data transfers. It would cost more, but it'd be faster.
+W: That's worth considering. Sam, could you get a few quotes from companies like that?
+M2: Sure. I'll have them for you by next Friday.`,
     [
-      ['What is the woman\'s concern?', ['The southern region may not reach its sales quota', 'The travel budget has been cut', 'Two employees have resigned', 'The clients have complained about the product'], 'A', '"We\'re at 82 percent of quota, and I\'m worried we won\'t make the target."'],
-      ['Why does the man recommend video calls instead of a visit?', ['The travel budget has already been spent', 'The clients have refused to meet in person', 'The woman is unavailable this month', 'Video calls are more effective for sales'], 'A', '"the travel budget is already spent."', 'Bẫy: không phải vì khách từ chối gặp'],
-      ['What does the woman ask the man to do?', ['Send her the contact details for two clients', 'Arrange a trip for next quarter', 'Prepare a new sales report', 'Call the clients on her behalf'], 'A', '"Could you send me the contact details for both clients?"'],
+      ['What are the speakers mainly discussing?', ['A company merger', 'A new office', 'A customer complaint', 'A hiring plan'], 'A', `"the merger with Kestrel Logistics"`],
+      ['What does Bruno suggest?', ['Delaying the merger', 'Hiring an outside company', 'Buying new computers', 'Contacting customers'], 'B', `Bruno (M1): "We could hire an outside company that specializes in data transfers."`],
+      ['What will Sam do by next Friday?', ['Move some data', 'Get price quotes', 'Meet with Kestrel', 'Train new staff'], 'B', `Sam (M2): "I'll have them for you by next Friday" – "them" là các bảng báo giá (quotes).`, 'Bẫy: April first là ngày sáp nhập'],
     ]),
   ...t.set('part3', 59,
-    `M: The seafood delivery from Bay Fisheries was supposed to arrive at six this morning, but the truck still hasn't come. We have a full reservation tonight.
-W: I called them twice. They said the truck broke down on the highway, and the replacement won't be here until noon.
-M: That's too late. We'll have to change the menu. The grilled salmon and the crab cakes are out, unless we can buy from another supplier.
-W: I'll ask the Harbor Market. They sometimes have fresh fish on short notice, but it's more expensive.
-M: Fine, as long as we keep our prices the same for customers. Let me know by ten.`,
+    `M: Hi, I'm Dr. Owen. I'm here to set up for my lecture in the auditorium.
+W1: Welcome, Dr. Owen. I'm Hana, the event coordinator. And this is Lucy from our technical team.
+W2: Hi. I've connected the microphone, but I'll need your slides on a USB drive.
+M: Actually, I sent them by e-mail last night. Did you receive them?
+W1: Let me check. Yes, here they are. Lucy, could you load them onto the computer?
+W2: Of course. It'll only take a few minutes. Would you like to do a sound check while you wait?
+M: Yes, that would be helpful.`,
     [
-      ['What is the problem?', ['The seafood delivery has not arrived on time', 'The restaurant has run out of customers', 'The kitchen equipment has broken', 'The menu has been printed incorrectly'], 'A', '"The seafood delivery... was supposed to arrive at six this morning, but the truck still hasn\'t come."'],
-      ['Why will the delivery be late?', ['The truck broke down on the highway', 'The supplier forgot the order', 'The restaurant changed its order', 'The road has been closed for repairs'], 'A', '"the truck broke down on the highway, and the replacement won\'t be here until noon."'],
-      ['What does the man want the woman to do?', ['Find fresh fish from another supplier without raising prices', 'Cancel tonight\'s reservations', 'Ask Bay Fisheries for a refund', 'Hire a new chef for the evening'], 'A', '"as long as we keep our prices the same for customers. Let me know by ten."', 'Bẫy: giá không đổi là điều kiện'],
+      ['Who most likely is the man?', ['A lecturer', 'A technician', 'An event coordinator', 'A student'], 'A', `"I'm here to set up for my lecture"`],
+      ['How did the man send his slides?', ['By e-mail', 'On a USB drive', 'By mail', 'Through a Web site'], 'A', `"I sent them by e-mail last night."`, 'Bẫy: USB drive là thứ Lucy yêu cầu'],
+      ['What does Lucy suggest the man do?', ['Do a sound check', 'Print the slides', 'Wait in the lobby', 'Test the microphone later'], 'A', `Lucy (W2): "Would you like to do a sound check while you wait?"`],
     ]),
-  ...t.set('part3', 62,
-    `W: Our group project is due on Friday, but Ethan still hasn't sent his section. I'm worried we won't finish the presentation.
-M: He told me he's been stuck at his part-time job all week. I think he'll finish it over the weekend.
-W: The weekend might be too late. Professor Lin said she'd deduct points for any late submission.
-M: Then maybe we can divide his section between the two of us. I can take the data analysis, and you can write the conclusion.
-W: That's fair, but he should still contribute to the final slides, or the grade won't reflect his effort.`,
+  ...t.graphic('part3', 62, 'Moving Company Quotes',
+    'Swift Movers — $1,800 — Available June 14\nCity Van Lines — $1,500 — Available June 21\nSafeHaul — $1,650 — Available June 14\nPrime Relocation — $2,100 — Available June 12',
+    `W: We need to choose a moving company for the office relocation. Our lease ends on June fifteenth, so we must be out by then.
+M: Right. City Van Lines is the cheapest, but they can't come until after that.
+W: Then they're out. And I'd rather not spend over two thousand dollars.
+M: Of the two remaining options, I'd go with the cheaper one. I've read good reviews about them.
+W: OK, let's book it. Could you also arrange for the Internet to be installed at the new office?
+M: Sure. I'll call the provider this afternoon.`,
     [
-      ['Why is the woman worried?', ['Ethan has not sent his part of the project yet', 'The professor has changed the due date', 'The presentation room is not available', 'The group has too many members'], 'A', '"Ethan still hasn\'t sent his section."'],
-      ['What does the woman say about the professor?', ['She will take off points for late work', 'She has postponed the deadline', 'She will do Ethan\'s section herself', 'She has cancelled the presentation'], 'A', '"she\'d deduct points for any late submission."', 'Bẫy: thời hạn không đổi'],
-      ['What does the man suggest?', ['Dividing Ethan\'s section between the two of them', 'Asking the professor for an extension', 'Removing Ethan from the group', 'Presenting the project alone'], 'A', '"maybe we can divide his section between the two of us."'],
+      ['Why must the speakers move by June 15?', ['Their lease ends.', 'Their building will be repaired.', 'A new branch is opening.', 'Their landlord is selling the building.'], 'A', `"Our lease ends on June fifteenth"`],
+      ['Look at the graphic. Which company will the speakers most likely hire?', ['Swift Movers', 'City Van Lines', 'SafeHaul', 'Prime Relocation'], 'C', `Loại City Van Lines (đến sau ngày 15) và Prime ($2,100 > $2,000); trong hai công ty còn lại chọn rẻ hơn → SafeHaul ($1,650).`, 'Bẫy: City Van Lines rẻ nhất nhưng trễ ngày'],
+      ['What will the man do this afternoon?', ['Call an Internet provider', 'Pack some boxes', 'Visit the new office', 'Read some reviews'], 'A', `"I'll call the provider this afternoon." – nhà cung cấp Internet.`],
     ]),
-  ...t.set('part3', 65,
-    `M: Your car is ready, Ms. Park. We replaced the brake pads and resurfaced the front discs. The total came to four hundred and twenty dollars.
-W: That's more than the estimate you gave me last week. I was told it would be around three hundred.
-M: The estimate didn't include the discs. When we inspected the brakes, they were badly worn, and the discs couldn't be used anymore.
-W: I'd still like to see the damaged parts before I pay.
-M: Of course. I'll bring them out. And if you'd like, we can also check the battery for free, since you're here.`,
+  ...t.graphic('part3', 65, 'Shuttle Bus Schedule — Airport to Downtown',
+    'Route 1 — Every 15 minutes — Stops at Central Station\nRoute 2 — Every 30 minutes — Stops at Convention Center\nRoute 3 — Every 20 minutes — Stops at Harbor Hotels\nRoute 4 — Every hour — Stops at University',
+    `M: Excuse me, I'm attending the medical conference downtown. Which shuttle should I take?
+W: The conference is at the convention center, isn't it? There's a shuttle that goes directly there.
+M: Yes, but my hotel is near the harbor, and I want to drop off my suitcase first.
+W: Then take the shuttle that goes past the hotels. From there, the convention center is a ten-minute taxi ride.
+M: Great, thanks. Where can I buy a ticket?
+W: You can pay the driver by card when you get on.`,
     [
-      ['Why is the bill higher than the estimate?', ['The estimate did not include the brake discs', 'The mechanic charged for an extra hour', 'The woman requested a larger engine', 'The parts were more expensive than expected'], 'A', '"The estimate didn\'t include the discs."'],
-      ['What does the woman want before she pays?', ['To see the damaged parts', 'A discount on the labor', 'A written warranty for the battery', 'The estimate to be updated'], 'A', '"I\'d still like to see the damaged parts before I pay."', 'Bẫy: kiểm tra pin không phải điều cô yêu cầu trước khi trả'],
-      ['What does the mechanic offer?', ['A free battery check', 'A reduced price for the brakes', 'A loaner car', 'A new set of tires'], 'A', '"we can also check the battery for free."'],
+      ['Why is the man traveling?', ['To attend a conference', 'To visit a university', 'To meet a client', 'To go on vacation'], 'A', `"I'm attending the medical conference downtown"`],
+      ['Look at the graphic. How often does the man\'s shuttle run?', ['Every 15 minutes', 'Every 30 minutes', 'Every 20 minutes', 'Every hour'], 'C', `Anh muốn gửi vali ở khách sạn gần cảng trước → Route 3 (Harbor Hotels) → mỗi 20 phút.`, 'Bẫy: Route 2 đi thẳng đến trung tâm hội nghị'],
+      ['How can the man pay for the shuttle?', ['By card on the bus', 'At a ticket machine', 'Online in advance', 'At his hotel'], 'A', `"You can pay the driver by card when you get on."`],
     ]),
-  ...t.set('part3', 68,
-    `W: Before we approve the new hires, we need to decide whether the budget can support them. The company has frozen recruitment since March.
-M: The freeze applies to general hiring, but the director made an exception for roles tied to the new contracts.
-W: Those roles are only confirmed for six months, though. If the contracts fall through, we'll be stuck with salaries we can't cover.
-M: That's a real risk. Maybe we should hire on temporary contracts first and convert them to permanent positions later.
-W: I'd support that, as long as HR confirms the legal requirements for temporary staff in our region.`,
+  ...t.graphic('part3', 68, 'Product Return Policy',
+    'Within 14 days — Full refund\n15–30 days — Store credit\n31–60 days — Exchange only\nAfter 60 days — No returns',
+    `W: Hi. I'd like to return this blender. It's too loud for my small apartment.
+M: I'm sorry to hear that. Do you have the receipt?
+W: Yes, here it is. I bought it about three weeks ago, but I was away on business, so I only opened it last weekend.
+M: I see. Unfortunately, I can't give you your money back, but you could use the amount for anything else in the store.
+W: OK, I'll do that. Do you have a quieter model?
+M: Yes, the one on the top shelf is designed for apartments.`,
     [
-      ['What is the main topic of the discussion?', ['Whether the budget can support new hires', 'The retirement plan for senior staff', 'A new office lease', 'The results of a customer survey'], 'A', '"we need to decide whether the budget can support them."'],
-      ['Why are the new contracts a risk?', ['They are only confirmed for six months', 'They have been signed by the director only', 'They require a larger office', 'They cover only senior staff'], 'A', '"Those roles are only confirmed for six months, though."', 'Bẫy: ngoại lệ không liên quan đến cấp bậc'],
-      ['What does the woman say she would support?', ['Hiring on temporary contracts, if HR confirms the legal requirements', 'Permanent hiring without any review', 'Continuing the recruitment freeze', 'Hiring only through an agency'], 'A', '"I\'d support that, as long as HR confirms the legal requirements."'],
+      ['Why is the woman returning the blender?', ['It is too loud.', 'It is broken.', 'It was a gift.', 'It is too small.'], 'A', `"It's too loud for my small apartment."`],
+      ['Look at the graphic. What will the woman receive?', ['A full refund', 'Store credit', 'An exchange only', 'Nothing'], 'B', `Mua khoảng 3 tuần (15–30 ngày) → Store credit; người bán cũng nói dùng số tiền đó mua món khác trong cửa hàng.`, 'Bẫy: full refund chỉ trong 14 ngày'],
+      ['What does the man say about the product on the top shelf?', ['It is designed for apartments.', 'It is on sale.', 'It is the newest model.', 'It comes with a warranty.'], 'A', `"the one on the top shelf is designed for apartments" → máy êm hơn.`],
     ]),
 ];

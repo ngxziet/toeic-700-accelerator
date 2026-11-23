@@ -10,17 +10,17 @@ Subject: Leadership Program
 
 Applications for the six-month Leadership Program are due Friday, June 12. Participants will attend two classes per month and complete a project for a department outside their own. Applicants must have at least three years of service with the company and approval from their manager.`, [
     ['What is the purpose of the e-mail?', ['To invite employees to apply for a program', 'To announce a new manager', 'To schedule a company retreat', 'To cancel a training course'], 'A', 'Email mời nhân viên đăng ký chương trình.'],
-    ['What is required of applicants?', ['At least three years of service and manager approval', 'A college degree', 'Previous leadership experience', 'A letter from the CEO'], 'A', '"at least three years of service ... and approval from their manager."'],
+    ['The word "complete" in the second sentence is closest in meaning to', ['finish', 'fill', 'whole', 'correct'], 'A', `"complete a project for a department" = hoàn thành dự án → finish.`, 'Bẫy: whole là nghĩa tính từ của complete'],
   ]),
   ...t.p7(149, 'Notice', 'notice', `Greenview Mall — Renovation Update
 Phase two of renovations begins Monday and will close the east parking garage for six weeks. Shoppers are encouraged to use the north entrance. Stores in the east wing will remain open, although some may have temporarily reduced hours.`, [
-    ['Who is the notice most likely intended for?', ['Shoppers and store owners', 'Construction workers only', 'Mall security staff', 'City planners'], 'A', 'Thông báo gửi cho khách mua sắm và chủ cửa hàng.'],
+    ['The word "encouraged" in the second sentence is closest in meaning to', ['urged', 'allowed', 'required', 'praised'], 'A', `"Shoppers are encouraged to use the north entrance" = được khuyên/kêu gọi → urged.`, 'Bẫy: required (bắt buộc) mạnh hơn nghĩa gốc'],
     ['What should visitors do during the renovation?', ['Use the north entrance', 'Park in the east garage', 'Avoid the mall', 'Pay extra for parking'], 'A', '"Shoppers are encouraged to use the north entrance."'],
   ]),
   ...t.p7(151, 'Article', 'article', `Local Bakery Expands to a Second Location
-Sunrise Bakery will open its second store in Oakdale next month, creating twelve jobs. Owner Tina Brooks says the new location will feature a coffee bar and a custom cake service. The bakery's original store on Pine Street has been popular since it opened in 2015.`, [
+[1] Sunrise Bakery will open its second store in Oakdale next month, creating twelve jobs. [2] Owner Tina Brooks says the new location will feature a coffee bar and a custom cake service. [3] The bakery's original store on Pine Street has been popular since it opened in 2015. [4]`, [
     ['What is the article mainly about?', ['A bakery opening a second store', 'A cooking competition', 'A new law for bakeries', 'A bakery closing down'], 'A', 'Bài báo về việc tiệm bánh mở cửa hàng thứ hai.'],
-    ['What is suggested about the original store?', ['It has been popular since 2015.', 'It will close next month.', 'It has lost customers.', 'It will be sold.'], 'A', '"has been popular since it opened in 2015."'],
+    [`In which of the positions marked [1], [2], [3], and [4] does the following sentence best belong? "On weekends, its line often stretches out the door."`, ['[1]', '[2]', '[3]', '[4]'], 'D', `"its line" chỉ cửa hàng gốc "has been popular" ở câu cuối → vị trí [4]. Câu chèn minh họa cho sự nổi tiếng của cửa hàng.`, 'Chèn câu [1]–[4]'],
   ]),
   ...t.p7(153, 'Advertisement', 'advertisement', `LinguaPath — Learn Spanish in only ten minutes a day. Our app adapts to your level, so you never feel bored or overwhelmed. Try it free for fourteen days, and get 50 percent off a yearly subscription if you sign up before the trial ends.`, [
     ['What is the main feature of the app?', ['It adapts to the learner\'s level.', 'It has live teachers.', 'It offers printed books.', 'It is designed only for children.'], 'A', '"Our app adapts to your level".'],
@@ -79,7 +79,7 @@ I visited your restaurant on Saturday night with my family. Although the food wa
 Sincerely,
 Lauren Gomez`, [
     ['Why did Ms. Gomez write the letter?', ['To complain about a long wait despite a reservation', 'To thank the chef', 'To request a refund', 'To apply for a job'], 'A', '"we waited nearly an hour for our table despite having a reservation."'],
-    ['What does Ms. Gomez want?', ['An explanation of how this will be prevented', 'A free meal', 'A new reservation', 'A personal apology'], 'A', '"explaining how this will be prevented in the future."', 'Bẫy: không yêu cầu bữa ăn miễn phí'],
+    ['The word "unconcerned" in the third sentence is closest in meaning to', ['indifferent', 'unhappy', 'surprised', 'confused'], 'A', `"the staff seemed unconcerned" = tỏ ra không quan tâm, thờ ơ → indifferent.`],
   ]),
   ...t.p7(167, 'School Notice', 'notice', `Notice to Parents
 Westfield School will close early on Thursday, November 13, at 1:00 P.M. for staff training. Buses will depart as usual, but students should be picked up at the main entrance. Regular classes will resume on Friday. Thank you for your understanding.`, [
@@ -87,9 +87,9 @@ Westfield School will close early on Thursday, November 13, at 1:00 P.M. for sta
     ['Where should parents pick up their children?', ['At the main entrance', 'At the bus stop', 'At the gym', 'In the parking lot'], 'A', '"students should be picked up at the main entrance."'],
   ]),
   ...t.p7(169, 'Business News', 'article', `Tourism Rebounds in Coastal Towns
-Tourism in the region's coastal towns increased by 18 percent this summer, according to the regional office. Local businesses credit a new ferry route and a popular music festival. However, some residents worry that rising hotel prices could push out long-term renters.`, [
+[1] Tourism in the region's coastal towns increased by 18 percent this summer, according to the regional office. [2] Local businesses credit a new ferry route and a popular music festival. [3] However, some residents worry that rising hotel prices could push out long-term renters. [4]`, [
     ['What caused the increase in tourism?', ['A new ferry route and a music festival', 'A new airport', 'Lower hotel prices', 'A government ban'], 'A', '"credit a new ferry route and a popular music festival."'],
-    ['What do some residents worry about?', ['Rising hotel prices pushing out renters', 'Too few tourists', 'The closing of the ferry route', 'A lack of parking'], 'A', '"some residents worry that rising hotel prices could push out long-term renters."'],
+    [`In which of the positions marked [1], [2], [3], and [4] does the following sentence best belong? "It was the largest increase in more than a decade."`, ['[1]', '[2]', '[3]', '[4]'], 'B', `"It ... the largest increase" chỉ mức tăng 18% ở câu đầu → vị trí [2].`, 'Chèn câu [1]–[4]'],
   ]),
   ...t.p7(171, 'Vendor Application Form', 'single', `VENDOR APPLICATION FORM
 Business name: Maple Bites

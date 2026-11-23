@@ -92,58 +92,66 @@ W1: Then let's book them. Please confirm the menu by Wednesday.`,
       ['What will the speakers do?', ['Book the cheaper caterer', 'Hire a new chef', 'Cancel the gala', 'Print the menus'], 'A', '"Then let\'s book them."'],
     ]),
   ...t.set('part3', 56,
-    `M: Hi, I'd like to schedule an oil change for my Honda. Do you have anything available this week?
-W: We have a slot on Thursday at two, but the oil change takes about ninety minutes.
-M: That's fine. Is there a waiting room?
-W: Yes, and free Wi-Fi. Also, we'll check your tire pressure at no additional charge.
-M: Perfect. Please book it under Daniel Ruiz.`,
+    `W: Thanks for meeting with me, Alan and Victor. I wanted to talk about the company newsletter.
+M1: Sure. Is something wrong with it?
+W: Not exactly, but fewer people are reading it. Only about thirty percent of staff opened last month's issue.
+M2: Well, it's sent as a long PDF file. Most people read e-mail on their phones.
+W: Good point. What if we switched to a short e-mail with links instead?
+M1: That would work. I can design a new template this week.
+M2: And I'll ask each department to send us one short news item every Monday.`,
     [
-      ['What does the man want to schedule?', ['An oil change', 'A new tire', 'A car wash', 'An engine repair'], 'A', '"schedule an oil change for my Honda."'],
-      ['How long will the service take?', ['About ninety minutes', 'About thirty minutes', 'Two hours', 'All afternoon'], 'A', '"the oil change takes about ninety minutes."'],
-      ['What is included at no extra charge?', ['A tire pressure check', 'A car wash', 'A new battery', 'A rental car'], 'A', '"we\'ll check your tire pressure at no additional charge."'],
+      ['What problem does the woman mention?', ['The newsletter is late.', 'Fewer employees read the newsletter.', 'The newsletter has errors.', 'Staff phones are outdated.'], 'B', `"fewer people are reading it" – chỉ 30% mở số tháng trước.`],
+      [`What does Victor mean when he says, "Most people read e-mail on their phones"?`, ['Staff should buy new phones.', 'The current format is hard to read.', 'The company needs a mobile app.', 'E-mail is too slow.'], 'B', `File PDF dài khó đọc trên điện thoại → giải thích lý do bản tin hiện tại không hiệu quả. Victor là giọng nam thứ hai (M2).`],
+      ['What will Alan do this week?', ['Contact each department', 'Design a template', 'Write a news item', 'Survey the staff'], 'B', `Alan (M1): "I can design a new template this week."`, 'Bẫy: liên hệ các phòng ban là việc của Victor'],
     ]),
   ...t.set('part3', 59,
-    `W: Which cruise package are you interested in, Mr. Shah?
-M: The seven-night Mediterranean one. But I'm worried about the price.
-W: The early-booking price is about twenty percent lower if you book before March.
-M: And does that include meals?
-W: Yes, all meals and two shore excursions are included, but drinks cost extra.`,
+    `M: Hi, Rachel. Did the new laptops for the design team arrive?
+W: They did, but the boxes are still sitting in the storage room. I haven't had time to set them up.
+M: The designers start their big project on Monday. It's Thursday already.
+W: I know. Could you ask someone from IT to help me tomorrow?
+M: I'll talk to Henry. He finished his project early this week.`,
     [
-      ['Which cruise is the man interested in?', ['A seven-night Mediterranean cruise', 'A river cruise', 'A three-night Caribbean cruise', 'An Alaska tour'], 'A', '"The seven-night Mediterranean one."'],
-      ['What is the benefit of booking early?', ['A lower price', 'Free drinks', 'A larger cabin', 'Extra shore excursions'], 'A', '"about twenty percent lower if you book before March."'],
-      ['What is NOT included in the package?', ['Drinks', 'Meals', 'Shore excursions', 'Accommodation'], 'A', '"drinks cost extra." – đồ uống không bao gồm.', 'Dạng câu hỏi NOT'],
+      ['What are the speakers discussing?', ['New laptops', 'A design contest', 'A storage problem', 'An IT budget'], 'A', `"the new laptops for the design team"`],
+      [`What does the man imply when he says, "It's Thursday already"?`, ['He forgot about a meeting.', 'There is not much time left.', 'The delivery was late.', 'He wants to leave early.'], 'B', `Dự án bắt đầu thứ Hai mà đã thứ Năm, máy chưa cài → ngụ ý còn ít thời gian.`],
+      ['Why does the man suggest asking Henry?', ['Henry is the IT manager.', 'Henry finished his work early.', 'Henry ordered the laptops.', 'Henry works in design.'], 'B', `"He finished his project early this week." → có thời gian rảnh để giúp.`],
     ]),
-  ...t.set('part3', 62,
-    `W: Hello, Dr. Lin's office. How can I help you?
-M: I need to reschedule my appointment on Monday. I have a conflict at work.
-W: No problem. Dr. Lin has openings on Tuesday at ten, or Wednesday at eleven thirty.
-M: Wednesday would be better. But can you confirm there are no additional fees for changing the date?
-W: There's no fee if you change it at least twenty-four hours in advance.`,
+  ...t.graphic('part3', 62, 'Parking Garage — Level Guide',
+    'Level 1 — Visitors (2-hour limit)\nLevel 2 — Reserved for managers\nLevel 3 — Employees\nLevel 4 — Electric vehicle charging',
+    `M: Excuse me, I just started working here today. Where should I park my car?
+W: Welcome! Staff park on the level just below the charging stations. Do you have a parking pass yet?
+M: No, I don't. Where can I get one?
+W: The security office in the lobby issues them. You'll need your employee ID.
+M: I don't have that yet either. HR said it would be ready this afternoon.
+W: Then park there for now, and leave a note on your dashboard with your name and department.`,
     [
-      ['Why does the man want to reschedule?', ['He has a conflict at work', 'He feels better', 'He is traveling abroad', 'He lost his insurance card'], 'A', '"I have a conflict at work."'],
-      ['Which appointment time does the man choose?', ['Wednesday at 11:30', 'Tuesday at ten', 'Monday at ten', 'Wednesday at ten'], 'A', '"Wednesday would be better."'],
-      ['What is the condition for avoiding a fee?', ['Changing it at least twenty-four hours in advance', 'Paying in cash', 'Bringing a referral', 'Calling a supervisor'], 'A', '"no fee if you change it at least twenty-four hours in advance."'],
+      ['Who most likely is the man?', ['A new employee', 'A security guard', 'A visitor', 'A manager'], 'A', `"I just started working here today."`],
+      ['Look at the graphic. Where should the man park?', ['Level 1', 'Level 2', 'Level 3', 'Level 4'], 'C', `Nhân viên đỗ ở tầng ngay dưới khu sạc xe điện (Level 4) → Level 3 (Employees).`, 'Bẫy: Level 4 là khu sạc xe điện'],
+      ['What does the woman tell the man to do for now?', ['Wait in the lobby', 'Leave a note in his car', 'Call HR', 'Park on the street'], 'B', `"leave a note on your dashboard with your name and department"`],
     ]),
-  ...t.set('part3', 65,
-    `M: Sophie, the quarterly report looks good, but the charts need consistent colors.
-W: I used the default palette. Should I switch to the company colors?
-M: Yes, and please move the summary to the first page so the executives see it quickly.
-W: Okay. Should I also add the footnotes about the survey methodology?
-M: Definitely. And send me the final version before the three o'clock meeting.`,
+  ...t.graphic('part3', 65, 'Catering Menu — Lunch Boxes',
+    'Option 1 — Chicken sandwich — $9\nOption 2 — Vegetable wrap — $8\nOption 3 — Salmon salad — $12\nOption 4 — Beef noodles — $11',
+    `W: Hi, I'm ordering lunch boxes for a training session next Wednesday. There will be twenty-five people.
+M: Certainly. Have you chosen from our menu?
+W: Several of our trainees don't eat meat or fish, so I'd like everyone to have the same vegetarian option. It's easier that way.
+M: No problem. We can deliver at eleven-thirty. Should we include drinks?
+W: Yes, bottled water, please. And could you send the invoice to our accounting department?
+M: Of course. Just give me their e-mail address.`,
     [
-      ['What problem does the man point out?', ['The charts need consistent colors', 'The report is too long', 'The data is incorrect', 'The title is missing'], 'A', '"the charts need consistent colors."'],
-      ['Why does the man want the summary moved?', ['So the executives see it quickly', 'Because it is incorrect', 'Because the printer is broken', 'So it can be removed'], 'A', '"so the executives see it quickly."'],
-      ['When does Sophie need to send the final version?', ['Before the three o\'clock meeting', 'Tomorrow morning', 'By the end of the week', 'After the executives approve'], 'A', '"send me the final version before the three o\'clock meeting."'],
+      ['What event is the woman ordering food for?', ['A training session', 'A board meeting', 'A retirement party', 'A product launch'], 'A', `"lunch boxes for a training session next Wednesday"`],
+      ['Look at the graphic. How much will each lunch box cost?', ['$8', '$9', '$11', '$12'], 'A', `Mọi người cùng ăn món chay → Vegetable wrap → $8.`, 'Bẫy: Salmon salad nghe "healthy" nhưng có cá'],
+      ['What does the woman ask the man to do?', ['Deliver at noon', 'Send an invoice to another department', 'Add a dessert', 'Give her a discount'], 'B', `"could you send the invoice to our accounting department?"`],
     ]),
-  ...t.set('part3', 68,
-    `W: We're looking for a two-bedroom apartment near a school. Is this one still available?
-M: Yes, it's on the second floor. The rent is fifteen hundred a month, plus utilities.
-W: It's a bit more than we planned. Is there any flexibility?
-M: The landlord might accept a one-year lease with a reduced deposit.
-W: Let us think about it and come back to you tomorrow.`,
+  ...t.graphic('part3', 68, 'Train Timetable — Weekday Service',
+    'Departs 8:05 — Arrives 9:50\nDeparts 8:35 — Arrives 10:20\nDeparts 9:10 — Arrives 10:55\nDeparts 9:40 — Arrives 11:25',
+    `M: Jenna, are you going to the supplier meeting in Brighton tomorrow?
+W: Yes. It starts at eleven. I was going to drive, but my car's in the repair shop.
+M: You could take the train. There are trains every half hour or so.
+W: Good idea. I'd like to get there about half an hour early to set up my laptop.
+M: Then take the latest train that still gets you there in time. The station is only five minutes from their office.
+W: Perfect. I'll book a ticket online tonight.`,
     [
-      ['What type of apartment are they looking for?', ['A two-bedroom near a school', 'A studio downtown', 'A house with a garden', 'A three-bedroom condo'], 'A', '"a two-bedroom apartment near a school"'],
-      ['What might the landlord accept?', ['A one-year lease with a reduced deposit', 'A lower rent with no lease', 'Rent paid in advance', 'A shorter stay'], 'A', '"a one-year lease with a reduced deposit"', 'Paraphrase: reduced deposit → lower deposit'],
-      ['What will the couple do?', ['Think about it and respond tomorrow', 'Sign the lease immediately', 'Look at another apartment today', 'Cancel their search'], 'A', '"Let us think about it and come back to you tomorrow."'],
+      ['Why will the woman not drive?', ['Her car is being repaired.', 'She does not have a license.', 'The roads are closed.', 'Parking is too expensive.'], 'A', `"my car's in the repair shop"`],
+      ['Look at the graphic. Which train will the woman most likely take?', ['The 8:05 train', 'The 8:35 train', 'The 9:10 train', 'The 9:40 train'], 'B', `Họp lúc 11:00, muốn đến sớm 30 phút → phải đến trước 10:30 → chuyến muộn nhất là 8:35 (đến 10:20).`, 'Bẫy: 9:10 đến 10:55, quá sát giờ họp'],
+      ['What will the woman do tonight?', ['Prepare a presentation', 'Book a ticket', 'Pick up her car', 'Call the supplier'], 'B', `"I'll book a ticket online tonight."`],
     ]),
 ];

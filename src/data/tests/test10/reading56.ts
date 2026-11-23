@@ -39,49 +39,49 @@ export const PART6 = [
   ...t.p6(131, 'E-mail: Booking Change',
     `Dear Mr. Chen,
 
-Thank you for your reservation at the Lakeview Hotel. Unfortunately, the conference room you requested (131) _____ for maintenance on June 14. We have (132) _____ an alternative room on the second floor, which is equally spacious. Please let us know (133) _____ this arrangement is acceptable. If you (134) _____ prefer a different date, we can also accommodate your group on June 21.
+Thank you for your reservation at the Lakeview Hotel. Unfortunately, the conference room you requested (131) _____ for maintenance on June 14. We have (132) _____ an alternative room on the second floor, which is equally spacious. (133) _____ If you (134) _____ prefer a different date, we can also accommodate your group on June 21.
 
 Best regards,
 Events Team`,
     [
       [['will be unavailable', 'is availability', 'unavailable', 'availability'], 'A', 'Thì tương lai đơn với "be" + tính từ: will be unavailable (không thể sử dụng).'],
       [['arranged', 'arranging', 'arrangement', 'arranges'], 'A', 'Thì hiện tại hoàn thành: have arranged (đã sắp xếp).'],
-      [['whether', 'despite', 'although', 'so'], 'A', '"let us know whether" + mệnh đề: cho biết liệu sắp xếp có chấp nhận được không.', 'Whether + mệnh đề'],
+      [['Please let us know whether this arrangement is acceptable.', 'The hotel restaurant serves breakfast from seven.', 'Our guest rooms were renovated last spring.', 'Parking is available for an extra fee.'], 'A', `Sau khi đề xuất phòng thay thế → hỏi khách có đồng ý không; câu sau "If you would prefer a different date" nối mạch.`, 'Chọn câu điền'],
       [['would', 'will', 'have', 'being'], 'A', 'Câu điều kiện: If you would prefer = nếu bạn muốn.', 'Would trong câu điều kiện lịch sự'],
     ]),
   ...t.p6(135, 'Notice: Staff Training Opportunities',
     `Dear Team,
 
-We are pleased to announce that a series of advanced software workshops (135) _____ next month. Each session focuses on a different tool, and participants will receive a certificate upon (136) _____. Space is limited, so please register early. Employees who (137) _____ to attend must obtain manager approval first. (138) _____ the workshops are free for all staff, travel expenses are not covered.
+We are pleased to announce that a series of advanced software workshops (135) _____ next month. Each session focuses on a different tool, and participants will receive a certificate upon (136) _____. Space is limited, so please register early. (137) _____ (138) _____ the workshops are free for all staff, travel expenses are not covered.
 
 HR Department`,
     [
       [['will be offered', 'offering', 'to offer', 'offers'], 'A', 'Bị động tương lai: will be offered (sẽ được tổ chức).'],
       [['completion', 'complete', 'completing', 'completed'], 'A', 'Sau giới từ "upon" là danh từ: completion (hoàn thành).'],
-      [['wish', 'wishes', 'wished', 'wishing'], 'A', 'Chủ ngữ "Employees" số nhiều → động từ nguyên mẫu: wish.'],
+      [['Employees must get approval from their manager before registering.', 'The software was developed in our Tokyo office.', "Last year's holiday party was a great success.", 'All computers will be replaced next week.'], 'A', `Câu trước: chỗ có hạn, đăng ký sớm → câu chèn nêu điều kiện đăng ký (cần quản lý duyệt).`, 'Chọn câu điền'],
       [['Although', 'Because', 'Therefore', 'Unless'], 'A', 'Liên từ nhượng bộ "Although": miễn phí nhưng chi phí đi lại không được chi trả.', 'Liên từ nhượng bộ'],
     ]),
   ...t.p6(139, 'Article: A Bakery That Builds Community',
     `Bakery Owner Builds Community
 
-Rosa's Bakery, which opened in a small storefront on Elm Street, (139) _____ become a neighborhood favorite. Owner Rosa Delgado credits her success to (140) _____ local ingredients and a commitment to fair wages. "Our customers know where their bread comes from," she says. The bakery now employs twelve people, and it plans to (141) _____ a second location next year. Delgado hopes to expand (142) _____ she can keep the same quality standards.`,
+Rosa's Bakery, which opened in a small storefront on Elm Street, (139) _____ become a neighborhood favorite. Owner Rosa Delgado credits her success to (140) _____ local ingredients and a commitment to fair wages. "Our customers know where their bread comes from," she says. (141) _____ Delgado hopes to expand (142) _____ she can keep the same quality standards.`,
     [
       [['has', 'have', 'having', 'had been'], 'A', 'Chủ ngữ "Rosa\'s Bakery" số ít, hiện tại hoàn thành: has become.', 'Hòa hợp chủ – vị'],
       [['using', 'used', 'use', 'uses'], 'A', 'Cụm "credit success to + V-ing": using local ingredients.'],
-      [['open', 'opening', 'opened', 'opens'], 'A', 'plans to + động từ nguyên mẫu: open.'],
+      [['The bakery now employs twelve people and plans to open a second location.', 'Bread prices across the country have fallen.', 'Elm Street will be closed to traffic next month.', 'Delgado studied engineering at university.'], 'A', `Câu sau "Delgado hopes to expand..." cần câu trước nhắc đến kế hoạch mở rộng → chi nhánh thứ hai.`, 'Chọn câu điền'],
       [['only if', 'even though', 'unless', 'despite'], 'A', '"only if" = chỉ khi: chỉ mở rộng khi có thể giữ tiêu chuẩn chất lượng.', 'Only if'],
     ]),
   ...t.p6(143, 'E-mail: Airport Shuttle Change',
     `Dear Passengers,
 
-Effective Monday, the airport shuttle (143) _____ its departure time from 6:30 to 7:00 A.M. The change is due to (144) _____ road construction near the terminal. Passengers who booked the earlier shuttle will (145) _____ a confirmation e-mail with the new time. We (146) _____ any inconvenience this may cause.
+Effective Monday, the airport shuttle (143) _____ its departure time from 6:30 to 7:00 A.M. The change is due to (144) _____ road construction near the terminal. (145) _____ We (146) _____ any inconvenience this may cause.
 
 Thank you for your understanding,
 Transit Services`,
     [
       [['will change', 'changes', 'changing', 'to change'], 'A', 'Thì tương lai với mốc "Effective Monday": will change.'],
       [['ongoing', 'ongoingly', 'ongoings', 'ongoingness'], 'A', 'Tính từ "ongoing" (đang diễn ra) bổ nghĩa cho danh từ "construction".'],
-      [['receive', 'receiving', 'received', 'receives'], 'A', 'will + động từ nguyên mẫu: will receive.'],
+      [['Passengers who booked the earlier shuttle will receive an e-mail with the new time.', 'The terminal has several restaurants and shops.', 'Flights to Europe will be added in the summer.', 'Taxis are not allowed near the terminal.'], 'A', `Sau thông báo đổi giờ và lý do → câu chèn nói hành khách đã đặt sẽ được báo giờ mới.`, 'Chọn câu điền'],
       [['apologize for', 'apologizes for', 'apologize to', 'apology for'], 'A', 'Cụm "apologize for" (xin lỗi vì): We apologize for any inconvenience.', 'Apologize for'],
     ]),
 ];

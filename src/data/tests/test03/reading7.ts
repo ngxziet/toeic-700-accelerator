@@ -9,9 +9,9 @@ Beginning Monday, May 5, the visitor parking lot on Pine Street will be reserved
     ['What is the purpose of the notice?', ['To announce a change in parking rules', 'To advertise a new garage', 'To hire security staff', 'To announce a holiday'], 'A', 'Thông báo đổi quy định bãi đỗ xe.'],
     ['What may happen to employees who park in the visitor lot?', ['They may receive a fine.', 'They will be transferred.', 'They will get a free permit.', 'They must work late.'], 'A', '"Violations will result in a parking fine of $25."', 'Paraphrase: violations → fine'],
   ]),
-  ...t.p7(149, 'Article', 'article', `Maple Street Bakery, owned by the Chen family for three generations, has won the state's Best Small Business award. Owner Linda Chen credited the bakery's success to its traditional recipes and loyal customers. The award ceremony will take place on October 12 in the capital.`, [
+  ...t.p7(149, 'Article', 'article', `[1] Maple Street Bakery, owned by the Chen family for three generations, has won the state's Best Small Business award. [2] Owner Linda Chen credited the bakery's success to its traditional recipes and loyal customers. [3] The award ceremony will take place on October 12 in the capital. [4]`, [
     ['What is the article mainly about?', ['A bakery winning an award', 'A new bakery opening', 'A recipe contest', 'A family business closing'], 'A', 'Bài báo nói về tiệm bánh đoạt giải thưởng.'],
-    ['What does Linda Chen credit the success to?', ['Traditional recipes and loyal customers', 'Low prices and advertising', 'A new location', 'A government grant'], 'A', '"credited the bakery\'s success to its traditional recipes and loyal customers."', 'Paraphrase: credited → attributed'],
+    [`In which of the positions marked [1], [2], [3], and [4] does the following sentence best belong? "Some of these recipes are more than eighty years old."`, ['[1]', '[2]', '[3]', '[4]'], 'C', `"these recipes" chỉ "its traditional recipes" ở câu ngay trước → vị trí [3].`, 'Chèn câu [1]–[4]'],
   ]),
   ...t.p7(151, 'E-mail', 'email', `From: Omar Haddad
 To: Human Resources
@@ -28,7 +28,7 @@ Omar Haddad`, [
   ]),
   ...t.p7(153, 'Advertisement', 'advertisement', `Learn Python in Six Weeks!
 Our online course is designed for beginners with no coding experience. Lessons are available 24/7, and each week includes live Q&A sessions with instructors. Enroll before August 1 and receive a certificate of completion at no extra cost.`, [
-    ['Who is the course designed for?', ['Beginners with no coding experience', 'Professional programmers', 'Computer science teachers', 'Company managers'], 'A', '"designed for beginners with no coding experience"'],
+    ['The word "designed" in the second sentence is closest in meaning to', ['intended', 'drawn', 'decorated', 'built'], 'A', `"designed for beginners" = dành cho người mới bắt đầu → intended.`, 'Bẫy: drawn/decorated là nghĩa "thiết kế" về hình thức'],
     ['What is provided at no extra cost?', ['A certificate of completion', 'A laptop', 'Weekend lessons', 'Private tutoring'], 'A', '"receive a certificate of completion at no extra cost"'],
   ]),
   ...t.p7(155, 'Invoice', 'single', `CLEAN PRO SERVICES — Invoice #7721
@@ -85,17 +85,17 @@ I am pleased to recommend Ms. Anna Berg for the position of marketing assistant.
 Sincerely,
 Mark Olsen, Director`, [
     ['What is the purpose of the letter?', ['To recommend a job candidate', 'To complain about a service', 'To announce a merger', 'To request a refund'], 'A', 'Thư giới thiệu ứng viên.'],
-    ['What did Ms. Berg do at Nordic Designs?', ['She managed social media campaigns.', 'She designed websites.', 'She trained new staff.', 'She handled the accounts.'], 'A', '"she managed social media campaigns that doubled our online followers."'],
+    ['The word "managed" in the second sentence is closest in meaning to', ['directed', 'succeeded', 'saved', 'reached'], 'A', `"she managed social media campaigns" = phụ trách, điều hành → directed.`, 'Bẫy: succeeded là nghĩa "managed to do" (xoay xở được)'],
   ]),
   ...t.p7(167, 'Road Closure Notice', 'notice', `ROAD CLOSURE
 Hillside Road will be closed to all traffic from Monday, March 10, through Friday, March 14, for bridge repairs. Detours will follow Route 22 and Lakeview Avenue. Local residents may access their homes via Cedar Lane. We apologize for the delay.`, [
     ['Why is Hillside Road closed?', ['For bridge repairs', 'For a festival', 'For a parking project', 'For a school event'], 'A', '"for bridge repairs"'],
-    ['How can local residents reach their homes?', ['Via Cedar Lane', 'Through Route 22', 'Only by using Lakeview Avenue', 'They cannot reach their homes.'], 'A', '"Local residents may access their homes via Cedar Lane."'],
+    ['The word "access" in the fourth sentence is closest in meaning to', ['reach', 'leave', 'repair', 'build'], 'A', `"Local residents may access their homes via Cedar Lane" = đến được nhà → reach.`],
   ]),
   ...t.p7(169, 'Business News', 'article', `Tech Startup Raises Funds
-Greenspace Labs announced Thursday that it has raised $12 million in a funding round led by Summit Ventures. The company plans to use the money to expand its team in Europe and to develop a new app for tracking home energy use. Founder Nina Park said the company expects to hire 80 engineers next year.`, [
+[1] Greenspace Labs announced Thursday that it has raised $12 million in a funding round led by Summit Ventures. [2] The company plans to use the money to expand its team in Europe and to develop a new app for tracking home energy use. [3] Founder Nina Park said the company expects to hire 80 engineers next year. [4]`, [
     ['What will the company use the money for?', ['Expanding in Europe and developing an app', 'Buying a new building in Asia', 'Repaying old loans', 'Paying dividends to investors'], 'A', '"expand its team in Europe and ... develop a new app"'],
-    ['How many engineers does the company expect to hire?', ['Eighty', 'Twelve', 'One hundred twenty', 'Forty'], 'A', '"expects to hire 80 engineers next year." – 12 triệu đô là số tiền gây quỹ, không phải số kỹ sư.', 'Bẫy số liệu'],
+    [`In which of the positions marked [1], [2], [3], and [4] does the following sentence best belong? "It is the largest amount the company has raised since it was founded."`, ['[1]', '[2]', '[3]', '[4]'], 'B', `"the largest amount" nói về số tiền $12 million vừa nêu → đứng ngay sau câu đầu, vị trí [2].`, 'Chèn câu [1]–[4]'],
   ]),
   ...t.p7(171, 'Refund Request Form', 'single', `REFUND REQUEST FORM
 Customer name: Samuel Reed

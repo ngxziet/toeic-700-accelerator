@@ -91,58 +91,66 @@ export const PART3 = [
       ['What does the woman ask the man to do?', ['Pay by card', 'Complete a form', 'Show an ID', 'Come back later'], 'B', '"Please fill out this form" → fill out = complete.', 'Paraphrase: fill out → complete'],
     ]),
   ...t.set('part3', 56,
-    'W: Hi, Mark. I heard you\'re moving to the Tokyo office next month.\n' +
-    'M: That\'s right. I\'ll be managing the new sales team there.\n' +
-    'W: Congratulations! Have you found a place to live yet?\n' +
-    'M: Not yet. The company is helping me look for an apartment, though. I\'m flying there next week to see a few places.',
+    `M: Lisa, Karen, do you have a minute? The new coffee machine for the break room arrived this morning.
+W1: Great! Where should we put it?
+M: I was thinking next to the sink, but there's no outlet there.
+W2: There's one by the window. We could move the small table to make room.
+W1: That works. Should we also tell everyone how to use it?
+M: Good idea. Karen, could you write a short note with the instructions?
+W2: Sure. I'll post it on the fridge this afternoon.`,
     [
-      ['What is the man going to do next month?', ['Start a new company', 'Move to another office', 'Retire from his job', 'Take a vacation'], 'B', '"You\'re moving to the Tokyo office next month." – "That\'s right."'],
-      ['What will the man do in Tokyo?', ['Teach a class', 'Manage a sales team', 'Open a restaurant', 'Design an office'], 'B', '"I\'ll be managing the new sales team there."'],
-      ['Why will the man fly to Tokyo next week?', ['To meet clients', 'To attend a conference', 'To look at apartments', 'To sign a contract'], 'C', '"I\'m flying there next week to see a few places" → xem căn hộ.', 'Paraphrase: see a few places → look at apartments'],
+      ['What arrived this morning?', ['A new refrigerator', 'A coffee machine', 'A small table', 'A box of supplies'], 'B', `"The new coffee machine for the break room arrived this morning."`],
+      [`What does the man imply when he says, "there's no outlet there"?`, ['The sink needs to be repaired.', 'The machine cannot be placed by the sink.', 'An electrician should be called.', 'The break room is too small.'], 'B', `Muốn đặt máy cạnh bồn rửa nhưng ở đó không có ổ điện → không đặt máy ở đó được. Hội thoại 3 người: một người nêu vấn đề, người khác đưa giải pháp (ổ điện cạnh cửa sổ).`],
+      ['What will Karen do this afternoon?', ['Move a table', 'Clean the break room', 'Post some instructions', 'Buy more coffee'], 'C', `Karen (giọng nữ thứ hai) nói "I'll post it on the fridge this afternoon" – "it" là tờ hướng dẫn.`, 'Bẫy: move the table là ý kiến, không phải việc chiều nay'],
     ]),
   ...t.set('part3', 59,
-    'M: Hi, I\'m here for a job interview with Ms. Patel. My name is David Lee.\n' +
-    'W: Welcome, Mr. Lee. Ms. Patel is in a meeting, but she\'ll be finished in about ten minutes.\n' +
-    'M: No problem. I\'m a little early anyway.\n' +
-    'W: Please have a seat. Would you like some water while you wait?\n' +
-    'M: Yes, thank you.',
+    `W: Excuse me, our tour bus was supposed to leave at nine, but it's already nine-twenty.
+M1: I'm sorry about that. The driver just called. He's stuck in traffic on the highway.
+M2: Hi, I'm the tour manager. While we wait, please enjoy some free coffee in the hotel lobby.
+W: Thanks, but the museum closes at four.
+M2: Don't worry. We'll make the lunch stop shorter, so you'll still have three hours at the museum.
+W: OK, that sounds fair.`,
     [
-      ['Why is the man at the office?', ['To deliver a package', 'To have a job interview', 'To fix a computer', 'To attend a meeting'], 'B', '"I\'m here for a job interview with Ms. Patel."'],
-      ['What does the woman say about Ms. Patel?', ['She is on vacation.', 'She is in a meeting.', 'She is running late.', 'She has left for the day.'], 'B', '"Ms. Patel is in a meeting."'],
-      ['What does the woman offer the man?', ['A brochure', 'A cup of coffee', 'A glass of water', 'A parking pass'], 'C', '"Would you like some water while you wait?"'],
+      ['What problem are the speakers discussing?', ['A museum is closed.', 'A bus is late.', 'A hotel room is not ready.', 'A ticket was lost.'], 'B', `Xe đáng lẽ đi lúc 9 giờ nhưng tài xế "stuck in traffic" → xe buýt đến trễ.`],
+      [`Why does the woman say, "the museum closes at four"?`, ['To suggest visiting another place', 'To show she is worried about having enough time', 'To ask for a refund', 'To correct the tour schedule'], 'B', `Cô ấy từ chối cà phê và nhắc giờ đóng cửa → lo không đủ thời gian tham quan. Người quản lý tour hiểu ý nên rút ngắn giờ ăn trưa.`],
+      ['What does the tour manager say will change?', ['The lunch stop will be shorter.', 'A new driver will come.', 'The tour will end later.', 'Lunch will be free.'], 'A', `"We'll make the lunch stop shorter"`, 'Bẫy: free là cà phê, không phải bữa trưa'],
     ]),
-  ...t.set('part3', 62,
-    'W: Excuse me, do you have this sweater in a larger size?\n' +
-    'M: Let me check. Hmm, we\'re out of large in blue, but we have it in gray.\n' +
-    'W: I really wanted the blue one. Will you get more soon?\n' +
-    'M: We\'re getting a delivery on Monday. I can call you when it arrives if you leave your phone number.\n' +
-    'W: That would be great.',
+  ...t.graphic('part3', 62, 'Monday Class Schedule',
+    '7:00 A.M. — Yoga — Studio 1\n12:00 P.M. — Spinning — Studio 2\n6:00 P.M. — Yoga — Studio 3\n8:00 P.M. — Dance — Studio 4',
+    `W: Hi, I just joined the gym. I'd like to try a yoga class, but I work during the day.
+M: No problem. We also have a yoga class on Monday evenings.
+W: Perfect. Do I need to bring my own mat?
+M: No, we provide mats. Just bring a towel and some water.
+W: Great. Is there anything else I should know?
+M: The evening classes fill up fast, so I suggest signing up at the front desk today.`,
     [
-      ['What is the woman looking for?', ['A different color', 'A larger size', 'A cheaper price', 'A gift box'], 'B', '"Do you have this sweater in a larger size?"'],
-      ['What does the man say about the blue sweater?', ['It is on sale.', 'It is sold out in large.', 'It is a new design.', 'It is too expensive.'], 'B', '"We\'re out of large in blue" → hết cỡ L màu xanh.', 'Paraphrase: out of → sold out'],
-      ['What does the man offer to do?', ['Give a discount', 'Order online', 'Call the woman later', 'Change the price'], 'C', '"I can call you when it arrives."'],
+      ['Look at the graphic. Where will the woman most likely take a class?', ['Studio 1', 'Studio 2', 'Studio 3', 'Studio 4'], 'C', `Cô ấy muốn học yoga nhưng ban ngày đi làm → lớp yoga buổi tối (6:00 P.M.) ở Studio 3. Câu biểu đồ: nghe thông tin KHÔNG có trong đáp án rồi dò bảng.`, 'Bẫy: Studio 1 cũng là yoga nhưng vào buổi sáng'],
+      ['What does the man say the gym provides?', ['Towels', 'Water', 'Mats', 'Lockers'], 'C', `"we provide mats"`, 'Bẫy: towel và water là đồ cô ấy phải tự mang'],
+      ['What does the man suggest the woman do?', ['Come back on Tuesday', 'Sign up at the front desk', 'Buy a new mat', 'Try a dance class'], 'B', `"I suggest signing up at the front desk today."`],
     ]),
-  ...t.set('part3', 65,
-    'M: Linda, the copy machine is out of paper again.\n' +
-    'W: I know. We ordered more paper on Monday, but it hasn\'t arrived yet.\n' +
-    'M: I need to make copies for the board meeting this afternoon.\n' +
-    'W: There\'s a box of paper in the supply room on the third floor. You can take some from there.\n' +
-    'M: Great, I\'ll go get it now.',
+  ...t.graphic('part3', 65, 'Cake Sizes and Prices',
+    'Small (serves 8) — $20\nMedium (serves 15) — $32\nLarge (serves 25) — $45\nExtra large (serves 40) — $60',
+    `M: Hello. I'd like to order a cake for my coworker's retirement party on Friday.
+W: Of course. How many people will be at the party?
+M: About twenty people.
+W: Then you'll need the smallest size that serves more than twenty. Would you like a message on it?
+M: Yes, please write "Happy Retirement, Linda." Can I pick it up on Friday morning?
+W: Sure. We open at seven, so any time after that is fine.`,
     [
-      ['What is the problem?', ['A machine is broken.', 'A copier has no paper.', 'A meeting was canceled.', 'An order was wrong.'], 'B', '"The copy machine is out of paper again."'],
-      ['Why does the man need to make copies?', ['For a training class', 'For a board meeting', 'For a client visit', 'For a newsletter'], 'B', '"I need to make copies for the board meeting this afternoon."'],
-      ['Where will the man go next?', ['To a supply room', 'To a stationery store', 'To the mail room', 'To the IT department'], 'A', '"There\'s a box of paper in the supply room on the third floor." – "I\'ll go get it now."'],
+      ['What is the cake for?', ['A birthday party', 'A retirement party', 'A wedding', 'A store opening'], 'B', `"a cake for my coworker's retirement party"`],
+      ['Look at the graphic. How much will the man most likely pay?', ['$20', '$32', '$45', '$60'], 'C', `20 người → cỡ nhỏ nhất phục vụ hơn 20 người là Large (25 người) → $45.`, 'Bẫy: $32 là cỡ Medium, chỉ đủ 15 người'],
+      ['When will the man pick up the cake?', ['On Thursday evening', 'On Friday morning', 'On Friday afternoon', 'On Saturday'], 'B', `"Can I pick it up on Friday morning?" – cửa hàng mở lúc 7 giờ.`],
     ]),
-  ...t.set('part3', 68,
-    'W: Thanks for calling City Dental Clinic. How can I help you?\n' +
-    'M: Hi, I\'d like to make an appointment to have my teeth cleaned.\n' +
-    'W: Sure. Dr. Brown has an opening on Wednesday at 10 A.M. Does that work?\n' +
-    'M: I\'m at work then. Do you have anything in the evening?\n' +
-    'W: We\'re open until seven on Thursdays. How about 6 P.M. on Thursday?\n' +
-    'M: That\'s perfect.',
+  ...t.graphic('part3', 68, 'Weekend Weather Forecast',
+    'Friday — Sunny\nSaturday — Rainy\nSunday — Cloudy\nMonday — Sunny',
+    `W: Tom, are we still having the company picnic on Saturday?
+M: Well, I just checked the forecast, and it's going to rain that day.
+W: Oh, no. Then let's move it to the next day. It won't be sunny, but at least it'll be dry.
+M: Good idea. I'll change the date on the invitation and send it to everyone again.
+W: Thanks. And I'll call the park to change our reservation.`,
     [
-      ['Who most likely is the woman?', ['A dentist', 'A receptionist', 'A patient', 'A nurse'], 'B', 'Nghe điện thoại, xếp lịch hẹn cho bác sĩ → lễ tân.'],
-      ['Why can\'t the man come on Wednesday morning?', ['He will be working.', 'He has a meeting with a doctor.', 'He will be out of town.', 'The clinic is closed.'], 'A', '"I\'m at work then."'],
-      ['When will the man visit the clinic?', ['Wednesday at 10 A.M.', 'Wednesday at 6 P.M.', 'Thursday at 6 P.M.', 'Thursday at 7 P.M.'], 'C', '"How about 6 P.M. on Thursday?" – "That\'s perfect." D là bẫy: 7 giờ là giờ đóng cửa.', 'Bẫy con số'],
+      ['What are the speakers planning?', ['A company picnic', 'A sales meeting', 'A sports event', 'A retirement party'], 'A', `"are we still having the company picnic on Saturday?"`],
+      ['Look at the graphic. When will the event most likely take place?', ['On Friday', 'On Saturday', 'On Sunday', 'On Monday'], 'C', `Thứ Bảy mưa → dời sang "the next day" → Chủ nhật (trời nhiều mây nhưng khô).`, 'Bẫy: Saturday là ngày cũ bị mưa'],
+      ['What will the woman do next?', ['Send an invitation', 'Check the forecast', 'Call a park', 'Buy food'], 'C', `"I'll call the park to change our reservation."`, 'Bẫy: gửi thư mời là việc của người đàn ông'],
     ]),
 ];

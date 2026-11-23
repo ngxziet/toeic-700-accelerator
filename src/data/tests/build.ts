@@ -65,6 +65,22 @@ export function testBuilder(testNumber: number, targetScoreLevel: Question['targ
       }));
     },
 
+    /**
+     * Part 3 / 4 "Look at the graphic" set. The graphic (simple lines such as
+     * "Room 101 — Marketing") is stored as the set's passage, so PracticeView shows it
+     * beside the questions.
+     */
+    graphic(part: 'part3' | 'part4', start: number, title: string, graphic: string, script: string, items: SetItem[]): Question[] {
+      return items.map(([prompt, o, answer, explanation, trap], i) => ({
+        ...base(start + i, part, answer, explanation, trap, ['Graphic']),
+        prompt,
+        audioScript: script,
+        passageTitle: `Graphic: ${title}`,
+        passage: graphic,
+        options: opts(o),
+      }));
+    },
+
     /** Part 5: incomplete sentence. */
     p5(n: number, sentence: string, o: Opt4, answer: Letter, explanation: string, trap?: string): Question {
       return { ...base(n, 'part5', answer, explanation, trap), prompt: sentence, options: opts(o) };
@@ -150,6 +166,8 @@ function balanceAnswers(questions: Question[], seed: number): Question[] {
   return questions.map(q => {
     const target = targets.get(q.id)!;
     if (target === q.correctAnswer) return q;
+    // Part 7 "[1]–[4]" insertion options name positions in the passage, so they stay in order.
+    if (q.options.every(o => /^\[\d\]$/.test(o.text))) return q;
     const texts = q.options.map(o => o.text);
     const from = LETTERS.indexOf(q.correctAnswer);
     const to = LETTERS.indexOf(target);

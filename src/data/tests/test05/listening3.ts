@@ -92,58 +92,66 @@ W1: Yes, I'll gather them this afternoon.`,
       ['What does the man ask everyone to do?', ['Submit receipts by Friday', 'Cancel future flights', 'Pay the expenses personally', 'Reduce the team size'], 'A', '"Can everyone submit receipts by Friday?"'],
     ]),
   ...t.set('part3', 56,
-    `M: Hello, I'm calling for my test results from last Tuesday.
-W: Let me check... The results are ready, but Dr. Yoon wants to discuss them with you in person.
-M: Is it urgent? I've been feeling a bit dizzy.
-W: I'd recommend coming in this afternoon. I can fit you in at three thirty.
-M: That works. Thank you.`,
+    `W1: Hi, Gary. Hi, Susan. Thanks for coming. I'm planning the training schedule for the new sales staff.
+M: Happy to help. How long will the training be?
+W1: Five days. I'd like each of you to lead one session.
+W2: Sure. I could do a session on our new pricing system.
+M: And I can cover customer visits. But I'm away at the trade fair next Tuesday and Wednesday.
+W1: That's fine. Your session can be on Thursday. Susan, could you send me your slides by Monday so I can print them?
+W2: No problem.`,
     [
-      ['Why is the man calling?', ['To get his test results', 'To cancel an appointment', 'To pay a bill', 'To change doctors'], 'A', '"I\'m calling for my test results"'],
-      ['Why does the doctor want to meet the man?', ['To discuss the results in person', 'To remove a stitch', 'To prescribe medicine by phone', 'To take a new sample'], 'A', '"Dr. Yoon wants to discuss them with you in person."'],
-      ['When is the man\'s appointment?', ['At three thirty this afternoon', 'Next Tuesday', 'At ten in the morning', 'Tomorrow at noon'], 'A', '"I can fit you in at three thirty."', 'Bẫy: last Tuesday là ngày làm xét nghiệm'],
+      ['What are the speakers planning?', ['A training program', 'A trade fair', 'A sales trip', 'A pricing change'], 'A', `"the training schedule for the new sales staff"`],
+      [`Why does the man say, "I'm away at the trade fair next Tuesday and Wednesday"?`, ['To invite the women to the fair', 'To explain when he cannot lead a session', 'To ask for travel money', 'To cancel his session'], 'B', `Anh ấy báo lịch vắng → không dạy được 2 ngày đó; người phụ nữ xếp anh sang thứ Năm.`],
+      ['What does Susan agree to do?', ['Print some materials', 'Send her slides by Monday', 'Visit some customers', 'Change the pricing system'], 'B', `Susan (W2) trả lời "No problem" cho yêu cầu gửi slides trước thứ Hai.`, 'Bẫy: in tài liệu là việc của người nữ thứ nhất'],
     ]),
   ...t.set('part3', 59,
-    `W: The moving company confirmed the Saturday move, but they need someone to label all the boxes first.
-M: I'll ask the facilities team to help. Which floor are we on?
-W: Third floor, but they might need access cards for the elevator on Saturday.
-M: I'll request the cards today. Do you want me to notify everyone about the schedule?
-W: Yes, please. Send them the time and the parking instructions too.`,
+    `M: Ana, I just heard from the printing company. Our posters for the food festival won't be ready until next Friday.
+W: Next Friday? The festival starts on Saturday.
+M: I know. They said one of their machines broke down.
+W: Then let's look for another printer. I know a shop on Elm Street that can do rush orders.
+M: Good idea. I'll call them and ask for a price.`,
     [
-      ['What is the speakers\' main concern?', ['Organizing a move to a new building', 'Choosing new furniture', 'Hiring movers', 'Cleaning the office'], 'A', 'Cuộc trò chuyện về việc chuẩn bị chuyển văn phòng.'],
-      ['What does the woman mention about Saturday?', ['Access cards might be needed for the elevator', 'The movers will not come', 'The building will be closed', 'Parking is free'], 'A', '"they might need access cards for the elevator on Saturday."'],
-      ['What will the man do today?', ['Request access cards', 'Label the boxes', 'Call the movers', 'Send an invoice'], 'A', '"I\'ll request the cards today."'],
+      ['What are the posters for?', ['A food festival', 'A store opening', 'A concert', 'A sports event'], 'A', `"Our posters for the food festival"`],
+      [`What does the woman imply when she says, "The festival starts on Saturday"?`, ['She is looking forward to the festival.', 'The posters will arrive too late to be useful.', 'The date of the festival has changed.', 'She cannot attend the festival.'], 'B', `Áp phích xong thứ Sáu, lễ hội bắt đầu thứ Bảy → quá muộn để quảng bá.`],
+      ['What will the man do next?', ['Visit the festival site', 'Call another print shop', 'Repair a machine', 'Cancel an order'], 'B', `"I'll call them and ask for a price." – "them" là cửa hàng trên Elm Street.`],
     ]),
-  ...t.set('part3', 62,
-    `M: I'd like to close this savings account and transfer the balance to my checking account.
-W: Certainly. May I see your identification, please?
-M: Here you go. Is there a fee for closing an account opened less than a year ago?
-W: Yes, there's a twenty-five dollar fee, but we can waive it if you keep the account open for one more month.
-M: I'll keep it open then. Please just move the money now.`,
+  ...t.graphic('part3', 62, 'Dental Clinic — Appointments Available This Week',
+    'Monday — 4:00 P.M.\nTuesday — 9:30 A.M.\nWednesday — 1:00 P.M.\nThursday — 5:30 P.M.',
+    `W: Hello, I'd like to make an appointment for a cleaning, please.
+M: Of course. Here are the openings for this week. Which day works for you?
+W: Well, I work until five every day, and I can't take time off this week because of a deadline.
+M: In that case, there's only one time that would work for you.
+W: Great, I'll take it. Should I bring anything?
+M: Just your insurance card. And please arrive ten minutes early to fill out a form.`,
     [
-      ['What does the man want to do?', ['Close an account and transfer money', 'Open a credit card', 'Apply for a loan', 'Change his address'], 'A', '"close this savings account and transfer the balance".'],
-      ['What is the fee for?', ['Closing a recently opened account', 'Opening a checking account', 'Ordering checks', 'Transferring money abroad'], 'A', '"a fee for closing an account opened less than a year ago."'],
-      ['What does the man decide to do?', ['Keep the account open for one more month', 'Pay the fee in cash', 'Cancel the transfer', 'Visit another branch'], 'A', '"I\'ll keep it open then."', 'Bẫy: vẫn nhờ chuyển tiền ngay'],
+      ['Why is the woman calling?', ['To book a dental cleaning', 'To cancel an appointment', 'To ask about a bill', 'To find a new doctor'], 'A', `"I'd like to make an appointment for a cleaning"`],
+      ['Look at the graphic. When will the woman most likely go to the clinic?', ['On Monday', 'On Tuesday', 'On Wednesday', 'On Thursday'], 'D', `Cô ấy làm đến 5 giờ mỗi ngày và không nghỉ được → chỉ hẹn sau 5 giờ: Thursday 5:30 P.M.`, 'Bẫy: Monday 4:00 vẫn trong giờ làm'],
+      ['What should the woman bring?', ['A form', 'An insurance card', 'Her medical records', 'A payment'], 'B', `"Just your insurance card."`],
     ]),
-  ...t.set('part3', 65,
-    `W: Welcome to the team, Omar. I'll be your mentor for the first month.
-M: Thanks. Could we set up regular meetings? I'd like to learn the client process.
-W: Of course. How about Tuesdays and Thursdays at nine?
-M: That works. Are there any reports I should read first?
-W: Yes, start with the last quarter's client feedback. It's on the shared drive.`,
+  ...t.graphic('part3', 65, 'Printer Comparison',
+    'Model P100 — 20 pages per minute — $150\nModel P200 — 30 pages per minute — $220\nModel P300 — 40 pages per minute — $310\nModel P400 — 60 pages per minute — $480',
+    `M: We need a new printer for the office. The old one prints only fifteen pages a minute, and people are always waiting.
+W: Let's look at this comparison chart. How fast does it need to be?
+M: It should be more than twice as fast as our current one, I think.
+W: OK. And our budget is three hundred and fifty dollars.
+M: Then that leaves us with just one choice. I'll order it this afternoon.
+W: Great. Could you also order extra ink? We're almost out.`,
     [
-      ['What is the woman\'s role?', ['A mentor for the new employee', 'A client', 'A recruiter', 'An IT specialist'], 'A', '"I\'ll be your mentor for the first month."'],
-      ['What does Omar want to learn?', ['The client process', 'Coding', 'Accounting', 'Payroll'], 'A', '"I\'d like to learn the client process."'],
-      ['What should Omar read first?', ['Last quarter\'s client feedback', 'The company handbook', 'The budget report', 'The IT policy'], 'A', '"start with the last quarter\'s client feedback."'],
+      ['What problem does the man mention?', ['The printer is too slow.', 'The printer is broken.', 'The ink is too expensive.', 'The office is too small.'], 'A', `"prints only fifteen pages a minute, and people are always waiting"`],
+      ['Look at the graphic. Which printer will the man order?', ['Model P100', 'Model P200', 'Model P300', 'Model P400'], 'C', `"more than twice as fast" → hơn 30 trang/phút, lại phải dưới $350 → chỉ còn Model P300 (40 trang, $310).`, 'Bẫy: P200 chỉ bằng đúng gấp đôi; P400 vượt ngân sách'],
+      ['What does the woman ask the man to do?', ['Return the old printer', 'Order more ink', 'Check the budget', 'Call a technician'], 'B', `"Could you also order extra ink?"`],
     ]),
-  ...t.set('part3', 68,
-    `M: Are you still looking for a book on urban gardening?
-W: Yes, but most of the ones here are too technical.
-M: Try the one by Lina Hart. It's written for beginners and includes a lot of photographs.
-W: Is it available in paperback? I'd rather not spend more than fifteen dollars.
-M: I think it's on the shelf by the window. Let me check.`,
+  ...t.graphic('part3', 68, 'Apartment Listings',
+    '12 Park Lane — 1 bedroom — $900\n45 River Road — 2 bedrooms — $1,300\n8 Hill Street — 2 bedrooms — $1,150\n30 Lake Avenue — 3 bedrooms — $1,600',
+    `W: Hi, I'm looking for a two-bedroom apartment. I work from home, so I need an extra room for an office.
+M: We have two of those right now. One is close to the river, and the other is on Hill Street.
+W: My budget is twelve hundred dollars a month.
+M: Then this one is the right choice. It's also close to a bus stop.
+W: That sounds great. When can I see it?
+M: I can show it to you tomorrow at ten.`,
     [
-      ['What is the woman looking for?', ['A book on urban gardening', 'A cookbook', 'A travel guide', 'A dictionary'], 'A', '"a book on urban gardening"'],
-      ['Why does the woman dislike most books here?', ['They are too technical', 'They are too expensive', 'They are too old', 'They are too short'], 'A', '"most of the ones here are too technical."'],
-      ['What does the man suggest?', ['A beginner book by Lina Hart', 'A library card', 'A discount coupon', 'A magazine subscription'], 'A', '"Try the one by Lina Hart."'],
+      ['Why does the woman need two bedrooms?', ['She has a roommate.', 'She works from home.', 'She has children.', 'She often has guests.'], 'B', `"I work from home, so I need an extra room for an office."`],
+      ['Look at the graphic. Which apartment will the woman probably rent?', ['12 Park Lane', '45 River Road', '8 Hill Street', '30 Lake Avenue'], 'C', `Hai phòng ngủ và dưới $1,200 → 8 Hill Street ($1,150).`, 'Bẫy: 45 River Road cũng 2 phòng ngủ nhưng $1,300'],
+      ['What will happen tomorrow?', ['The woman will sign a lease.', 'The man will show the apartment.', 'The woman will move in.', 'The rent will be reduced.'], 'B', `"I can show it to you tomorrow at ten."`],
     ]),
 ];

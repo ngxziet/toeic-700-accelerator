@@ -87,56 +87,65 @@ M: I'll contact legal today. If they approve, testing can start on the fifteenth
       ['When will testing start if it is approved?', ['On the fifteenth', 'Next Monday', 'Tomorrow', 'In June'], 'A', '"testing can start on the fifteenth."', 'Bẫy: next Monday là ngày developers bắt đầu'],
     ]),
   ...t.set('part3', 56,
-    `W: Hello, this is Lisa from Air Pacific. Your flight to Sydney has been moved from 10:00 to 1:30.
-M: Oh, that's a big change. Can I get a different flight in the morning?
-W: I'm sorry, the morning flights are full. But I can offer you a free upgrade to business class on the afternoon flight.
-M: That's generous. I'll accept the upgrade.`,
+    `M1: Welcome to Harbor Bikes. Can I help you find something?
+W: Yes, I'm looking for a bicycle I can ride to work. It's about eight kilometers each way.
+M1: Then you'd probably like one of our electric bikes. Daniel, could you show her the new models?
+M2: Sure. This one is very popular. The battery lasts about sixty kilometers.
+W: It's nice, but it's a lot more than I planned to spend.
+M2: Well, we're offering a payment plan this month. You could pay for it over twelve months with no extra fees.
+W: Oh, that would make it easier. Can I take it for a test ride first?`,
     [
-      ['Why is the woman calling?', ['To announce a flight change', 'To sell a ticket', 'To cancel a hotel booking', 'To ask for feedback'], 'A', 'Nhân viên hàng không thông báo đổi giờ bay.'],
-      ['Why can\'t the man get a morning flight?', ['The morning flights are full', 'The morning flights are cancelled', 'They cost too much', 'They leave too early'], 'A', '"the morning flights are full."'],
-      ['What does the man accept?', ['A free upgrade to business class', 'A hotel voucher', 'A refund', 'A seat by the window'], 'A', '"I\'ll accept the upgrade." – nâng hạng miễn phí.'],
+      ['What does the woman want to use a bicycle for?', ['Exercise on weekends', 'Commuting to work', 'Delivering packages', 'Mountain riding'], 'B', `"a bicycle I can ride to work" → commuting.`],
+      [`What does the woman imply when she says, "it's a lot more than I planned to spend"?`, ['She thinks the bike is too expensive.', 'She wants a bigger battery.', 'She would like a used bike.', 'She will buy two bikes.'], 'A', `Xe tốt nhưng vượt quá ngân sách → ngụ ý giá quá cao; người bán (Daniel) hiểu ý nên giới thiệu trả góp.`],
+      ['What does Daniel mention about this month?', ['A free helmet is included.', 'A payment plan is available.', 'New models will arrive.', 'Test rides are canceled.'], 'B', `Daniel (giọng nam thứ hai): "we're offering a payment plan this month".`, 'Bẫy: test ride là câu hỏi của khách'],
     ]),
   ...t.set('part3', 59,
-    `M: The painters will start on the second floor tomorrow, so the meeting room will be closed for a week.
-W: Where will the team hold meetings then?
-M: We can use the room on the fourth floor. I've already booked it.
-W: Good. Can you let everyone know about the change?
-M: Yes, I'll send an e-mail to the department today.`,
+    `W: Kevin, the sales report for the board meeting is almost ready. I just need the numbers from the Denver office.
+M: I called them twice yesterday. Their manager is on vacation until Monday.
+W: But the board meeting is on Friday morning.
+M: I know. I'll ask her assistant if he can access the files.
+W: Thanks. If that doesn't work, we'll use last quarter's figures and add a note explaining why.`,
     [
-      ['Why will the meeting room be closed?', ['Painting work is being done', 'The air conditioner is broken', 'There is a safety inspection', 'A new computer system is being installed'], 'A', '"The painters will start on the second floor" – nơi họp bị đóng để sơn.'],
-      ['Where will the team hold meetings?', ['In a room on the fourth floor', 'In the lobby', 'At a hotel', 'In the parking garage'], 'A', '"We can use the room on the fourth floor."'],
-      ['What will the man do today?', ['Send an e-mail to the department', 'Paint the second floor', 'Book a hotel room', 'Close the meeting room'], 'A', '"I\'ll send an e-mail to the department today."'],
+      ['What is the woman preparing?', ['A sales report', 'A vacation schedule', 'A budget request', 'A job advertisement'], 'A', `"the sales report for the board meeting is almost ready"`],
+      [`Why does the woman say, "But the board meeting is on Friday morning"?`, ['To suggest changing the meeting date', 'To point out that they cannot wait until Monday', 'To invite the man to the meeting', 'To correct a mistake in the report'], 'B', `Quản lý vắng đến thứ Hai, mà họp thứ Sáu → không thể chờ. Câu ý định thường thể hiện sự lo lắng/phản đối.`],
+      ['What will the speakers do if they cannot get the numbers?', ['Cancel the meeting', 'Call the manager on vacation', 'Use older figures', 'Visit the Denver office'], 'C', `"we'll use last quarter's figures" → older figures.`],
     ]),
-  ...t.set('part3', 62,
-    `M: I'd like to change my phone plan to include more data.
-W: Sure. The Premium plan has fifty gigabytes, but it costs ten dollars more per month.
-M: Is there a way to get the extra data without paying more?
-W: If you sign up for a two-year contract, the price stays the same.
-M: I'd rather not commit for two years. I'll think about it.`,
+  ...t.graphic('part3', 62, 'Conference Floor Plan',
+    'Hall 1 — Registration and Coffee\nHall 2 — Keynote Speeches\nHall 3 — Product Exhibits\nHall 4 — Lunch Area',
+    `W: Hi, I'm one of the exhibitors. Our booth is supposed to be with the other exhibitors, but the hall is locked.
+M: Oh, I'm sorry. The cleaning staff locked it last night. I'll get the key from the security office right away.
+W: Thanks. We also ordered a table with a power outlet. Do you know if that's been set up?
+M: I'm not sure. Let me check the order list when I come back.
+W: Great. I'll wait at the registration desk and have a coffee.`,
     [
-      ['What does the man want to do?', ['Change his phone plan', 'Cancel his account', 'Buy a new phone', 'Report a problem'], 'A', '"I\'d like to change my phone plan."'],
-      ['What is a disadvantage of the Premium plan?', ['It costs ten dollars more per month', 'It has less data', 'It requires a contract', 'It is not available'], 'A', '"it costs ten dollars more per month"'],
-      ['Why doesn\'t the man want the contract?', ['He doesn\'t want to commit for two years', 'He cannot afford it', 'He already has a plan', 'It is too complicated'], 'A', '"I\'d rather not commit for two years."', 'Paraphrase: commit → sign up'],
+      ['Who most likely is the woman?', ['A conference exhibitor', 'A cleaning worker', 'A keynote speaker', 'A security guard'], 'A', `"I'm one of the exhibitors."`],
+      ['Look at the graphic. Which hall is locked?', ['Hall 1', 'Hall 2', 'Hall 3', 'Hall 4'], 'C', `Gian hàng của cô ấy ở khu dành cho nhà triển lãm → Product Exhibits → Hall 3.`, 'Bẫy: Hall 1 là chỗ cô ấy sẽ chờ'],
+      ['What will the man do first?', ['Set up a table', 'Get a key', 'Bring some coffee', 'Call a cleaner'], 'B', `"I'll get the key from the security office right away."`],
     ]),
-  ...t.set('part3', 65,
-    `W: Thanks for volunteering at the charity run. Could you help set up the water station at seven?
-M: Sure. Where is it going to be?
-W: Near the finish line, next to the medical tent.
-M: Got it. Do you need me to bring any cups?
-W: No, we have plenty. Just bring the table from the storage room.`,
+  ...t.graphic('part3', 65, 'Internet Plans',
+    'Basic — 50 Mbps — $30/month\nPlus — 100 Mbps — $45/month\nPro — 300 Mbps — $60/month\nUltra — 1 Gbps — $90/month',
+    `M: Hi, I'm calling because our office Internet has been really slow since we hired five new people.
+W: I see. You're on our Basic plan right now. With more staff, I'd suggest upgrading.
+M: We don't need the fastest one, but we want at least twice the speed we have now. We also have a budget of fifty dollars a month.
+W: Then there's only one plan that fits. I can switch you today.
+M: Great. Will there be any installation charge?
+W: No, the change is done remotely, so there's no fee.`,
     [
-      ['What will the man help set up?', ['A water station', 'A medical tent', 'A stage', 'A finish line banner'], 'A', '"help set up the water station at seven"'],
-      ['Where will the station be?', ['Near the finish line', 'At the storage room', 'Near the entrance', 'On the stage'], 'A', '"Near the finish line, next to the medical tent."', 'Bẫy: medical tent là vị trí tham chiếu'],
-      ['What does the woman say the man should bring?', ['A table from the storage room', 'Cups', 'Water bottles', 'A first aid kit'], 'A', '"Just bring the table from the storage room."'],
+      ['Why is the man calling?', ['His Internet is slow.', 'His bill is too high.', 'He is moving offices.', 'He wants to cancel a plan.'], 'A', `"our office Internet has been really slow"`],
+      ['Look at the graphic. Which plan will the man most likely choose?', ['Basic', 'Plus', 'Pro', 'Ultra'], 'B', `Cần ít nhất gấp đôi 50 Mbps và ngân sách tối đa $50 → gói Plus (100 Mbps, $45).`, 'Bẫy: Pro nhanh hơn nhưng vượt ngân sách'],
+      ['What does the woman say about the change?', ['It requires a technician visit.', 'It will take a week.', 'There is no fee.', 'It needs a new contract.'], 'C', `"the change is done remotely, so there's no fee"`],
     ]),
-  ...t.set('part3', 68,
-    `M: Customers say the soup is too salty.
-W: I'll reduce the salt, but the recipe was approved last month.
-M: Let's test a smaller amount first, and ask three customers to try it.
-W: Good idea. I'll let the kitchen know this afternoon.`,
+  ...t.graphic('part3', 68, 'Hotel Price List (per night)',
+    'Standard room — $110\nGarden view room — $135\nOcean view room — $160\nFamily suite — $220',
+    `W: Good evening. I have a reservation under the name Silva. Two nights, a standard room.
+M: Yes, Ms. Silva. Actually, we've had a cancellation, so I can upgrade you to a room with a view of the ocean for the same price.
+W: That's very kind. Thank you.
+M: Breakfast is served from six-thirty to ten in the restaurant on the second floor.
+W: And what time is check-out?
+M: Normally eleven, but you're welcome to stay until one o'clock as part of the upgrade.`,
     [
-      ['What is the customer complaint?', ['The soup is too salty', 'The food is cold', 'The service is slow', 'The prices are high'], 'A', '"the soup is too salty" – quá mặn.'],
-      ['What does the man suggest?', ['Testing a smaller amount with customers', 'Changing the menu', 'Hiring a new chef', 'Closing the kitchen'], 'A', '"Let\'s test a smaller amount first, and ask three customers to try it."'],
-      ['What will the woman do this afternoon?', ['Tell the kitchen', 'Approve a new recipe', 'Call the customers', 'Order more salt'], 'A', '"I\'ll let the kitchen know this afternoon."'],
+      ['What does the man offer the woman?', ['A free breakfast', 'A room upgrade', 'A late check-in', 'A discount on dinner'], 'B', `"I can upgrade you to a room with a view of the ocean"`],
+      ['Look at the graphic. How much will the woman pay per night?', ['$110', '$135', '$160', '$220'], 'A', `Được nâng hạng lên phòng hướng biển "for the same price" → vẫn trả giá phòng tiêu chuẩn $110.`, 'Bẫy: $160 là giá niêm yết của phòng hướng biển'],
+      ['What time can the woman check out?', ['At 10:00', 'At 11:00', 'At 12:00', 'At 1:00'], 'D', `"you're welcome to stay until one o'clock"`, 'Bẫy: 11 giờ là giờ trả phòng thông thường'],
     ]),
 ];

@@ -49,48 +49,40 @@ export const PART4 = [
       ['How can listeners get help?', ['By pressing a button', 'By going to the front', 'By using an app', 'By calling a number'], 'A', '"Just press the call button above your seat."'],
     ]),
   ...t.set('part4', 86,
-    'Are you looking for a new place to exercise? Visit Power Fitness, the newest gym in town. ' +
-    'We have modern equipment, a swimming pool, and yoga classes every morning. ' +
-    'This month only, new members can join for half price. Visit our Web site to sign up, or stop by our front desk on Main Street.',
+    `Hi, Mr. Davis, this is Rachel from Pine Street Dental. I'm calling to remind you about your appointment tomorrow at ten A.M. Dr. Kim asked me to mention that the cleaning will take about an hour. Also, our parking lot is being repaved this week. There's a public garage across the street. Please call us back if you need to change the time.`,
     [
-      ['What is being advertised?', ['A swimming school', 'A gym', 'A sports store', 'A health food shop'], 'B', '"Visit Power Fitness, the newest gym in town."'],
-      ['What is offered this month?', ['Free yoga mats', 'A half-price membership', 'Free personal training', 'A free T-shirt'], 'B', '"New members can join for half price."'],
-      ['According to the speaker, how can listeners sign up?', ['By calling a phone number', 'By visiting a Web site', 'By sending a letter', 'By using a mobile app'], 'B', '"Visit our Web site to sign up, or stop by our front desk."'],
+      ['What is the purpose of the call?', ['To remind the listener of an appointment', 'To offer a new service', 'To ask for a payment', 'To cancel a cleaning'], 'A', `"I'm calling to remind you about your appointment tomorrow"`],
+      ['How long will the cleaning take?', ['About thirty minutes', 'About an hour', 'About two hours', 'All morning'], 'B', `"the cleaning will take about an hour"`],
+      [`Why does the speaker say, "our parking lot is being repaved this week"?`, ['To apologize for a late start', 'To suggest the listener park somewhere else', 'To explain why the office is closed', 'To ask the listener to come by bus'], 'B', `Bãi xe đang sửa, ngay sau đó nhắc có bãi xe công cộng bên kia đường → ý là hãy đỗ xe chỗ khác. Câu ý định: nghe câu ngay sau câu được trích.`],
     ]),
   ...t.set('part4', 89,
-    'Hello, Mr. Chen. This is Amy from Fast Auto Repair. Your car is ready to be picked up. ' +
-    'We replaced the front tires and changed the oil. The total cost is 340 dollars. ' +
-    'We\'re open until 6 P.M. today. If you can\'t come today, we\'ll keep the car here safely until tomorrow.',
+    `Welcome to Maple Valley Farm, everyone. My name is Julia, and I'll be your guide today. Our first stop is the apple orchard. You can pick apples there, and each of you can take home one bag for free. After that, we'll walk to the cheese house. The path there is a bit muddy after yesterday's rain. Lunch will be served at noon in the big red barn.`,
     [
-      ['Where does the speaker work?', ['At a car repair shop', 'At a bank', 'At a parking garage', 'At a car rental agency'], 'A', '"This is Amy from Fast Auto Repair."'],
-      ['What work was done on the car?', ['The windows were cleaned.', 'The tires were replaced.', 'The brakes were fixed.', 'The car was painted.'], 'B', '"We replaced the front tires and changed the oil."'],
-      ['What does the speaker say about picking up the car?', ['It must be done this morning.', 'It can be done tomorrow.', 'It requires an appointment.', 'It costs extra after 6 P.M.'], 'B', '"If you can\'t come today, we\'ll keep the car... until tomorrow."'],
+      ['Where is the talk taking place?', ['At a farm', 'At a supermarket', 'At a restaurant', 'At a cooking school'], 'A', `"Welcome to Maple Valley Farm"`],
+      ['What can the listeners take home for free?', ['A piece of cheese', 'A bag of apples', 'A farm map', 'A lunch box'], 'B', `"each of you can take home one bag for free"`],
+      [`What does the speaker imply when she says, "The path there is a bit muddy after yesterday's rain"?`, ['The tour will be canceled.', 'Listeners should watch where they walk.', 'The cheese house is closed.', 'Lunch will be served late.'], 'B', `Đường lầy lội → ngụ ý khách nên cẩn thận khi đi. Không phải hủy tour.`],
     ]),
   ...t.set('part4', 92,
-    'Thank you all for coming to the City Art Museum. I\'m Maria, and I\'ll be your guide today. ' +
-    'Our tour will begin in the modern art gallery on the first floor and will last about one hour. ' +
-    'Please do not take photos inside the galleries. After the tour, you\'re welcome to visit our gift shop and café near the main entrance.',
+    `Good morning, everyone. Before we open the store today, I have some news. Next week, we're getting new cash registers with touch screens. I know some of you have never used a system like this. Well, Jenny used the same system at her old job. Also, there will be a training session on Tuesday morning before the store opens. Please don't be late.`,
     [
-      ['Who is the speaker?', ['A museum guide', 'An artist', 'A café owner', 'A security guard'], 'A', '"I\'m Maria, and I\'ll be your guide today."'],
-      ['Where will the tour begin?', ['At the main entrance', 'In the gift shop', 'In the modern art gallery', 'On the second floor'], 'C', '"Our tour will begin in the modern art gallery on the first floor."'],
-      ['What are listeners asked not to do?', ['Eat in the galleries', 'Take photographs', 'Touch the paintings', 'Talk loudly'], 'B', '"Please do not take photos inside the galleries."'],
+      ['What will the store receive next week?', ['New uniforms', 'New cash registers', 'New shelves', 'New products'], 'B', `"we're getting new cash registers with touch screens"`],
+      [`Why does the speaker say, "Jenny used the same system at her old job"?`, ['To introduce a new manager', 'To suggest that Jenny can help others', 'To explain why Jenny is leaving', 'To complain about the old system'], 'B', `Nhiều người chưa dùng hệ thống mới, Jenny đã từng dùng → ngụ ý Jenny có thể giúp mọi người.`],
+      ['When will the training session take place?', ['On Monday afternoon', 'On Tuesday morning', 'On Tuesday evening', 'Next weekend'], 'B', `"a training session on Tuesday morning before the store opens"`],
     ]),
-  ...t.set('part4', 95,
-    'Good morning, team. Before we start, I have some good news. Our sales increased by fifteen percent last quarter, mainly because of our new online store. ' +
-    'To celebrate, the company will host a dinner for all staff next Friday evening. ' +
-    'Please let Jenny know by Wednesday if you can attend, so she can reserve enough tables.',
+  ...t.graphic('part4', 95, 'Departures',
+    'Flight 210 — Chicago — Gate 4\nFlight 315 — Denver — Gate 7\nFlight 422 — Miami — Gate 9\nFlight 508 — Seattle — Gate 12',
+    `Good afternoon. This is an announcement for passengers traveling to Miami. Because of strong winds this morning, your flight was delayed. The plane has now arrived, and boarding will begin in fifteen minutes at the gate shown on the departure board. We're sorry for the delay. To thank you for your patience, every passenger will receive a free snack and a drink on board. Passengers with small children may board first.`,
     [
-      ['What is the good news?', ['A new store opened downtown.', 'Sales have increased.', 'A new manager was hired.', 'The office will be renovated.'], 'B', '"Our sales increased by fifteen percent last quarter."'],
-      ['What will happen next Friday?', ['A staff dinner', 'A training session', 'A product launch', 'A client meeting'], 'A', '"The company will host a dinner for all staff next Friday evening."'],
-      ['What should listeners do by Wednesday?', ['Submit a report', 'Tell Jenny if they can attend', 'Reserve a table', 'Pay a fee'], 'B', '"Please let Jenny know by Wednesday if you can attend." C là bẫy: Jenny mới là người đặt bàn.', 'Bẫy lặp từ (reserve)'],
+      ['Why was the flight delayed?', ['Because of bad weather', 'Because of a mechanical problem', 'Because the crew was late', 'Because of a busy runway'], 'A', `"Because of strong winds" → bad weather.`],
+      ['Look at the graphic. Which gate will the listeners go to?', ['Gate 4', 'Gate 7', 'Gate 9', 'Gate 12'], 'C', `Thông báo dành cho khách đi Miami → bảng: Miami ở Gate 9.`],
+      ['What will the passengers receive?', ['A discount coupon', 'A free snack and a drink', 'A hotel voucher', 'A seat upgrade'], 'B', `"every passenger will receive a free snack and a drink on board"`],
     ]),
-  ...t.set('part4', 98,
-    'Attention, all passengers. The 3:15 train to Boston will leave from Platform 6 instead of Platform 2. ' +
-    'This is because of repair work on Platform 2. ' +
-    'The train will leave on time. We\'re sorry for any inconvenience, and we thank you for traveling with Eastline Railways.',
+  ...t.graphic('part4', 98, 'Fresh Juice Sales (Bottles)',
+    'January — 300\nFebruary — 450\nMarch — 200\nApril — 600',
+    `Thanks for coming to this sales meeting. As you can see on the chart, juice sales went up in February. But in the following month, they dropped sharply. That was the month our supplier had problems, and we ran out of oranges. Luckily, sales came back last month, and it was our best month ever. Starting next week, we'll also sell juice in larger bottles. Please make sure the new bottles are on the shelves by Monday.`,
     [
-      ['Where is the announcement being made?', ['At a bus terminal', 'At a train station', 'At an airport', 'At a ferry port'], 'B', '"The 3:15 train to Boston... Platform 6" → nhà ga xe lửa.'],
-      ['What has changed?', ['The departure time', 'The destination', 'The platform', 'The ticket price'], 'C', '"Will leave from Platform 6 instead of Platform 2."'],
-      ['Why has the change been made?', ['Because of bad weather', 'Because of repair work', 'Because the train is full', 'Because of a late driver'], 'B', '"This is because of repair work on Platform 2."'],
+      ['Look at the graphic. In which month did the supplier have problems?', ['January', 'February', 'March', 'April'], 'C', `"in the following month" (sau tháng Hai) doanh số giảm mạnh vì nhà cung cấp gặp sự cố → March (200 chai).`, 'Bẫy: February là tháng doanh số tăng'],
+      ['What will happen next week?', ['A new supplier will be chosen.', 'Juice will be sold in larger bottles.', 'Prices will go down.', 'A new store will open.'], 'B', `"Starting next week, we'll also sell juice in larger bottles."`],
+      ['What are the listeners asked to do?', ['Order more oranges', 'Put new bottles on the shelves', 'Call the supplier', 'Count the bottles'], 'B', `"make sure the new bottles are on the shelves by Monday"`],
     ]),
 ];

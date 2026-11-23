@@ -39,45 +39,45 @@ export const PART6 = [
   ...t.p6(131, 'Email: System Upgrade',
     `Dear Staff,
 
-The IT department will begin upgrading the email system on Sunday, June 9. During the upgrade, email services will be (131) _____ for approximately six hours. We regret any (132) _____ this may cause. Employees who need urgent access to their messages should (133) _____ the help desk before Saturday evening. Once the upgrade is complete, you (134) _____ required to change your passwords.
+The IT department will begin upgrading the email system on Sunday, June 9. During the upgrade, email services will be (131) _____ for approximately six hours. We regret any (132) _____ this may cause. (133) _____ Once the upgrade is complete, you (134) _____ required to change your passwords.
 
 Thank you for your patience.`,
     [
       [['unavailable', 'unavailability', 'availability', 'available'], 'A', 'Sau "will be" cần tính từ: unavailable (không dùng được).'],
       [['inconvenience', 'inconveniently', 'inconvenient', 'inconveniences'], 'A', 'Sau "any" và trước "this may cause" cần danh từ số ít không đếm được: inconvenience.'],
-      [['contact', 'contacting', 'contacted', 'contacts'], 'A', 'Sau "should" là động từ nguyên mẫu: contact.'],
+      [['Employees who need urgent access to their messages should contact the help desk.', 'The company will hire new IT staff next year.', 'Printers on the third floor have been replaced.', 'Our cafeteria will offer a new menu.'], 'A', `Sau thông báo e-mail ngừng 6 tiếng → câu chèn hướng dẫn cho người cần truy cập gấp. Các câu khác lạc chủ đề nâng cấp.`, 'Chọn câu điền'],
       [['will also be', 'have also been', 'are also', 'also'], 'A', 'Thì tương lai bị động với "you" và "once the upgrade is complete": will also be required.', 'Thì tương lai bị động'],
     ]),
   ...t.p6(135, 'Letter: Hotel Booking Confirmation',
     `Dear Mr. Lim,
 
-Thank you for choosing Seaview Hotel for your stay from August 3 to August 7. Your reservation (135) _____ confirmed, and a deposit of $150 has been charged to your card. Should you need to change your dates, please contact us at least 48 hours in advance; changes made later (136) _____ subject to a fee. Breakfast is included in your rate and is served from 6:30 to 10:00 A.M. in the Garden Restaurant. We (137) _____ you a pleasant stay and look forward to (138) _____ you.
+Thank you for choosing Seaview Hotel for your stay from August 3 to August 7. Your reservation (135) _____ confirmed, and a deposit of $150 has been charged to your card. (136) _____ Breakfast is included in your rate and is served from 6:30 to 10:00 A.M. in the Garden Restaurant. We (137) _____ you a pleasant stay and look forward to (138) _____ you.
 
 Sincerely,
 Seaview Guest Services`,
     [
       [['has been', 'have been', 'being', 'was being'], 'A', 'Chủ ngữ "reservation" số ít và đã được xác nhận: has been confirmed.'],
-      [['are', 'is', 'be', 'being'], 'A', 'Chủ ngữ "changes" số nhiều → động từ "are subject to".', 'Hòa hợp chủ – vị'],
+      [['Date changes made less than 48 hours in advance are subject to a fee.', 'The hotel was recently voted the best in the region.', 'Our swimming pool is closed for the winter.', 'Room rates will increase next year.'], 'A', `Câu trước: đặt phòng đã xác nhận, đã thu cọc → câu chèn về quy định đổi ngày (cùng chủ đề đặt phòng).`, 'Chọn câu điền'],
       [['wish', 'wished', 'wishing', 'wishes'], 'A', 'Chủ ngữ "We" + hiện tại đơn: wish (chúc).'],
       [['welcoming', 'welcomed', 'to welcome', 'welcome'], 'A', '"look forward to" + V-ing: welcoming.', 'Bẫy look forward to + V-ing'],
     ]),
   ...t.p6(139, 'Article: Bike-Sharing Comes to Riverton',
-    `Riverton's new bike-sharing program, launched last Monday, has already (139) _____ thousands of residents. The bikes can be picked up and returned at any of the forty stations around the city. Officials say the program is intended to reduce traffic congestion and (140) _____ air pollution. Riders must (141) _____ an account in the app before their first trip. (142) _____ the initial response has been positive, the city plans to add more stations next year.`,
+    `Riverton's new bike-sharing program, launched last Monday, has already (139) _____ thousands of residents. The bikes can be picked up and returned at any of the forty stations around the city. Officials say the program is intended to reduce traffic congestion and (140) _____ air pollution. (141) _____ (142) _____ the initial response has been positive, the city plans to add more stations next year.`,
     [
       [['attracted', 'attracting', 'attraction', 'attractive'], 'A', 'Thì hiện tại hoàn thành: has already attracted (thu hút).'],
       [['reduce', 'reduction', 'reducing', 'reduced'], 'A', 'Cấu trúc song song sau "intended to": to reduce ... and (to) reduce.', 'Song song nguyên mẫu'],
-      [['create', 'creating', 'created', 'creation'], 'A', '"must" + động từ nguyên mẫu: create.'],
+      [['Riders must create an account in the app before their first trip.', 'Riverton was founded in the nineteenth century.', "The city's buses will stop running next year.", 'Cars are not allowed downtown on weekends.'], 'A', `Đoạn mô tả cách dùng xe đạp (lấy/trả xe) → câu chèn về tạo tài khoản trước chuyến đầu tiên.`, 'Chọn câu điền'],
       [['Because', 'Although', 'Unless', 'Until'], 'A', 'Phản hồi tích cực là lý do thành phố lên kế hoạch thêm trạm: Because.', 'Liên từ chỉ nguyên nhân'],
     ]),
   ...t.p6(143, 'Notice: Office Relocation',
     `NOTICE TO ALL STAFF
 
-The finance department (143) _____ move to the fourth floor of the Lakeside Building on Monday, March 18. The move will begin at 7:00 A.M. and should be completed by noon. Please make sure all confidential documents are locked away before you leave on Friday. Staff who (144) _____ the new floor plan can request a copy from the front desk. We (145) _____ for any disruption and appreciate your cooperation. Access cards (146) _____ be updated automatically over the weekend.
+The finance department (143) _____ move to the fourth floor of the Lakeside Building on Monday, March 18. The move will begin at 7:00 A.M. and should be completed by noon. Please make sure all confidential documents are locked away before you leave on Friday. (144) _____ We (145) _____ for any disruption and appreciate your cooperation. Access cards (146) _____ be updated automatically over the weekend.
 
 Facilities Management`,
     [
       [['will', 'would', 'had', 'has'], 'A', 'Lịch chuyển văn phòng đã được xác định trong tương lai: will move.'],
-      [['have not yet received', 'has not yet received', 'were not yet received', 'not yet receiving'], 'A', 'Chủ ngữ "Staff" số nhiều với đại từ quan hệ "who" → have not yet received (chưa nhận được).', 'Hòa hợp chủ – vị với who'],
+      [['Copies of the new floor plan are available at the front desk.', 'The Lakeside Building has twelve floors.', 'Finance staff will receive new laptops next month.', 'The cafeteria will close early on Friday.'], 'A', `Thông báo chuyển tầng → câu chèn về sơ đồ tầng mới nối mạch với hướng dẫn chuẩn bị.`, 'Chọn câu điền'],
       [['apologize', 'apologized', 'apologizing', 'apologies'], 'A', 'Chủ ngữ "We" + hiện tại đơn: apologize.'],
       [['will', 'are', 'were', 'have'], 'A', 'Sự việc sẽ xảy ra vào cuối tuần: will be updated.', 'Thì tương lai'],
     ]),

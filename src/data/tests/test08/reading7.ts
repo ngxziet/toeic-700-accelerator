@@ -10,9 +10,9 @@ Riverside Community Library will close early at 3:00 P.M. on Friday, December 19
     ['What is suggested about borrowed items?', ['They will be renewed automatically', 'They must be returned before Friday', 'They will be collected by library staff', 'They cannot be renewed during the break'], 'A', '"will be renewed automatically, so there is no need to return books early."', 'Bẫy: phải trả sách sớm là điều thông báo nói là không cần'],
   ]),
   ...t.p7(149, 'Article', 'article', `Local Bakery Expands Operations
-Greenfield Bakery, a family-owned business founded in 1985, announced on Tuesday that it will open a second location in the Eastgate shopping district next spring. Owner Marta Lindqvist said the decision followed years of customer requests. "We have outgrown our original shop," she explained. The new location will feature a larger kitchen and seating for about forty guests. The company plans to hire roughly twenty new employees.`, [
+[1] Greenfield Bakery, a family-owned business founded in 1985, announced on Tuesday that it will open a second location in the Eastgate shopping district next spring. [2] Owner Marta Lindqvist said the decision followed years of customer requests. "We have outgrown our original shop," she explained. [3] The new location will feature a larger kitchen and seating for about forty guests. [4] The company plans to hire roughly twenty new employees.`, [
     ['What is the article mainly about?', ['A bakery opening a second location', 'A bakery closing its original shop', 'A new recipe contest in the city', 'A rise in the price of bread'], 'A', 'Tiệm bánh mở chi nhánh thứ hai.'],
-    ['Why did the owner decide to expand?', ['Customers had repeatedly asked for a second location', 'The original shop had been damaged', 'A competitor was closing nearby', 'The city offered a financial grant'], 'A', '"followed years of customer requests" – khách yêu cầu nhiều năm.', 'Bẫy: "outgrown" nói về không gian, không phải hư hỏng'],
+    [`In which of the positions marked [1], [2], [3], and [4] does the following sentence best belong? "On weekends, customers often have to wait outside for a table."`, ['[1]', '[2]', '[3]', '[4]'], 'C', `Câu chèn minh họa cho "We have outgrown our original shop" (cửa hàng cũ quá chật) → đứng ngay sau, vị trí [3].`, 'Chèn câu [1]–[4]'],
   ]),
   ...t.p7(151, 'E-mail', 'email', `From: Daniel Ortega
 To: Sales Team
@@ -24,7 +24,7 @@ Hi everyone, the regional director has asked to join our meeting with Brightline
   ]),
   ...t.p7(154, 'Advertisement', 'advertisement', `CityFit Gym — Winter Membership Offer
 Start the new year strong! Join before January 31 and pay only $29 per month for a standard membership, down from $45. Members enjoy unlimited access to our pool, fitness classes, and weight room. Our certified trainers are available for personalized plans at no extra cost during your first month. This offer is not valid for family memberships or for existing members.`, [
-    ['What is the main purpose of the advertisement?', ['To promote a discounted gym membership', 'To recruit certified trainers', 'To announce a new swimming pool', 'To sell family memberships'], 'A', 'Quảng cáo ưu đãi thẻ tập mùa đông.'],
+    ['The word "certified" in the fourth sentence is closest in meaning to', ['qualified', 'famous', 'friendly', 'permanent'], 'A', `"Our certified trainers" = huấn luyện viên có chứng chỉ → qualified.`],
     ['What is NOT included in the offer?', ['Family memberships', 'Unlimited access to the pool', 'Personalized plans during the first month', 'Access to fitness classes'], 'A', '"This offer is not valid for family memberships" – câu hỏi NOT.', 'Bẫy: câu hỏi NOT'],
   ]),
   ...t.p7(156, 'Invoice', 'single', `INVOICE #4417 — Crestwood Office Supplies
@@ -59,7 +59,7 @@ Samir [8:11 A.M.]: Will do. I'll also reserve the small meeting room for that ti
   ...t.p7(162, 'Customer Review', 'single', `★★★★☆ — Posted by Liam T.
 I ordered the Trailmaster backpack for a hiking trip, and it is exceptionally well made. The straps stay comfortable even when fully loaded, and there are plenty of pockets. My only complaint is the zipper on the main compartment, which stuck a couple of times. Customer service replaced it within two days, with no questions asked. I would recommend it, though I'd suggest checking the zipper before a long trip.`, [
     ['What is the reviewer\'s main complaint?', ['The zipper stuck on a few occasions', 'The straps were uncomfortable', 'The backpack had too few pockets', 'The delivery arrived late'], 'A', '"the zipper... stuck a couple of times."'],
-    ['What can be inferred about the customer service?', ['It responded quickly to a problem', 'It refused to give a refund', 'It was closed during the holidays', 'It charged a fee for the replacement'], 'A', '"replaced it within two days, with no questions asked."', 'Bẫy: không có thông tin về phí'],
+    ['The word "exceptionally" in the first sentence is closest in meaning to', ['extremely', 'rarely', 'partly', 'recently'], 'A', `"exceptionally well made" = cực kỳ chắc chắn → extremely.`, 'Bẫy: rarely gợi nghĩa "ngoại lệ, hiếm"'],
   ]),
   ...t.p7(164, 'Memo', 'single', `MEMO
 To: All Department Heads
@@ -68,7 +68,7 @@ Date: October 3
 Subject: Revised travel policy
 Effective November 1, all domestic flights must be booked at least seven days in advance to qualify for reimbursement. Last-minute bookings may still be approved in emergencies, but the department head must sign a written justification. Hotel stays are capped at $180 per night in major cities. Please share this memo with your teams by the end of the week.`, [
     ['What is the purpose of the memo?', ['To announce changes to the travel policy', 'To request budget reports', 'To schedule a staff meeting', 'To recruit new operations staff'], 'A', 'Thông báo chính sách đi lại sửa đổi.'],
-    ['What is required for a last-minute booking to be approved?', ['A written justification signed by the department head', 'Approval from the Operations Director in person', 'Payment of an additional fee', 'Booking with a different airline'], 'A', '"the department head must sign a written justification."'],
+    ['The word "capped" in the third sentence is closest in meaning to', ['limited', 'covered', 'booked', 'raised'], 'A', `"Hotel stays are capped at $180 per night" = giới hạn tối đa → limited.`, 'Bẫy: covered là nghĩa "che, đậy" của cap'],
   ]),
   ...t.p7(166, 'Letter', 'single', `Dear Ms. Okafor,
 Thank you for applying for the Research Assistant position at the Northfield Institute. We were impressed by your background in data analysis and your published work on urban planning. However, we have decided to move forward with another candidate whose experience more closely matches our current project. We will keep your résumé on file for six months, and we encourage you to apply for future openings. We wish you every success in your job search.
@@ -85,9 +85,9 @@ Due to forecast heavy rain, the outdoor Riverside stage will be relocated to Civ
     ['What should ticket holders do?', ['Nothing; their tickets remain valid', 'Exchange their tickets at Civic Hall', 'Buy a shuttle ticket for each trip', 'Request a refund on the festival website'], 'A', '"Ticket holders do not need to exchange their tickets."', 'Bẫy: vé vẫn có giá trị'],
   ]),
   ...t.p7(171, 'Business News', 'article', `Startup Acquired by Global Firm
-Nexora Labs, a Berlin-based software startup, has been acquired by Quantis Group for an undisclosed sum. The deal, announced on Monday, gives Quantis access to Nexora's artificial intelligence tools, which are used in logistics planning. Nexora's founders will remain with the company for at least two years. Industry analysts expect the acquisition to strengthen Quantis's position in the European market, although some observers question whether Nexora's technology will be fully integrated.`, [
+Nexora Labs, a Berlin-based software startup, has been acquired by Quantis Group for an undisclosed sum. [1] The deal, announced on Monday, gives Quantis access to Nexora's artificial intelligence tools, which are used in logistics planning. [2] Nexora's founders will remain with the company for at least two years. [3] Industry analysts expect the acquisition to strengthen Quantis's position in the European market, although some observers question whether Nexora's technology will be fully integrated. [4]`, [
     ['What is the article mainly about?', ['A software startup being bought by a larger company', 'A new artificial intelligence law in Europe', 'The bankruptcy of a logistics company', 'A merger between two banks'], 'A', 'Startup Nexora được Quantis mua lại.'],
-    ['What is suggested about the founders of Nexora Labs?', ['They will stay with the company for at least two years', 'They will leave the company immediately', 'They will join Quantis as board members', 'They have sold all of their shares'], 'A', '"will remain with the company for at least two years."', 'Bẫy: không nói họ bán hết cổ phần'],
+    [`In which of the positions marked [1], [2], [3], and [4] does the following sentence best belong? "Neither company would say how much was paid."`, ['[1]', '[2]', '[3]', '[4]'], 'A', `Câu chèn giải thích "an undisclosed sum" (số tiền không công bố) ở câu đầu → vị trí [1].`, 'Chèn câu [1]–[4]'],
   ]),
   ...t.p7(173, 'Application Form', 'single', `SCHOLARSHIP APPLICATION FORM — Brightfield Foundation
 Applicant name: Hoang Minh Tran

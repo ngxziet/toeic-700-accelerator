@@ -86,14 +86,17 @@ M: I'll send someone right away. Could you move the group to Room 8 in the meant
       ['What does the man ask Anna to do?', ['Move the group to another room', 'Call a technician', 'Cancel the conference', 'Send an e-mail'], 'A', '"Could you move the group to Room 8?" – yêu cầu chuyển nhóm sang phòng khác.', 'Bẫy: man tự gọi kỹ thuật viên'],
     ]),
   ...t.set('part3', 56,
-    `W: Hello, I think I left my umbrella in the cafeteria this morning. Has anyone turned it in?
-M: Let me check the lost-and-found box... Yes, we have a black umbrella here. What does yours look like?
-W: It's black with a wooden handle. Is it the one with a small tear on the side?
-M: Yes, that's it! You can pick it up at the reception desk until five.`,
+    `W1: Martin, Olivia and I were just looking at the plans for the new reception area.
+M: Oh, good. What do you think of the design?
+W2: We like it, but the waiting area only has six chairs. We often have twelve or more visitors in the morning.
+M: Hmm. The furniture order goes out tomorrow.
+W1: Then could we add a bench along the window? It wouldn't take up much space.
+M: That's a good solution. Olivia, could you send the designer the measurements of that wall today?
+W2: Sure, I'll do that right after lunch.`,
     [
-      ['Where did the woman leave her umbrella?', ['In the cafeteria', 'On a bus', 'In the parking lot', 'At the reception desk'], 'A', '"I left my umbrella in the cafeteria this morning."', 'Bẫy: reception desk là nơi lấy lại'],
-      ['How can the woman identify her umbrella?', ['It has a small tear', 'It has a name tag', 'It is bright red', 'It has a long handle'], 'A', 'Cô ấy hỏi "the one with a small tear" và người đàn ông xác nhận.'],
-      ['When can the woman pick up the umbrella?', ['Until five o\'clock', 'Tomorrow morning', 'After the weekend', 'Only in the cafeteria'], 'A', '"You can pick it up at the reception desk until five."'],
+      ['What are the speakers discussing?', ['A new reception area', 'A visitor survey', 'A furniture sale', 'A hiring plan'], 'A', `"the plans for the new reception area"`],
+      [`Why does the man say, "The furniture order goes out tomorrow"?`, ['To complain about a delay', 'To show that a change must be made quickly', 'To ask for a bigger budget', 'To explain why the chairs are late'], 'B', `Đơn đặt đồ gửi đi ngày mai → nếu muốn thêm ghế thì phải quyết định ngay. Câu ý định: hiểu hàm ý về thời gian gấp.`],
+      ['What will Olivia do after lunch?', ['Buy a bench', 'Meet some visitors', 'Send some measurements', 'Move some chairs'], 'C', `Olivia (giọng nữ thứ hai) trả lời "I'll do that right after lunch" – việc gửi số đo bức tường cho nhà thiết kế.`, 'Bẫy: bench là ý tưởng của người nữ thứ nhất'],
     ]),
   ...t.set('part3', 59,
     `M: Hi Linda, the facilities team says we'll be moving to the fourth floor next month.
@@ -106,34 +109,43 @@ M: I'll send out a memo this afternoon.`,
       ['What does the woman ask the man to do?', ['Tell everyone to pack personal items', 'Order new furniture', 'Book a moving truck', 'Pack his own belongings'], 'A', '"Can you tell everyone to pack their personal items this Friday?"'],
       ['What will the man do this afternoon?', ['Send a memo', 'Call the movers', 'Clean the office', 'Meet the manager'], 'A', '"I\'ll send out a memo this afternoon."'],
     ]),
-  ...t.set('part3', 62,
-    `W: Hello, I ordered a sofa last week, but it hasn't arrived yet. The website said it would come on Tuesday.
-M: I apologize. Let me check the tracking number. It looks like the delivery was delayed because of a storm.
-W: Can you tell me when it will arrive?
-M: It's scheduled for Thursday between nine and noon. We'll also give you a ten percent discount on your next purchase.`,
+  ...t.graphic('part3', 62, 'Office Directory — Third Floor',
+    'Room 301 — Human Resources\nRoom 302 — Accounting\nRoom 303 — Legal Department\nRoom 304 — Training Room',
+    `M: Excuse me, I'm here for a job interview with Ms. Patel at ten o'clock.
+W: Welcome. Ms. Patel works in Human Resources, but the interviews today are being held in the room next to the Legal Department.
+M: Oh, the room at the end of the hall?
+W: That's right. Before you go up, could you fill out this visitor form? And please wear this badge at all times.
+M: Sure. Is there an elevator?
+W: Yes, it's just behind you, past the coffee shop.`,
     [
-      ['What is the woman\'s problem?', ['Her order has not arrived', 'The sofa is damaged', 'She was charged twice', 'The website is down'], 'A', '"it hasn\'t arrived yet" – đơn hàng chưa đến.'],
-      ['Why was the delivery delayed?', ['A storm', 'A driver\'s illness', 'A mistake in the address', 'A shortage of sofas'], 'A', '"delayed because of a storm" – bão làm chậm giao hàng.', 'Paraphrase: delayed → late'],
-      ['What will the man give the woman?', ['A discount on her next purchase', 'A refund', 'Free delivery service', 'A new sofa'], 'A', '"a ten percent discount on your next purchase" – giảm 10% cho lần mua sau.'],
+      ['Why is the man visiting the building?', ['To deliver a package', 'To attend a job interview', 'To meet a lawyer', 'To lead a training session'], 'B', `"I'm here for a job interview with Ms. Patel"`],
+      ['Look at the graphic. Which room will the man go to?', ['Room 301', 'Room 302', 'Room 303', 'Room 304'], 'D', `Phỏng vấn ở phòng cạnh Legal Department (303), "at the end of the hall" → Room 304.`, 'Bẫy: Room 301 là phòng Human Resources của Ms. Patel'],
+      ['What does the woman ask the man to do?', ['Wait in the coffee shop', 'Show an ID card', 'Complete a form', 'Call Ms. Patel'], 'C', `"could you fill out this visitor form?" → fill out = complete.`],
     ]),
-  ...t.set('part3', 65,
-    `M: Samantha, can you review the prototype design before we send it to the factory?
-W: I looked at it yesterday. The battery placement is fine, but the casing seems too thick.
-M: That's what the engineers said too. They think we could save money by using lighter plastic.
-W: Good idea. Let's test a sample first. I'll have one ready by Friday.`,
+  ...t.graphic('part3', 65, 'Shipping Options',
+    'Economy — 7 days — $5\nStandard — 4 days — $9\nExpress — 2 days — $18\nOvernight — 1 day — $30',
+    `W: Hi, I need to send these product samples to a client in Toronto.
+M: Sure. How quickly do they need to get there?
+W: The client's meeting is on Friday, and today is Tuesday. So they have to arrive within three days.
+M: Then you'll want the cheapest option that gets there in time.
+W: That's fine. Can I get a tracking number?
+M: Of course. I'll print it on your receipt, and you can check the status on our Web site.`,
     [
-      ['What does the man want the woman to do?', ['Review a prototype design', 'Hire new engineers', 'Call the factory', 'Design a new logo'], 'A', '"can you review the prototype design before we send it to the factory?"'],
-      ['What problem does the woman mention?', ['The casing is too thick', 'The battery is too small', 'The price is too high', 'The color is wrong'], 'A', '"the casing seems too thick" – vỏ máy quá dày.', 'Bẫy: battery placement là ổn'],
-      ['What does the woman suggest doing first?', ['Testing a sample', 'Sending the design to the factory', 'Contacting the engineers', 'Ordering lighter plastic'], 'A', '"Let\'s test a sample first." – thử nghiệm mẫu trước.'],
+      ['What is the woman sending?', ['Product samples', 'Legal documents', 'A birthday gift', 'Office equipment'], 'A', `"I need to send these product samples"`],
+      ['Look at the graphic. How much will the woman most likely pay?', ['$5', '$9', '$18', '$30'], 'C', `Phải đến trong 3 ngày → lựa chọn rẻ nhất đủ nhanh là Express (2 ngày) → $18.`, 'Bẫy: Standard 4 ngày thì trễ hẹn'],
+      ['What will the man give the woman?', ['A discount code', 'A tracking number', 'A shipping box', 'A client list'], 'B', `"I'll print it on your receipt" – "it" là tracking number.`],
     ]),
-  ...t.set('part3', 68,
-    `W: Hi, I'm interested in a membership at your gym. Are there any student discounts?
-M: Yes, students get twenty percent off the monthly fee if they show a valid ID.
-W: That's great. What's included in the membership?
-M: Access to all the fitness classes, the pool, and the sauna. Personal training sessions cost extra.`,
+  ...t.graphic('part3', 68, 'Volunteer Sign-up Sheet — Charity Run',
+    'Registration desk — 3 volunteers needed\nWater station — 2 volunteers needed\nFirst aid tent — Full\nFinish line — 4 volunteers needed',
+    `M: Hi, Emily. Are you volunteering at the charity run this Sunday?
+W: Yes, I signed up last week. I'm handing out water. What about you?
+M: I'd like to help, too. I was trained in first aid last year, so I wanted to work in the tent.
+W: Let me look at the sheet. Hmm, that spot is already taken. But you could join me at my station.
+M: OK, I'll do that. What time should I be there?
+W: Seven-thirty. And wear the blue T-shirt they gave us at the meeting.`,
     [
-      ['What is the woman interested in?', ['A gym membership', 'A cooking class', 'A hotel room', 'A new car'], 'A', 'Cô ấy hỏi về thẻ thành viên phòng gym.'],
-      ['What must a student show to get a discount?', ['A valid ID', 'A receipt', 'A membership card', 'A letter from school'], 'A', '"if they show a valid ID" – cần xuất trình thẻ hợp lệ.'],
-      ['What is NOT included in the membership?', ['Personal training sessions', 'Fitness classes', 'The swimming pool', 'The sauna'], 'A', '"Personal training sessions cost extra." – không nằm trong gói.', 'Dạng câu hỏi NOT'],
+      ['What event are the speakers discussing?', ['A charity run', 'A training course', 'A company picnic', 'A music festival'], 'A', `"the charity run this Sunday"`],
+      ['Look at the graphic. How many volunteers are still needed where the man will work?', ['Two', 'Three', 'Four', 'None'], 'A', `Lều sơ cứu đã đủ người, anh ấy sẽ làm cùng chỗ với Emily (phát nước) → Water station cần 2 người.`, 'Bẫy: First aid tent là chỗ anh ấy muốn nhưng đã Full'],
+      ['What does the woman tell the man to do?', ['Bring some water', 'Wear a certain shirt', 'Attend a meeting', 'Arrive at seven'], 'B', `"wear the blue T-shirt they gave us"`, 'Bẫy: giờ đến là 7:30 chứ không phải 7:00'],
     ]),
 ];
