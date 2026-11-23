@@ -64,6 +64,8 @@ export default function Home() {
   const [selectedDayNumber, setSelectedDayNumber] = useState<number>(1);
   const [selectedTrickId, setSelectedTrickId] = useState<string | undefined>(undefined);
   const [drillQuestionIds, setDrillQuestionIds] = useState<string[] | undefined>(undefined);
+  // Full test to open straight away when the exam room mounts (roadmap exam days).
+  const [pendingFullTestId, setPendingFullTestId] = useState<string | null>(null);
   // Flashcards limited to one day's words (opened from the dashboard / roadmap).
   const [vocabFocus, setVocabFocus] = useState<{ ids: string[]; label: string } | null>(null);
   const [isTimerOpen, setIsTimerOpen] = useState<boolean>(false);
@@ -197,6 +199,12 @@ export default function Home() {
     setCurrentTab('practice');
   };
 
+  const handleStartFullTest = (testId: string) => {
+    setDrillQuestionIds(undefined);
+    setPendingFullTestId(testId);
+    setCurrentTab('practice');
+  };
+
   const handleStudyWords = (ids: string[], label: string) => {
     setVocabFocus({ ids, label });
     setCurrentTab('vocab');
@@ -241,6 +249,7 @@ export default function Home() {
             onStartDrill={handleStartDrill}
             onViewTrick={handleViewTrick}
             onStudyWords={handleStudyWords}
+            onStartFullTest={handleStartFullTest}
             onMarkDayDone={handleMarkDayDone}
             onResetProgress={handleResetProgress}
             onSetGoal={handleSetGoal}
@@ -257,6 +266,7 @@ export default function Home() {
             onStartDrill={handleStartDrill}
             onViewTrick={handleViewTrick}
             onStudyWords={handleStudyWords}
+            onStartFullTest={handleStartFullTest}
             onOpenTimer={openTimer}
           />
         )}
@@ -274,6 +284,8 @@ export default function Home() {
             onRecordAnswer={handleRecordAnswer}
             onSaveTestScore={handleSaveTestScore}
             filterQuestionIds={drillQuestionIds}
+            autoStartTestId={pendingFullTestId ?? undefined}
+            onAutoStartHandled={() => setPendingFullTestId(null)}
           />
         )}
 

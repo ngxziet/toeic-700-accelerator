@@ -35,7 +35,7 @@ import { fireConfetti } from '../lib/confetti';
 import { Question, ExamTest, UserProgress, ToeicPart } from '../types/toeic';
 import { PRACTICE_QUESTIONS, MOCK_TESTS } from '../data/questionsData';
 import { AudioService, SPEECH_ERROR_MESSAGES } from '../lib/audioService';
-import { FULL_TESTS, LEVEL_INFO, PLANNED_TEST_COUNT, findQuestion, loadFullTest } from '../data/tests/registry';
+import { FULL_TESTS, LEVEL_INFO, PLANNED_TEST_COUNT, ensureQuestionsLoaded, findQuestion, loadFullTest } from '../data/tests/registry';
 
 interface PracticeViewProps {
   userProgress: UserProgress;
@@ -53,6 +53,9 @@ interface PracticeViewProps {
   }) => void;
   filterQuestionIds?: string[];
   initialPart?: ToeicPart | 'all';
+  /** Open this full test in timed exam mode as soon as the view mounts. */
+  autoStartTestId?: string;
+  onAutoStartHandled?: () => void;
 }
 
 const PART_INFO_MAP: Record<ToeicPart, { name: string; section: 'Listening' | 'Reading'; desc: string; count: string; tips: string }> = {
@@ -113,6 +116,8 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
   onSaveTestScore,
   filterQuestionIds,
   initialPart = 'all',
+  autoStartTestId,
+  onAutoStartHandled,
 }) => {
   // Main view mode: 'exam-room' | 'part-drill' | 'trap-drill'
   const [activeTabMode, setActiveTabMode] = useState<'exam-room' | 'part-drill' | 'trap-drill'>('exam-room');
@@ -145,6 +150,27 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
   // Reading Text highlighter state
   const [highlightActive, setHighlightActive] = useState<boolean>(false);
 
+  // Drill questions from full tests resolve only once their test is loaded. The caller
+  // loads them first, but if that failed (offline) or the module was reloaded, load the
+  // missing tests here and re-render; on failure show a message instead of crashing.
+  const [drillLoadTick, setDrillLoadTick] = useState(0);
+  const [drillLoadState, setDrillLoadState] = useState<'idle' | 'loading' | 'failed'>('idle');
+  const loadMissingDrillQuestions = () => {
+    if (!filterQuestionIds?.some(id => !findQuestion(id))) return;
+    setDrillLoadState('loading');
+    ensureQuestionsLoaded(filterQuestionIds)
+      .then(() => {
+        // Ids that still don't resolve (e.g. a test that no longer exists) can't be retried.
+        setDrillLoadState(filterQuestionIds.every(id => !findQuestion(id)) ? 'failed' : 'idle');
+        setDrillLoadTick(t => t + 1);
+      })
+      .catch(() => setDrillLoadState('failed'));
+  };
+  useEffect(() => {
+    loadMissingDrillQuestions();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [filterQuestionIds]);
+
   // Determine active questions set
   const questionsList: Question[] = useMemo(() => {
     if (activeTest) {
@@ -165,7 +191,9 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
       list = list.filter(q => q.trapType?.toLowerCase().includes(selectedTrapFilter.toLowerCase()));
     }
     return list;
-  }, [activeTest, filterQuestionIds, selectedPartFilter, selectedScoreFilter, selectedTrapFilter]);
+    // drillLoadTick: recompute once missing full-test questions have been loaded.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [activeTest, filterQuestionIds, selectedPartFilter, selectedScoreFilter, selectedTrapFilter, drillLoadTick]);
 
   const currentQ: Question = questionsList[currentIndex] || questionsList[0];
 
@@ -401,6 +429,13 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
       setLoadingTestId(null);
     }
   };
+
+  useEffect(() => {
+    if (!autoStartTestId) return;
+    onAutoStartHandled?.();
+    startFullTest(autoStartTestId, true);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [autoStartTestId]);
 
   // Launch a Part drill directly
   const startPartDrill = (part: ToeicPart, mode: 'exam' | 'instant') => {
@@ -783,6 +818,29 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
     !showScript &&
     !(!isExamMode && isSelected) &&
     !revealedExplanations[currentQ?.id];
+
+  if (!currentQ) {
+    return (
+      <div className="max-w-md mx-auto mt-10 bg-white rounded-3xl border border-slate-200 shadow-sm p-6 text-center space-y-3">
+        <p className="text-sm font-bold text-slate-900">
+          {drillLoadState === 'failed' ? 'Không tải được bộ câu hỏi' : 'Đang tải bộ câu hỏi…'}
+        </p>
+        <p className="text-xs text-slate-500">
+          {drillLoadState === 'failed'
+            ? 'Kiểm tra kết nối mạng rồi thử lại (đề đã mở một lần sẽ dùng được khi offline).'
+            : 'Các câu này nằm trong đề Full Test, cần tải đề trước khi làm.'}
+        </p>
+        {drillLoadState === 'failed' && (
+          <button
+            onClick={loadMissingDrillQuestions}
+            className="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold"
+          >
+            Thử lại
+          </button>
+        )}
+      </div>
+    );
+  }
 
   return (
     <div className="space-y-4 sm:space-y-6 pb-36 sm:pb-28">

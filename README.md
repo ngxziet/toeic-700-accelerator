@@ -17,7 +17,8 @@ Web ứng dụng học và luyện thi TOEIC cấp tốc nhắm thẳng mục ti
 
 1. **Học Mỗi Ngày Chỉ 3 Bước Ngay Trên Trang Chủ**: Đọc mẹo → Làm bộ câu của ngày (chấm ngay, có lời giải) → Học 9–10 từ của ngày bằng thẻ; có tiến độ từng bước và nút "Xong Ngày N".
 1. **Lộ Trình 40 Ngày (Bắt đầu từ Day 1)**:
-   - Day 1: Part 5 Mẹo 5 giây nhìn 4 đáp án phân biệt từ loại & 15 collocations tuyển dụng.
+   - Bản đồ 40 ngày chia 4 giai đoạn (Nền tảng → Tăng tốc → Phá ngưỡng 700 → Về đích); mỗi ngày 3 bước giống trang chủ.
+   - Bài luyện mỗi ngày 18–50 câu lấy từ Đề 4–10 rồi đến ngân hàng luyện; Đề 1–3 để dành cho 3 ngày thi (Ngày 25, 35, 39). Ngày có câu lặp ghi rõ "câu mới + câu ôn lại"; Ngày 38 làm lại chính các câu trong Sổ Câu Sai.
    - Quản lý tiến độ chính xác, hỗ trợ nút "Đặt Lại Tiến Độ" bất cứ lúc nào.
 2. **Bộ Đề Full Test 200 Câu / 120 Phút** (đang có Đề 1 – Khởi động 450–550, kế hoạch 10 đề từ dễ đến khó): đúng thứ tự Part 1 → 7, đồng hồ đếm ngược tự nộp bài, Part 3/4 nghe liền mạch theo bộ 3 câu, Part 7 có đoạn đôi & đoạn ba, ảnh Part 1 có ghi nguồn. Mỗi đề tải riêng khi mở.
 2. **Phòng Thi ETS & Luyện Đầy Đủ 7 Part (Part 1 -> Part 7) — 74 câu hỏi luyện theo dạng**:

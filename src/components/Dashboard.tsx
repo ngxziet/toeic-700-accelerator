@@ -18,7 +18,8 @@ import {
   RotateCcw
 } from 'lucide-react';
 import { UserProgress } from '../types/toeic';
-import { ROADMAP_DAYS, nextLessonDay } from '../data/roadmapData';
+import { ROADMAP_DAYS, lessonProgress, nextLessonDay } from '../data/roadmapData';
+import { DaySteps } from './DaySteps';
 import { TOEIC_TRICKS } from '../data/tricksData';
 import { StudyStatsPanel } from './StudyStatsPanel';
 import { toDateKey } from '../lib/dates';
@@ -31,6 +32,7 @@ interface DashboardProps {
   onStartDrill: (questionIds: string[]) => void;
   onViewTrick: (trickId: string) => void;
   onStudyWords: (ids: string[], label: string) => void;
+  onStartFullTest: (testId: string) => void;
   onMarkDayDone: (day: number) => void;
   onResetProgress?: () => void;
   onSetGoal: (minutes: number) => void;
@@ -45,6 +47,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
   onStartDrill,
   onViewTrick,
   onStudyWords,
+  onStartFullTest,
   onMarkDayDone,
   onResetProgress,
   onSetGoal,
@@ -54,10 +57,8 @@ export const Dashboard: React.FC<DashboardProps> = ({
   const completedCount = userProgress.completedDays?.length || 0;
   const currentDayNumber = nextLessonDay(userProgress.completedDays);
   const todayLesson = ROADMAP_DAYS.find(d => d.day === currentDayNumber) || ROADMAP_DAYS[0];
-  const drillDone = todayLesson.drillQuestionIds.filter(id => userProgress.testedQuestions?.[id]).length;
-  const wordsDone = todayLesson.vocabIds.filter(id => userProgress.masteredVocabIds?.includes(id)).length;
-  const allStepsDone =
-    drillDone >= todayLesson.practiceQuestionCount && wordsDone >= todayLesson.vocabCount;
+  const todayProgress = lessonProgress(todayLesson, userProgress);
+  const allStepsDone = todayProgress.allDone;
 
   const latestScore = userProgress.testScores && userProgress.testScores.length > 0
     ? userProgress.testScores[0]
@@ -122,66 +123,14 @@ export const Dashboard: React.FC<DashboardProps> = ({
           </button>
         </div>
 
-        <ol className="grid grid-cols-1 md:grid-cols-3 gap-2.5 sm:gap-3">
-          {[
-            {
-              n: 1,
-              title: 'Đọc mẹo',
-              detail: todayLesson.keyTrickTitle,
-              progress: 'khoảng 5 phút',
-              done: false,
-              onClick: () => onViewTrick(todayLesson.keyTrickId),
-              color: 'indigo',
-            },
-            {
-              n: 2,
-              title: `Làm ${todayLesson.practiceQuestionCount} câu luyện`,
-              detail: 'Chọn đáp án là biết đúng sai và xem lời giải ngay.',
-              progress: `Đã làm ${drillDone}/${todayLesson.practiceQuestionCount} câu`,
-              done: drillDone >= todayLesson.practiceQuestionCount && todayLesson.practiceQuestionCount > 0,
-              onClick: () => onStartDrill(todayLesson.drillQuestionIds),
-              color: 'sky',
-            },
-            {
-              n: 3,
-              title: `Học ${todayLesson.vocabCount} từ vựng`,
-              detail: 'Thẻ có nghĩa, cấu trúc ngữ pháp, phát âm và câu ví dụ.',
-              progress: `Đã thuộc ${wordsDone}/${todayLesson.vocabCount} từ`,
-              done: wordsDone >= todayLesson.vocabCount && todayLesson.vocabCount > 0,
-              onClick: () => onStudyWords(todayLesson.vocabIds, `Ngày ${todayLesson.day}`),
-              color: 'amber',
-            },
-          ].map(step => (
-            <li key={step.n}>
-              <button
-                onClick={step.onClick}
-                className={`w-full h-full text-left p-3.5 sm:p-4 rounded-2xl border transition-all active:scale-[0.99] flex gap-3 ${
-                  step.done
-                    ? 'bg-emerald-50 border-emerald-200 hover:border-emerald-300'
-                    : 'bg-slate-50 border-slate-200 hover:border-indigo-300 hover:bg-indigo-50/50'
-                }`}
-              >
-                <span
-                  className={`w-7 h-7 rounded-full flex items-center justify-center text-xs font-black shrink-0 ${
-                    step.done ? 'bg-emerald-600 text-white' : 'bg-white border border-slate-300 text-slate-700'
-                  }`}
-                >
-                  {step.done ? <CheckCircle2 className="w-4 h-4" /> : step.n}
-                </span>
-                <span className="min-w-0 flex-1">
-                  <span className="flex items-center justify-between gap-2">
-                    <span className="font-extrabold text-sm text-slate-900">{step.title}</span>
-                    <ArrowRight className="w-4 h-4 text-slate-400 shrink-0" />
-                  </span>
-                  <span className="block text-[11px] text-slate-500 leading-snug mt-0.5 line-clamp-2">{step.detail}</span>
-                  <span className={`block text-[11px] font-bold mt-1.5 ${step.done ? 'text-emerald-700' : 'text-slate-600'}`}>
-                    {step.progress}
-                  </span>
-                </span>
-              </button>
-            </li>
-          ))}
-        </ol>
+        <DaySteps
+          lesson={todayLesson}
+          progress={todayProgress}
+          onViewTrick={onViewTrick}
+          onStartDrill={onStartDrill}
+          onStudyWords={onStudyWords}
+          onStartFullTest={onStartFullTest}
+        />
 
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pt-1">
           <p className="text-[11px] text-slate-500">

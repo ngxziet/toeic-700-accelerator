@@ -71,6 +71,12 @@ export interface DailyLesson {
   missionList: string[];
   drillQuestionIds: string[];
   vocabIds: string[];
+  /** Day whose main task is a timed 200-question full test from the exam room. */
+  fullTest?: boolean;
+  /** Drill questions already used on an earlier day (the bank ran out for that part). */
+  repeatCount?: number;
+  /** Day whose drill is the learner's own wrong-answer notebook when it has entries. */
+  reviewNotebook?: boolean;
 }
 
 export type VocabTopic = 

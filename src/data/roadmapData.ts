@@ -1,7 +1,8 @@
-import { DailyLesson } from '../types/toeic';
+import { DailyLesson, ToeicPart, UserProgress } from '../types/toeic';
 import { HIGH_FREQUENCY_VOCAB } from './vocabData';
 import { PRACTICE_QUESTIONS } from './questionsData';
 import { TOEIC_TRICKS } from './tricksData';
+import { FULL_TESTS } from './tests/registry';
 
 const ROADMAP_BASE: DailyLesson[] = [
   // --- PHASE 1: HIGH FREQUENCY FOUNDATION (DAYS 1-10) ---
@@ -19,8 +20,8 @@ const ROADMAP_BASE: DailyLesson[] = [
     vocabCount: 15,
     missionList: [
       'Đọc kĩ Mẹo 5 giây nhận diện từ loại và ghi nhớ 4 vị trí vàng.',
-      'Luyện tập 15 câu Part 5 bấm giờ 6 phút (mục tiêu đúng > 85%).',
-      'Học thuộc 15 cụm Collocations tuyển dụng & nhân sự.',
+      'Làm bộ câu Part 5, mỗi câu tối đa 20 giây (mục tiêu đúng trên 85%).',
+      'Học từ vựng của ngày, chú ý cụm từ đi kèm (collocation).',
       'Ghi lại các câu sai vào Sổ Tay Lỗi.'
     ],
     drillQuestionIds: ['q-p5-01', 'q-p5-04'],
@@ -40,8 +41,8 @@ const ROADMAP_BASE: DailyLesson[] = [
     vocabCount: 15,
     missionList: [
       'Nghe và phân biệt thì hiện tại tiếp diễn bị động (being + V3) vs hoàn thành bị động.',
-      'Luyện nghe 10 tranh Part 1 ETS 2024.',
-      'Ghi nhớ 15 động từ Part 1: inspect, examine, arrange, stack, display.'
+      'Luyện bộ câu Part 1: nghe đủ 4 câu rồi mới chọn.',
+      'Ghi nhớ các động từ Part 1: inspect, examine, arrange, stack, display.'
     ],
     drillQuestionIds: ['q-p1-01', 'q-p1-02'],
     vocabIds: ['v-04', 'v-05']
@@ -60,8 +61,8 @@ const ROADMAP_BASE: DailyLesson[] = [
     vocabCount: 15,
     missionList: [
       'Tập trung nghe 3 từ đầu tiên của mỗi câu hỏi.',
-      'Luyện nghe 20 câu Part 2 câu hỏi WH.',
-      'Học 15 từ vựng về thời gian, địa điểm, phòng ban công ty.'
+      'Luyện bộ câu Part 2, nghe thật rõ từ để hỏi ở đầu câu.',
+      'Học từ vựng của ngày và nghe câu ví dụ.'
     ],
     drillQuestionIds: ['q-p2-03', 'q-p2-04'],
     vocabIds: ['v-06', 'v-07']
@@ -80,7 +81,7 @@ const ROADMAP_BASE: DailyLesson[] = [
     vocabCount: 15,
     missionList: [
       'Lập bảng đối chiếu Liên từ (S+V) vs Giới từ (Noun/Ving).',
-      'Luyện tập 15 câu nối câu Part 5.',
+      'Luyện bộ câu Part 5: nhìn sau chỗ trống là mệnh đề (S + V) hay cụm danh từ.',
       'Ghi nhớ các trường hợp đặc biệt: despite the fact that, due to.'
     ],
     drillQuestionIds: ['q-p5-03'],
@@ -101,7 +102,7 @@ const ROADMAP_BASE: DailyLesson[] = [
     missionList: [
       'Nhận diện các mẫu câu gián tiếp thần thánh: "I have no idea", "Let me check".',
       'Thực hành mẹo tránh bẫy lặp từ (Same-word trap).',
-      'Luyện tập 20 câu Part 2 bẫy điểm 650+.'
+      'Luyện bộ câu Part 2, loại ngay đáp án lặp lại từ trong câu hỏi.'
     ],
     drillQuestionIds: ['q-p2-01', 'q-p2-02'],
     vocabIds: ['v-10', 'v-11']
@@ -120,8 +121,8 @@ const ROADMAP_BASE: DailyLesson[] = [
     vocabCount: 15,
     missionList: [
       'Tập thói quen đọc lướt câu hỏi trước khi audio phát 30 giây.',
-      'Luyện nghe 6 đoạn hội thoại văn phòng thường ngày.',
-      'Học 15 từ vựng về bảo trì thiết bị và sự cố công nghệ.'
+      'Luyện bộ câu Part 3 (mỗi đoạn hội thoại có 3 câu hỏi).',
+      'Học từ vựng của ngày.'
     ],
     drillQuestionIds: ['q-p3-01', 'q-p3-02', 'q-p3-03'],
     vocabIds: ['v-12', 'v-13']
@@ -141,7 +142,7 @@ const ROADMAP_BASE: DailyLesson[] = [
     missionList: [
       'Nắm vững dấu hiệu thời gian: recently, since, already, by next month.',
       'Phân biệt câu chủ động (có tân ngữ) vs bị động (không có tân ngữ hoặc có by).',
-      'Luyện 15 câu chia thì Part 5.'
+      'Luyện bộ câu Part 5, tìm dấu hiệu thời gian trước khi chọn.'
     ],
     drillQuestionIds: ['q-p5-05'],
     vocabIds: ['v-14', 'v-15']
@@ -160,7 +161,7 @@ const ROADMAP_BASE: DailyLesson[] = [
     vocabCount: 15,
     missionList: [
       'Học các cụm giới từ: along the curb, against the wall, scattered across.',
-      'Luyện nghe 10 câu tranh tĩnh không người.',
+      'Luyện bộ câu Part 1, chú ý tranh không có người.',
       'Kiểm tra lại toàn bộ từ vựng Part 1 đã học.'
     ],
     drillQuestionIds: ['q-p1-02'],
@@ -180,7 +181,7 @@ const ROADMAP_BASE: DailyLesson[] = [
     vocabCount: 15,
     missionList: [
       'Luyện phản xạ câu hỏi OR: chọn 1 trong 2 hoặc chọn cả hai (both / neither).',
-      'Luyện nghe 15 câu bẫy câu hỏi lựa chọn.',
+      'Luyện bộ câu Part 2, chú ý câu hỏi có "or".',
       'Ghi chép các cụm từ phản xạ tự nhiên.'
     ],
     drillQuestionIds: ['q-p2-04'],
@@ -199,7 +200,7 @@ const ROADMAP_BASE: DailyLesson[] = [
     practiceQuestionCount: 30,
     vocabCount: 20,
     missionList: [
-      'Làm bài Mini Test bấm giờ nghiêm túc 40 phút.',
+      'Làm bộ câu tổng hợp, chọn xong mới xem lời giải.',
       'Xem lại điểm số và đối chiếu với mục tiêu 600-700.',
       'Làm lại 100% các câu sai trong Sổ Tay Lỗi.',
       'Tự thưởng cho bản thân vì đã hoàn thành 1/4 chặng đường!'
@@ -215,7 +216,7 @@ const ROADMAP_BASE: DailyLesson[] = [
     title: 'Part 3: Kỹ Thuật Bắt Paraphrasing (Nghe A - Chọn Synonym B)',
     targetSkill: 'Listening',
     durationMinutes: 80,
-    focusSummary: 'Học bộ 50 cặp từ đồng nghĩa ETS thường xuyên dùng để thay thế đáp án trong Part 3 và Part 4.',
+    focusSummary: 'Học các cặp từ đồng nghĩa hay được dùng để thay thế đáp án trong Part 3 và Part 4.',
     targetPart: ['part3'],
     keyTrickTitle: 'Mẹo Bắt Paraphrase (Nghe từ A, chọn Synonym B)',
     keyTrickId: 'trick-p3-paraphrase',
@@ -223,7 +224,7 @@ const ROADMAP_BASE: DailyLesson[] = [
     vocabCount: 20,
     missionList: [
       'Ghi nhớ các cặp: postpone = push back, repair = service, purchase = buy.',
-      'Nghe 6 đoạn hội thoại và ghi chép lại các từ được biến đổi.',
+      'Nghe bộ câu Part 3 và ghi lại các từ được diễn đạt lại.',
       'Tránh bẫy chọn từ giống y hệt âm thanh trong audio.'
     ],
     drillQuestionIds: ['q-p3-01'],
@@ -243,8 +244,8 @@ const ROADMAP_BASE: DailyLesson[] = [
     vocabCount: 15,
     missionList: [
       'Nhớ quy tắc: Submit by Friday, Stay until Friday.',
-      'Luyện 15 câu giới từ thời gian Part 5.',
-      'Học 15 từ vựng về tiến độ dự án và lịch trình.'
+      'Luyện bộ câu Part 5, chú ý giới từ chỉ thời gian.',
+      'Học từ vựng của ngày.'
     ],
     drillQuestionIds: ['q-p5-02'],
     vocabIds: ['v-06', 'v-07']
@@ -263,8 +264,8 @@ const ROADMAP_BASE: DailyLesson[] = [
     vocabCount: 15,
     missionList: [
       'Tập kỹ năng đọc lướt tìm từ khóa viết hoa, ngày tháng, giá tiền.',
-      'Làm 3 bài đọc đơn Part 7 bấm giờ 3 phút/bài.',
-      'Học 15 từ vựng về hóa đơn và thanh toán.'
+      'Làm bộ câu Part 7, khoảng 1 phút mỗi câu.',
+      'Học từ vựng của ngày.'
     ],
     drillQuestionIds: ['q-p7-01', 'q-p7-02'],
     vocabIds: ['v-09', 'v-10']
@@ -283,7 +284,7 @@ const ROADMAP_BASE: DailyLesson[] = [
     vocabCount: 15,
     missionList: [
       'Lắng nghe câu đầu để xác định nơi phát thông báo (airport, train station).',
-      'Luyện 4 bài Short Talks Part 4.',
+      'Luyện bộ câu Part 4 (mỗi bài nói có 3 câu hỏi).',
       'Học từ vựng: delayed, boarding, detour, platform, terminal.'
     ],
     drillQuestionIds: ['q-p3-01'],
@@ -303,8 +304,8 @@ const ROADMAP_BASE: DailyLesson[] = [
     vocabCount: 15,
     missionList: [
       'Đọc câu trước và câu sau chỗ trống để xác định dấu hiệu cảm xúc/logic.',
-      'Luyện tập 2 đoạn văn Part 6 hoàn chỉnh.',
-      'Học 15 trạng từ chuyển đoạn hay gặp nhất.'
+      'Luyện bộ câu Part 6, đọc cả đoạn chứ không chỉ câu có chỗ trống.',
+      'Ghi nhớ các từ nối: however, therefore, in addition, as a result.'
     ],
     drillQuestionIds: ['q-p6-01', 'q-p6-02'],
     vocabIds: ['v-13', 'v-14']
@@ -325,8 +326,8 @@ const ROADMAP_BASE: DailyLesson[] = [
     vocabCount: 15,
     missionList: [
       'Tìm câu chủ đích: "I am writing to inform / request / confirm".',
-      'Làm 3 bài đọc email thương mại Part 7.',
-      'Học 15 cụm từ lịch sự trong thư từ công việc.'
+      'Luyện bộ câu Part 7, đọc câu đầu email để biết mục đích.',
+      'Học từ vựng của ngày.'
     ],
     drillQuestionIds: ['q-p7-01'],
     vocabIds: ['v-01', 'v-03']
@@ -334,7 +335,7 @@ const ROADMAP_BASE: DailyLesson[] = [
   {
     day: 25,
     phase: 2,
-    title: 'Midterm Evaluation: Đề Thi Đánh Giá Giữa Kỳ (Mục Tiêu 650+ Chạm Mốc)',
+    title: 'Thi Giữa Kỳ: Full Test 200 Câu Đầu Tiên',
     targetSkill: 'Both',
     durationMinutes: 90,
     focusSummary: 'Đo lường sự tiến bộ sau 25 ngày học tập nghiêm túc. Kiểm tra năng lực cân bằng giữa thời gian và độ chính xác.',
@@ -344,8 +345,8 @@ const ROADMAP_BASE: DailyLesson[] = [
     practiceQuestionCount: 35,
     vocabCount: 20,
     missionList: [
-      'Làm bài test 50 câu hỗn hợp bấm giờ 50 phút.',
-      'Kiểm tra bảng quy đổi điểm ETS.',
+      'Vào Phòng Thi làm một Full Test 200 câu, bấm giờ 120 phút.',
+      'Xem điểm quy đổi Listening & Reading ở trang kết quả.',
       'Phân tích những câu bị bẫy và cập nhật chiến thuật.'
     ],
     drillQuestionIds: ['q-p1-03', 'q-p2-02', 'q-p3-02', 'q-p5-03', 'q-p6-02', 'q-p7-02'],
@@ -367,8 +368,8 @@ const ROADMAP_BASE: DailyLesson[] = [
     vocabCount: 20,
     missionList: [
       'Đọc bài 1 lấy khung dữ liệu, đọc bài 2 tìm hành động thực tế.',
-      'Luyện 2 bài Double Passages bấm giờ 9 phút/bài.',
-      'Học 20 từ vựng hợp đồng, bảo hành và dịch vụ khách hàng.'
+      'Luyện bộ câu Part 7, đoạn đôi khoảng 9 phút mỗi bài.',
+      'Học từ vựng của ngày.'
     ],
     drillQuestionIds: ['q-p7-02'],
     vocabIds: ['v-05', 'v-08']
@@ -387,7 +388,7 @@ const ROADMAP_BASE: DailyLesson[] = [
     vocabCount: 20,
     missionList: [
       'Xác định loại văn bản: ai viết cho ai và về điều gì.',
-      'Luyện 2 bài đọc ba Part 7 bấm giờ 10 phút/bài.',
+      'Luyện bộ câu Part 7, đoạn ba khoảng 10 phút mỗi bài.',
       'Rà soát các từ vựng gây nhầm lẫn.'
     ],
     drillQuestionIds: ['q-p7-01', 'q-p7-02'],
@@ -398,7 +399,7 @@ const ROADMAP_BASE: DailyLesson[] = [
   {
     day: 35,
     phase: 4,
-    title: 'Chiến Thuật Phân Bổ Thời Gian 120 Phút & Thi Thử Full Test Đề 1',
+    title: 'Thi Thử Full Test Lần 2 & Phân Bổ Thời Gian 120 Phút',
     targetSkill: 'Both',
     durationMinutes: 90,
     focusSummary: 'Rèn luyện thể lực và độ tập trung cao độ trong suốt bài thi. Áp dụng kỷ luật thời gian: Part 5 (10p) - Part 6 (8p) - Part 7 (54p).',
@@ -409,7 +410,7 @@ const ROADMAP_BASE: DailyLesson[] = [
     vocabCount: 20,
     missionList: [
       'Bật Focus Timer học liên tục không phân tâm.',
-      'Làm bài thi thử chuẩn format ETS.',
+      'Vào Phòng Thi làm một Full Test 200 câu, bấm giờ 120 phút.',
       'Ghi nhận điểm số Listening & Reading.'
     ],
     drillQuestionIds: ['q-p1-01', 'q-p2-01', 'q-p3-01', 'q-p5-01', 'q-p6-01', 'q-p7-01'],
@@ -448,7 +449,7 @@ const ROADMAP_BASE: DailyLesson[] = [
     practiceQuestionCount: 15,
     vocabCount: 20,
     missionList: [
-      'Duyệt lại 1 lượt danh sách mẹo đạt tỉ lệ >90% trên website.',
+      'Duyệt lại 1 lượt các mẹo trong mục Mẹo Bẫy.',
       'Xem lại bảng thống kê chuỗi học tập (Streak) và điểm số.',
       'Nghỉ ngơi, ngủ đủ giấc và sẵn sàng chinh phục mục tiêu 650-700+!'
     ],
@@ -503,21 +504,88 @@ const EXTRA_DAYS: DailyLesson[] = [
   extraDay(28, 3, 'Reading', ['part6'], 'Part 6: Chia Thì Động Từ Theo Ngữ Cảnh Cả Đoạn', 'Thì của chỗ trống phụ thuộc vào ngày tháng trong email/thông báo, không chỉ câu chứa chỗ trống.', 'trick-p5-conjunctions', ['Gạch chân mốc thời gian trong đoạn văn.', 'Luyện bộ câu Part 6.', 'Học từ vựng của ngày.', 'Ghi các câu sai vào Sổ Tay Lỗi.']),
   extraDay(29, 3, 'Both', ['part2', 'part3', 'part5', 'part7'], 'Mini Test Hỗn Hợp Nghe + Đọc', 'Chuyển nhanh giữa kỹ năng nghe và đọc, giữ nhịp như phòng thi thật.', 'trick-p7-cross-reference', ['Làm bộ câu hỗn hợp bấm giờ.', 'Học từ vựng của ngày.', 'Xem lại Sổ Tay Lỗi và làm lại câu sai.'], 90),
   extraDay(31, 3, 'Listening', ['part4'], 'Part 4: Quảng Cáo, Hướng Dẫn Tham Quan & Bản Tin', 'Quảng cáo: sản phẩm gì – ưu đãi gì – cách nhận ưu đãi. Hướng dẫn tham quan: địa điểm – lịch trình – lưu ý.', 'trick-p3-paraphrase', ['Đọc trước 3 câu hỏi.', 'Luyện bộ câu Part 4.', 'Học từ vựng của ngày.', 'Nghe lại transcript các câu sai.']),
-  extraDay(32, 3, 'Reading', ['part5'], 'Part 5 Tốc Độ: 30 Câu Trong 9 Phút', 'Câu từ loại làm trong 5 giây, dành thời gian cho câu từ vựng và ngữ pháp khó.', 'trick-p5-pos-5s', ['Bấm giờ 18 giây/câu.', 'Luyện bộ câu Part 5.', 'Học từ vựng của ngày.', 'Ghi các câu sai vào Sổ Tay Lỗi.']),
+  extraDay(32, 3, 'Reading', ['part5'], 'Part 5 Tốc Độ: 18 Giây Mỗi Câu', 'Câu từ loại làm trong 5 giây, dành thời gian cho câu từ vựng và ngữ pháp khó.', 'trick-p5-pos-5s', ['Bấm giờ 18 giây/câu.', 'Luyện bộ câu Part 5.', 'Học từ vựng của ngày.', 'Ghi các câu sai vào Sổ Tay Lỗi.']),
   extraDay(33, 3, 'Reading', ['part7'], 'Part 7: Tin Nhắn Chat & Câu Hỏi Ý Định Người Viết', 'Câu "What does X mean when she writes…?" — đọc 2 tin nhắn trước và sau câu được trích.', 'trick-p7-time-pacing', ['Luyện bộ câu Part 7.', 'Học từ vựng của ngày.', 'Ghi các câu sai vào Sổ Tay Lỗi.']),
   extraDay(34, 3, 'Both', ['part1', 'part2', 'part5', 'part6'], 'Tổng Kết Phase 3: Đề Rút Gọn & Sổ Tay Lỗi', 'Đánh giá lại điểm mạnh/yếu trước giai đoạn thi thử.', 'trick-p2-wh-yesno', ['Làm bộ câu hỗn hợp bấm giờ.', 'Học từ vựng của ngày.', 'Làm lại toàn bộ câu trong Sổ Tay Lỗi.'], 90),
-  extraDay(36, 4, 'Listening', ['part1', 'part2', 'part3', 'part4'], 'Full Listening 45 Phút: Luyện Bền Tập Trung', 'Giữ tập trung suốt 100 câu nghe; không nghĩ lại câu đã qua.', 'trick-p1-being', ['Làm bộ câu Listening không dừng.', 'Học từ vựng của ngày.', 'Nghe lại transcript các câu sai.'], 90),
-  extraDay(37, 4, 'Reading', ['part5', 'part6', 'part7'], 'Full Reading 75 Phút & Phân Bổ Thời Gian', 'Part 5: 10 phút, Part 6: 8 phút, Part 7: 54 phút, còn 3 phút tô phiếu.', 'trick-p7-time-pacing', ['Làm bộ câu Reading bấm giờ.', 'Học từ vựng của ngày.', 'Ghi các câu sai vào Sổ Tay Lỗi.'], 90),
-  extraDay(39, 4, 'Both', ['part1', 'part2', 'part3', 'part4', 'part5', 'part6', 'part7'], 'Thi Thử Full Test Đề 2 & So Sánh Điểm', 'So điểm với lần thi thử trước để biết phần nào cần ôn trong ngày cuối.', 'trick-p7-cross-reference', ['Vào Phòng Thi làm Full Test bấm giờ.', 'Học từ vựng của ngày.', 'So sánh điểm với lần thi trước.'], 120),
+  extraDay(36, 4, 'Listening', ['part1', 'part2', 'part3', 'part4'], 'Luyện Bền Listening: Part 1–4 Không Dừng', 'Nghe liền mạch không dừng như phòng thi; không nghĩ lại câu đã qua.', 'trick-p1-being', ['Làm bộ câu Listening không dừng.', 'Học từ vựng của ngày.', 'Nghe lại transcript các câu sai.'], 90),
+  extraDay(37, 4, 'Reading', ['part5', 'part6', 'part7'], 'Luyện Bền Reading: Part 5–7 & Phân Bổ Thời Gian', 'Part 5: 10 phút, Part 6: 8 phút, Part 7: 54 phút, còn 3 phút tô phiếu.', 'trick-p7-time-pacing', ['Làm bộ câu Reading bấm giờ.', 'Học từ vựng của ngày.', 'Ghi các câu sai vào Sổ Tay Lỗi.'], 90),
+  extraDay(39, 4, 'Both', ['part1', 'part2', 'part3', 'part4', 'part5', 'part6', 'part7'], 'Thi Thử Full Test Lần 3 & So Sánh Điểm', 'So điểm với lần thi thử trước để biết phần nào cần ôn trong ngày cuối.', 'trick-p7-cross-reference', ['Vào Phòng Thi làm Full Test bấm giờ.', 'Học từ vựng của ngày.', 'So sánh điểm với lần thi trước.'], 120),
 ];
+
+/** Days whose main task is a full 200-question test (midterm, then two more mock exams). */
+const FULL_TEST_DAY_NUMBERS = [25, 35, 39];
+
+/**
+ * Đề 1–3 stay unseen for the three exam days; every later full test feeds the daily
+ * drills, so a Part 5 day is a real 30-question set instead of a handful of examples.
+ */
+const EXAM_TEST_NUMBERS = [1, 2, 3];
+const DRILL_TESTS = FULL_TESTS.filter(t => !EXAM_TEST_NUMBERS.includes(t.number));
+
+const range = (from: number, to: number) => Array.from({ length: to - from + 1 }, (_, i) => from + i);
+const chunk = (nums: number[], size: number) =>
+  Array.from({ length: Math.ceil(nums.length / size) }, (_, i) => nums.slice(i * size, i * size + size));
+
+/**
+ * Question numbers that must stay together in every full test (same numbering as the
+ * real exam): Part 3/4 sets of 3, Part 6 passages of 4, Part 7 double/triple sets of 5.
+ * Part 7 single passages vary in length, so 147–175 is only ever taken as one block.
+ */
+const TEST_UNITS: Record<ToeicPart | 'part7-singles', number[][]> = {
+  part1: chunk(range(1, 6), 3),
+  part2: chunk(range(7, 31), 5),
+  part3: chunk(range(32, 70), 3),
+  part4: chunk(range(71, 100), 3),
+  part5: chunk(range(101, 130), 5),
+  part6: chunk(range(131, 146), 4),
+  part7: chunk(range(176, 200), 5),
+  'part7-singles': [range(147, 175)],
+};
+
+const testQuestionId = (testNumber: number, n: number) =>
+  `t${String(testNumber).padStart(2, '0')}-q${String(n).padStart(3, '0')}`;
+
+/** Practice-bank units, used only if no drill tests exist: recordings and passages stay whole. */
+function bankUnits(part: ToeicPart): string[][] {
+  const units = new Map<string, string[]>();
+  PRACTICE_QUESTIONS.filter(q => q.part === part).forEach(q => {
+    const key = q.audioScript && (part === 'part3' || part === 'part4') ? q.audioScript : q.passage || q.id;
+    units.set(key, [...(units.get(key) ?? []), q.id]);
+  });
+  return Array.from(units.values());
+}
+
+/**
+ * Every drillable unit of a part, in order: Đề 4's sets, Đề 5's, … then the practice
+ * bank, so the bank's questions are used before anything repeats.
+ */
+function drillUnits(part: ToeicPart | 'part7-singles'): string[][] {
+  const fromTests = DRILL_TESTS.flatMap(t => TEST_UNITS[part].map(nums => nums.map(n => testQuestionId(t.number, n))));
+  return part === 'part7-singles' ? fromTests : [...fromTests, ...bankUnits(part)];
+}
+
+/**
+ * Questions for a day that drills only this part. Part 1 has just 6 questions per test,
+ * so its days are shorter; the others are a full 25–30 question set.
+ */
+const SINGLE_PART_QUOTA: Record<ToeicPart, number> = {
+  part1: 18, part2: 25, part3: 30, part4: 30, part5: 25, part6: 24, part7: 30,
+};
+/** How a mixed day's questions are shared out: big parts get more, Part 1 less. */
+const MIXED_WEIGHT: Record<ToeicPart, number> = {
+  part1: 0.5, part2: 1, part3: 1.2, part4: 1.2, part5: 1, part6: 0.8, part7: 1.2,
+};
+/** Day 38 ("Tái đấu Sổ Tay Lỗi") drills the learner's own wrong answers when there are any. */
+const NOTEBOOK_DAY_NUMBERS = [38];
 
 /**
  * Turn the plan into what the UI shows:
  * - every day 1–40 exists;
- * - the word bank (ordered basic → advanced) is split evenly across the 40 days — the
- *   hand-written ids covered only 1–3 words a day while the UI promised 15–20;
- * - each day's drill includes every bank question from its target parts (capped), and the
- *   advertised counts match what the buttons actually open.
+ * - the word bank (ordered basic → advanced) is split evenly across the 40 days;
+ * - drills walk through the drill tests (then the practice bank) part by part — about
+ *   25–30 questions for a one-part day, 40–45 for mixed days, sized per part so the small
+ *   parts last — and a question only repeats once its part's whole supply has been used;
+ * - the advertised counts match what the buttons actually open.
  */
 function buildRoadmap(base: DailyLesson[]): DailyLesson[] {
   const days = [...base, ...EXTRA_DAYS].sort((a, b) => a.day - b.day);
@@ -525,32 +593,121 @@ function buildRoadmap(base: DailyLesson[]): DailyLesson[] {
   const perDay = Math.floor(pool.length / days.length);
   const extra = pool.length % days.length;
   let cursor = 0;
+
+  type Queue = { units: string[][]; at: number };
+  const queues = new Map<string, Queue>();
+  const queue = (key: ToeicPart | 'part7-singles') => {
+    if (!queues.has(key)) queues.set(key, { units: drillUnits(key), at: 0 });
+    return queues.get(key)!;
+  };
+  let part7Days = 0;
+  const used = new Set<string>();
+
   return days.map((day, i) => {
     const take = perDay + (i < extra ? 1 : 0);
     const vocabIds = pool.slice(cursor, cursor + take);
     cursor += take;
 
-    const partQuestions = PRACTICE_QUESTIONS.filter(q => day.targetPart.includes(q.part)).map(q => q.id);
-    const drillQuestionIds = Array.from(new Set([...day.drillQuestionIds, ...partQuestions])).slice(0, 20);
+    const fullTest = FULL_TEST_DAY_NUMBERS.includes(day.day);
+    const picked: string[] = [];
 
-    // Mission lines were written for the old 15/20-word plan; keep the numbers honest.
-    const missionList = day.missionList.map(m => m.replace(/\b(15|20) (cụm|từ)/, `${vocabIds.length} $2`));
+    if (!fullTest) {
+      const parts = day.targetPart;
+      // Review days that touch 5+ parts stay lighter: a few sets from each part.
+      const total = parts.length <= 3 ? 40 : parts.length === 4 ? 45 : 28;
+      const weightSum = parts.reduce((sum, p) => sum + MIXED_WEIGHT[p], 0);
+      parts.forEach(part => {
+        const perPart =
+          parts.length === 1 ? SINGLE_PART_QUOTA[part] : Math.max(1, Math.round((total * MIXED_WEIGHT[part]) / weightSum));
+        // A Part 7-only day alternates between the single-passage block and the
+        // double/triple sets; mixed days only take the 5-question sets.
+        const useSingles = part === 'part7' && perPart >= 25 && part7Days++ % 2 === 0 && queue('part7-singles').units.length > 0;
+        const q = queue(useSingles ? 'part7-singles' : part);
+        let count = 0;
+        // The single-passage block (29 questions) is a whole day of Part 7 on its own.
+        const maxUnits = useSingles ? 1 : q.units.length;
+        for (let tries = 0; tries < maxUnits && count < perPart; tries++) {
+          const unit = q.units[q.at % q.units.length];
+          q.at++;
+          unit.forEach(id => !picked.includes(id) && picked.push(id));
+          count += unit.length;
+        }
+      });
+    }
+
+    const repeatCount = picked.filter(id => used.has(id)).length;
+    picked.forEach(id => used.add(id));
 
     return {
       ...day,
+      fullTest,
+      repeatCount,
+      reviewNotebook: NOTEBOOK_DAY_NUMBERS.includes(day.day),
+      durationMinutes: fullTest ? 120 : day.durationMinutes,
       vocabIds,
       vocabCount: vocabIds.length,
-      drillQuestionIds,
-      practiceQuestionCount: drillQuestionIds.length,
-      missionList,
+      drillQuestionIds: picked,
+      practiceQuestionCount: picked.length,
     };
   });
 }
 
 export const ROADMAP_DAYS: DailyLesson[] = buildRoadmap(ROADMAP_BASE);
 
+export const ROADMAP_PHASES: { phase: DailyLesson['phase']; name: string; goal: string; from: number; to: number }[] = [
+  { phase: 1, name: 'Nền tảng', goal: 'Mẹo từ loại Part 5, nghe Part 1–2 và đọc trước câu hỏi Part 3.', from: 1, to: 10 },
+  { phase: 2, name: 'Tăng tốc', goal: 'Paraphrase, Part 4, Part 6–7 và bài thi giữa kỳ ở Ngày 25.', from: 11, to: 25 },
+  { phase: 3, name: 'Phá ngưỡng 700', goal: 'Đoạn đôi, đoạn ba, hội thoại 3 người và tốc độ Part 5.', from: 26, to: 34 },
+  { phase: 4, name: 'Về đích', goal: 'Thi thử full test, làm lại Sổ Câu Sai và chuẩn bị tâm lý.', from: 35, to: 40 },
+];
+
 /** First roadmap day not yet completed (days may be finished out of order); 40 when all are done. */
 export function nextLessonDay(completedDays: number[] | undefined): number {
   const done = new Set(completedDays ?? []);
   return ROADMAP_DAYS.find(d => !done.has(d.day))?.day ?? ROADMAP_DAYS[ROADMAP_DAYS.length - 1].day;
+}
+
+export interface LessonProgress {
+  drillDone: number;
+  wordsDone: number;
+  /** Notebook review day with wrong answers saved: those questions replace the drill. */
+  review: { ids: string[]; fixed: number } | null;
+  /** Full-test days: the test to open next and whether this day's test has been taken. */
+  exam: { testId: string; label: string; done: boolean } | null;
+  practiceDone: boolean;
+  wordsComplete: boolean;
+  allDone: boolean;
+}
+
+/** Shared by the dashboard and the roadmap so both show the same progress. */
+export function lessonProgress(lesson: DailyLesson, progress: UserProgress): LessonProgress {
+  const drillDone = lesson.drillQuestionIds.filter(id => progress.testedQuestions?.[id]).length;
+  const wordsDone = lesson.vocabIds.filter(id => progress.masteredVocabIds?.includes(id)).length;
+
+  let exam: LessonProgress['exam'] = null;
+  if (lesson.fullTest && FULL_TESTS.length > 0) {
+    // testScores is newest-first; list distinct full tests in the order they were first taken.
+    const takenInOrder = Array.from(
+      new Set((progress.testScores ?? []).map(s => s.testId).filter(id => id.startsWith('full-')).reverse())
+    );
+    // Midterm = 1st distinct full test taken, Day 35 = 2nd, Day 39 = 3rd.
+    const ordinal = FULL_TEST_DAY_NUMBERS.indexOf(lesson.day) + 1;
+    const doneId = takenInOrder[ordinal - 1];
+    const test =
+      FULL_TESTS.find(t => t.id === doneId) ??
+      FULL_TESTS.find(t => EXAM_TEST_NUMBERS.includes(t.number) && !takenInOrder.includes(t.id)) ??
+      FULL_TESTS.find(t => !takenInOrder.includes(t.id)) ??
+      FULL_TESTS[FULL_TESTS.length - 1];
+    exam = { testId: test.id, label: `Đề ${test.number}`, done: !!doneId };
+  }
+
+  const notebookIds = Array.from(new Set((progress.errorNotebook ?? []).map(e => e.questionId)));
+  const review =
+    lesson.reviewNotebook && notebookIds.length > 0
+      ? { ids: notebookIds, fixed: notebookIds.filter(id => progress.testedQuestions?.[id]?.isCorrect).length }
+      : null;
+
+  const practiceDone = exam ? exam.done : review ? review.fixed === review.ids.length : lesson.practiceQuestionCount > 0 && drillDone >= lesson.practiceQuestionCount;
+  const wordsComplete = lesson.vocabCount > 0 && wordsDone >= lesson.vocabCount;
+  return { drillDone, wordsDone, exam, review, practiceDone, wordsComplete, allDone: practiceDone && wordsComplete };
 }
