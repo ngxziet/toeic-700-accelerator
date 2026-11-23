@@ -6,6 +6,7 @@ import { Navbar } from '../components/Navbar';
 import { Dashboard } from '../components/Dashboard';
 import { UserProgress, VocabItem } from '../types/toeic';
 import { toDateKey } from '../lib/dates';
+import { nextLessonDay } from '../data/roadmapData';
 import {
   getStoredProgress,
   markDayCompleted,
@@ -88,10 +89,7 @@ export default function Home() {
   useEffect(() => {
     const progress = getStoredProgress();
     setUserProgress(progress);
-    const nextDay = progress.completedDays.length > 0
-      ? Math.min(40, progress.completedDays.length + 1)
-      : 1;
-    setSelectedDayNumber(nextDay);
+    setSelectedDayNumber(nextLessonDay(progress.completedDays));
     // Resume on the tab the user was last on
     const lastTab = localStorage.getItem(TAB_KEY);
     if (lastTab && TABS.includes(lastTab)) setCurrentTab(lastTab);

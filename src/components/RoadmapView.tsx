@@ -14,12 +14,15 @@ import {
   Square,
   Zap,
   Calendar,
-  List
+  List,
+  Volume2
 } from 'lucide-react';
 import { fireConfetti } from '../lib/confetti';
 import { DailyLesson, UserProgress } from '../types/toeic';
 import { ROADMAP_DAYS } from '../data/roadmapData';
 import { TOEIC_TRICKS } from '../data/tricksData';
+import { VOCAB_BY_ID } from '../data/vocabData';
+import { AudioService } from '../lib/audioService';
 
 interface RoadmapViewProps {
   userProgress: UserProgress;
@@ -70,6 +73,11 @@ export const RoadmapView: React.FC<RoadmapViewProps> = ({
   };
 
   const matchingTrick = TOEIC_TRICKS.find(t => t.id === activeDay.keyTrickId);
+
+  const [showAllWords, setShowAllWords] = useState(false);
+  const dayWords = activeDay.vocabIds.map(id => VOCAB_BY_ID[id]).filter(Boolean);
+  const visibleWords = showAllWords ? dayWords : dayWords.slice(0, 6);
+  const masteredCount = dayWords.filter(w => userProgress.masteredVocabIds?.includes(w.id)).length;
 
   return (
     <div className="space-y-6 sm:space-y-8 pb-16">
@@ -304,6 +312,58 @@ export const RoadmapView: React.FC<RoadmapViewProps> = ({
               <span className="text-xs sm:text-sm font-bold text-slate-800">{activeDay.vocabCount} cụm điểm nóng</span>
             </div>
           </div>
+
+          {/* Words of the day */}
+          {dayWords.length > 0 && (
+            <div className="space-y-2">
+              <div className="flex items-center justify-between gap-2">
+                <h3 className="text-xs sm:text-sm font-extrabold text-slate-900 flex items-center gap-1.5">
+                  <Layers className="w-4 h-4 text-indigo-600" />
+                  Từ vựng Ngày {activeDay.day}
+                </h3>
+                <span className="text-[11px] font-semibold text-emerald-700">
+                  Đã thuộc {masteredCount}/{dayWords.length}
+                </span>
+              </div>
+              <ul className="divide-y divide-slate-100 rounded-2xl border border-slate-200 overflow-hidden">
+                {visibleWords.map(w => {
+                  const mastered = userProgress.masteredVocabIds?.includes(w.id);
+                  return (
+                    <li key={w.id} className="flex items-start gap-2.5 px-3 py-2.5 bg-white">
+                      <button
+                        onClick={() => AudioService.speak(w.word, { rate: 0.9 })}
+                        className="mt-0.5 p-1.5 rounded-lg text-slate-500 hover:text-indigo-600 hover:bg-indigo-50 shrink-0"
+                        title={`Nghe "${w.word}"`}
+                        aria-label={`Nghe phát âm ${w.word}`}
+                      >
+                        <Volume2 className="w-4 h-4" />
+                      </button>
+                      <div className="min-w-0 flex-1">
+                        <div className="flex items-baseline flex-wrap gap-x-2">
+                          <span className={`font-bold text-sm ${mastered ? 'text-emerald-700' : 'text-slate-900'}`}>
+                            {w.word}{mastered && ' ✓'}
+                          </span>
+                          <span className="text-[11px] font-mono text-slate-400">{w.phonetic}</span>
+                        </div>
+                        <p className="text-xs text-slate-600 leading-snug">{w.meaning}</p>
+                        {w.grammar?.[0] && (
+                          <p className="text-[11px] text-amber-800 mt-0.5 leading-snug">▸ {w.grammar[0]}</p>
+                        )}
+                      </div>
+                    </li>
+                  );
+                })}
+              </ul>
+              {dayWords.length > 6 && (
+                <button
+                  onClick={() => setShowAllWords(v => !v)}
+                  className="w-full py-2 text-xs font-bold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 rounded-xl"
+                >
+                  {showAllWords ? 'Thu gọn' : `Xem đủ ${dayWords.length} từ của ngày`}
+                </button>
+              )}
+            </div>
+          )}
 
           {/* Action CTAs */}
           <div className="flex flex-col sm:flex-row items-center gap-2.5 sm:gap-3 pt-1">

@@ -21,7 +21,10 @@ Web ứng dụng học và luyện thi TOEIC cấp tốc nhắm thẳng mục ti
 2. **Phòng Thi ETS & Luyện Đầy Đủ 7 Part (Part 1 -> Part 7)**:
    - Đầy đủ bài nghe, tranh ảnh, đoạn văn, câu hỏi đôi/ba.
    - Chấm điểm scaled ETS 10 - 990.
-3. **Card Từ Vựng & Lưu Trữ Mọi Lúc Mọi Nơi**:
+3. **Kho 374 Từ Vựng TOEIC (Cơ bản → Nâng cao) & Lưu Trữ Mọi Lúc Mọi Nơi**:
+   - 12 chủ đề, 3 cấp độ (Cơ bản 450+ / Trung cấp 600+ / Nâng cao 750+); mỗi từ có phiên âm, cấu trúc ngữ pháp đi kèm, họ từ (word family), collocation, câu ví dụ có nghe.
+   - Từ vựng chia đều vào 40 ngày lộ trình (9–10 từ/ngày), xem ngay trong từng ngày.
+   - Phím tắt flashcard: `Space` lật thẻ, `←` `→` chuyển thẻ, `P` nghe phát âm.
    - Thêm từ mới tự do, lưu offline vào trình duyệt.
    - Sao lưu & đồng bộ JSON giữa các máy.
 4. **Kho Mẹo Thực Chiến Tỉ Lệ >90%**:

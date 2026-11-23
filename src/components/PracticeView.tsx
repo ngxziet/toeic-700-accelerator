@@ -34,7 +34,7 @@ import {
 import { fireConfetti } from '../lib/confetti';
 import { Question, ExamTest, UserProgress, ToeicPart } from '../types/toeic';
 import { PRACTICE_QUESTIONS, MOCK_TESTS } from '../data/questionsData';
-import { AudioService } from '../lib/audioService';
+import { AudioService, SPEECH_ERROR_MESSAGES } from '../lib/audioService';
 
 interface PracticeViewProps {
   userProgress: UserProgress;
@@ -135,6 +135,7 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
   const [audioSpeed, setAudioSpeed] = useState<number>(1.0);
   const [isPlayingAudio, setIsPlayingAudio] = useState<boolean>(false);
   const [showScript, setShowScript] = useState<boolean>(false);
+  const [audioError, setAudioError] = useState<string | null>(null);
   const [showDirections, setShowDirections] = useState<boolean>(false);
   const [showAnswerSheet, setShowAnswerSheet] = useState<boolean>(false);
 
@@ -168,6 +169,8 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
   useEffect(() => {
     AudioService.stop();
     setIsPlayingAudio(false);
+    setAudioError(null);
+    setShowScript(false);
   }, [currentIndex, activeTest]);
 
   // Stop audio when leaving the practice tab entirely
@@ -195,10 +198,12 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
     const scriptToPlay = currentQ?.audioScript || currentQ?.prompt || '';
     if (!scriptToPlay) return;
 
+    setAudioError(null);
     setIsPlayingAudio(true);
     AudioService.speak(scriptToPlay, {
       rate: audioSpeed,
       onEnd: () => setIsPlayingAudio(false),
+      onError: (kind) => setAudioError(SPEECH_ERROR_MESSAGES[kind]),
     });
   };
 
@@ -347,6 +352,7 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
     setIsExamMode(mode === 'exam');
     setCurrentIndex(0);
     setUserAnswers({});
+    setRevealedExplanations({});
     setTestCompleted(false);
     setTimeSpent(0);
   };
@@ -452,6 +458,7 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
                         setIsExamMode(true);
                         setCurrentIndex(0);
                         setUserAnswers({});
+                        setRevealedExplanations({});
                         setTestCompleted(false);
                         setTimeSpent(0);
                       }}
@@ -467,6 +474,7 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
                         setIsExamMode(false);
                         setCurrentIndex(0);
                         setUserAnswers({});
+                        setRevealedExplanations({});
                         setTestCompleted(false);
                         setTimeSpent(0);
                       }}
@@ -608,6 +616,7 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
                       setIsExamMode(false);
                       setCurrentIndex(0);
                       setUserAnswers({});
+                      setRevealedExplanations({});
                       setTestCompleted(false);
                     }}
                     className="p-4 sm:p-5 rounded-2xl bg-slate-50 hover:bg-amber-50 active:bg-amber-100 border border-slate-200 hover:border-amber-300 transition-all cursor-pointer group"
@@ -640,8 +649,18 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
   const answeredCount = Object.keys(userAnswers).length;
   const isSelected = userAnswers[currentQ?.id];
   const isFlagged = flaggedIds.includes(currentQ?.id);
-  const showExplanation = !isExamMode || revealedExplanations[currentQ?.id] || testCompleted;
+  // Instant mode reveals the key only after the learner picks an answer, never before.
+  const showExplanation = !!revealedExplanations[currentQ?.id] || testCompleted || (!isExamMode && !!isSelected);
   const isListeningQ = ['part1', 'part2', 'part3', 'part4'].includes(currentQ?.part);
+  // Part 1 & 2 answer choices are audio-only in the real test. Keep them hidden until the
+  // learner has answered (practice mode), opened the transcript, or finished the test —
+  // otherwise the question can be solved by reading and never tests listening.
+  const hideListeningText =
+    (currentQ?.part === 'part1' || currentQ?.part === 'part2') &&
+    !testCompleted &&
+    !showScript &&
+    !(!isExamMode && isSelected) &&
+    !revealedExplanations[currentQ?.id];
 
   return (
     <div className="space-y-4 sm:space-y-6 pb-36 sm:pb-28">
@@ -796,6 +815,12 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
         </div>
       )}
 
+      {isListeningQ && audioError && (
+        <div role="alert" className="p-3 rounded-2xl bg-rose-50 border border-rose-200 text-rose-800 text-xs font-semibold leading-relaxed">
+          🔇 {audioError}
+        </div>
+      )}
+
       {/* Audio Transcript Drawer if toggled */}
       {showScript && currentQ.audioScript && (
         <div className="p-3.5 sm:p-4 bg-slate-50 border border-slate-200 rounded-2xl animate-fadeIn">
@@ -915,7 +940,7 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
                   Aim {currentQ.targetScoreLevel}+
                 </span>
               </div>
-              {currentQ.trapType && (
+              {currentQ.trapType && showExplanation && (
                 <span className="text-[10px] sm:text-[11px] font-bold text-rose-600 bg-rose-50 px-2 py-0.5 rounded-full border border-rose-200">
                   ⚠️ {currentQ.trapType}
                 </span>
@@ -936,7 +961,9 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
             {/* Question Prompt */}
             {currentQ.prompt && (
               <h3 className="font-extrabold text-sm sm:text-lg text-slate-900 leading-snug">
-                {currentQ.prompt}
+                {hideListeningText && currentQ.part === 'part2'
+                  ? '🎧 Nghe câu hỏi và chọn câu trả lời phù hợp nhất.'
+                  : currentQ.prompt}
               </h3>
             )}
 
@@ -978,7 +1005,9 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
                     }`}>
                       {showExplanation && isCorrect ? <Check className="w-3.5 h-3.5 sm:w-4 sm:h-4 stroke-[3]" /> : opt.id}
                     </span>
-                    <span className="text-xs sm:text-sm font-medium leading-relaxed pt-0.5">{opt.text}</span>
+                    <span className="text-xs sm:text-sm font-medium leading-relaxed pt-0.5">
+                      {hideListeningText ? <span className="text-slate-400 italic">Đáp án {opt.id} (nghe audio)</span> : opt.text}
+                    </span>
                   </button>
                 );
               })}
@@ -1211,6 +1240,8 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
             <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-3">
               <button
                 onClick={() => {
+                  // Review mode: show the key for every question, including skipped ones.
+                  setRevealedExplanations(Object.fromEntries(questionsList.map(q => [q.id, true])));
                   setTestCompleted(false);
                   setIsExamMode(false);
                   setCurrentIndex(0);

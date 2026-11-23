@@ -1,6 +1,12 @@
-import { VocabItem } from '../types/toeic';
+import { VocabItem, VocabLevel } from '../types/toeic';
+import { HR_VOCAB, OFFICE_VOCAB } from './vocab/hrOffice';
+import { FINANCE_VOCAB, LOGISTICS_VOCAB } from './vocab/financeLogistics';
+import { TRAVEL_VOCAB, CONTRACT_VOCAB } from './vocab/travelContracts';
+import { MARKETING_VOCAB, SHOPPING_VOCAB, TECH_VOCAB } from './vocab/marketShopTech';
+import { EVENTS_VOCAB, PART1_VOCAB, PART5_VOCAB } from './vocab/eventsPart1Part5';
 
-export const HIGH_FREQUENCY_VOCAB: VocabItem[] = [
+// The original 30 words keep their v-01…v-30 ids so saved progress (mastered, bookmarks) survives.
+const CORE_VOCAB: VocabItem[] = [
   // --- HR & EMPLOYMENT ---
   {
     id: 'v-01',
@@ -405,3 +411,62 @@ export const HIGH_FREQUENCY_VOCAB: VocabItem[] = [
     synonyms: ['hesitant', 'unwilling', 'disinclined']
   }
 ];
+
+const CORE_EXTRAS: Record<string, { level: VocabLevel; grammar: string[]; wordFamily: string }> = {
+  'v-01': { level: 'basic', grammar: ['applicant + for + vị trí', 'a qualified / successful applicant'], wordFamily: 'apply (v) → application (n) → applicant (n) → applicable (adj)' },
+  'v-02': { level: 'basic', grammar: ['a candidate + for + vị trí', 'the ideal candidate + to V'], wordFamily: 'candidate (n) → candidacy (n)' },
+  'v-03': { level: 'intermediate', grammar: ['compensation + for + N (đền bù cho)', 'compensate + sb + for + N (v)'], wordFamily: 'compensate (v) → compensation (n) → compensatory (adj)' },
+  'v-04': { level: 'basic', grammar: ['commute + to / from + nơi', 'a + thời gian + commute (n)'], wordFamily: 'commute (v/n) → commuter (n)' },
+  'v-05': { level: 'intermediate', grammar: ['accommodate + số người (chứa được)', 'accommodate + a request / needs (đáp ứng)'], wordFamily: 'accommodate (v) → accommodation (n) → accommodating (adj)' },
+  'v-06': { level: 'intermediate', grammar: ['implement + a plan / policy / system', 'be implemented + by + thời gian'], wordFamily: 'implement (v) → implementation (n)' },
+  'v-07': { level: 'basic', grammar: ['postpone + N / V-ing (KHÔNG + to V)', 'postpone + N + until / to + thời gian'], wordFamily: 'postpone (v) → postponement (n)' },
+  'v-08': { level: 'intermediate', grammar: ['be under renovation = đang cải tạo', 'renovate + N (v)'], wordFamily: 'renovate (v) → renovation (n) → renovated (adj)' },
+  'v-09': { level: 'intermediate', grammar: ['collaborate with + sb + on + N', 'in collaboration with + sb'], wordFamily: 'collaborate (v) → collaboration (n) → collaborative (adj) → collaborator (n)' },
+  'v-10': { level: 'basic', grammar: ['supervise + sb / N', 'under the supervision of + sb'], wordFamily: 'supervise (v) → supervision (n) → supervisor (n) → supervisory (adj)' },
+  'v-11': { level: 'intermediate', grammar: ['reimburse + sb + for + chi phí', 'be reimbursed for + N'], wordFamily: 'reimburse (v) → reimbursement (n) → reimbursable (adj)' },
+  'v-12': { level: 'intermediate', grammar: ['conduct / carry out an audit', 'audit + N (v) = kiểm toán'], wordFamily: 'audit (n/v) → auditor (n)' },
+  'v-13': { level: 'basic', grammar: ['revenue + from + N', 'generate / increase revenue'], wordFamily: 'revenue (n)' },
+  'v-14': { level: 'advanced', grammar: ['expenditure + on + N', 'reduce / cut expenditure'], wordFamily: 'expend (v) → expenditure (n) → expense (n) → expensive (adj)' },
+  'v-15': { level: 'intermediate', grammar: ['keep + N + confidential', 'strictly confidential'], wordFamily: 'confide (v) → confidence (n) → confidential (adj) → confidentiality (n)' },
+  'v-16': { level: 'intermediate', grammar: ['take / conduct an inventory', 'inventory + of + hàng'], wordFamily: 'inventory (n)' },
+  'v-17': { level: 'advanced', grammar: ['a consignment of + hàng', 'on consignment = hàng ký gửi'], wordFamily: 'consign (v) → consignment (n) → consignee (n)' },
+  'v-18': { level: 'basic', grammar: ['fragile + items / goods', 'Handle with care: fragile'], wordFamily: 'fragile (adj) → fragility (n)' },
+  'v-19': { level: 'basic', grammar: ['conduct / carry out an inspection of + N', 'inspect + N (v)'], wordFamily: 'inspect (v) → inspection (n) → inspector (n)' },
+  'v-20': { level: 'intermediate', grammar: ['comply with + rules / regulations', 'in compliance with + N'], wordFamily: 'comply (v) → compliance (n) → compliant (adj)' },
+  'v-21': { level: 'advanced', grammar: ['abide by + rules / decision', 'law-abiding (adj)'], wordFamily: 'abide (v)' },
+  'v-22': { level: 'basic', grammar: ['be under warranty', 'a + số năm + warranty on + sản phẩm'], wordFamily: 'warrant (v) → warranty (n)' },
+  'v-23': { level: 'advanced', grammar: ['stipulate + that + S + V (nguyên mẫu)', 'a stipulation + that + mệnh đề'], wordFamily: 'stipulate (v) → stipulation (n)' },
+  'v-24': { level: 'basic', grammar: ['specialize in + N / V-ing', 'be specialized in + N'], wordFamily: 'special (adj) → specialize (v) → specialist (n) → specialty (n)' },
+  'v-25': { level: 'basic', grammar: ['a brochure + about / on + N', 'distribute brochures'], wordFamily: 'brochure (n)' },
+  'v-26': { level: 'advanced', grammar: ['target + a demographic', 'demographic + data / group'], wordFamily: 'demography (n) → demographic (n/adj) → demographics (n)' },
+  'v-27': { level: 'intermediate', grammar: ['an itinerary + for + chuyến đi', 'on the itinerary'], wordFamily: 'itinerary (n)' },
+  'v-28': { level: 'intermediate', grammar: ['complimentary + breakfast / parking / shuttle', 'Đừng nhầm: complementary = bổ sung cho nhau'], wordFamily: 'compliment (n/v) → complimentary (adj)' },
+  'v-29': { level: 'basic', grammar: ['take a shuttle + to + nơi', 'shuttle + between A and B (v)'], wordFamily: 'shuttle (n/v)' },
+  'v-30': { level: 'intermediate', grammar: ['be reluctant to V', 'reluctantly (adv) agree'], wordFamily: 'reluctant (adj) → reluctantly (adv) → reluctance (n)' },
+};
+
+const LEVEL_ORDER: Record<VocabLevel, number> = { basic: 0, intermediate: 1, advanced: 2 };
+
+const ALL_WORDS: VocabItem[] = [
+  ...CORE_VOCAB.map(item => ({ ...item, ...CORE_EXTRAS[item.id] })),
+  ...HR_VOCAB,
+  ...OFFICE_VOCAB,
+  ...FINANCE_VOCAB,
+  ...LOGISTICS_VOCAB,
+  ...TRAVEL_VOCAB,
+  ...CONTRACT_VOCAB,
+  ...MARKETING_VOCAB,
+  ...SHOPPING_VOCAB,
+  ...TECH_VOCAB,
+  ...EVENTS_VOCAB,
+  ...PART1_VOCAB,
+  ...PART5_VOCAB,
+];
+
+/** Built-in word bank, ordered basic → intermediate → advanced (stable within a level). */
+export const HIGH_FREQUENCY_VOCAB: VocabItem[] = ALL_WORDS
+  .map((item, i) => ({ item, i }))
+  .sort((a, b) => LEVEL_ORDER[a.item.level ?? 'intermediate'] - LEVEL_ORDER[b.item.level ?? 'intermediate'] || a.i - b.i)
+  .map(({ item }) => item);
+
+export const VOCAB_BY_ID: Record<string, VocabItem> = Object.fromEntries(HIGH_FREQUENCY_VOCAB.map(v => [v.id, v]));

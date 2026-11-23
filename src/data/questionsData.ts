@@ -1,5 +1,13 @@
 import { Question, ExamTest } from '../types/toeic';
 
+// Part 3/4: several questions share one recording, so each question carries the full script
+// (otherwise the player would read out a placeholder instead of the conversation).
+const PART3_CONV_IT_OUTAGE =
+  'W: Hi Mark, do you know if anyone has contacted IT support about the network outage? I have been trying to upload the quarterly sales presentation to the client portal for over twenty minutes, but the server keeps dropping my connection.\n\nM: I spoke with David from tech support a moment ago. Apparently, they are performing an emergency firmware upgrade on the routers. He estimated everything should be back online by eleven o\'clock.\n\nW: That\'s a relief! In that case, I will take an early lunch break and finish the upload as soon as I return.';
+
+const PART4_TALK_FLIGHT_DELAY =
+  'Good afternoon, passengers traveling on SkyAir Flight 408 with nonstop service to Denver. Due to an unscheduled maintenance check on our aircraft\'s hydraulic cooling system, our departure will be delayed by approximately forty-five minutes. Ground crews are currently completing the final safety verification. In the meantime, boarding for Flight 408 has been relocated to Gate B22. Complimentary refreshments are available at the service desk adjacent to the gate. We sincerely apologize for any inconvenience caused to your travel schedule.';
+
 export const PRACTICE_QUESTIONS: Question[] = [
   // ==========================================
   // --- PART 1: PHOTOGRAPHS (TRANH MIÊU TẢ) ---
@@ -255,7 +263,7 @@ export const PRACTICE_QUESTIONS: Question[] = [
     part: 'part3',
     questionNumber: 32,
     prompt: 'What problem does the woman mention?',
-    audioScript: 'W: Hi Mark, do you know if anyone has contacted IT support about the network outage? I have been trying to upload the quarterly sales presentation to the client portal for over twenty minutes, but the server keeps dropping my connection.\n\nM: I spoke with David from tech support a moment ago. Apparently, they are performing an emergency firmware upgrade on the routers. He estimated everything should be back online by eleven o\'clock.\n\nW: That\'s a relief! In that case, I will take an early lunch break and finish the upload as soon as I return.',
+    audioScript: PART3_CONV_IT_OUTAGE,
     options: [
       { id: 'A', text: 'Her laptop computer was stolen.' },
       { id: 'B', text: 'She cannot upload a presentation due to server issues.' },
@@ -275,7 +283,7 @@ export const PRACTICE_QUESTIONS: Question[] = [
     part: 'part3',
     questionNumber: 33,
     prompt: 'What does the man explain about tech support?',
-    audioScript: '(Reference same conversation as #32: Tech support emergency firmware upgrade on routers)',
+    audioScript: PART3_CONV_IT_OUTAGE,
     options: [
       { id: 'A', text: 'They are hiring new technicians.' },
       { id: 'B', text: 'They are doing an emergency firmware upgrade.' },
@@ -294,7 +302,7 @@ export const PRACTICE_QUESTIONS: Question[] = [
     part: 'part3',
     questionNumber: 34,
     prompt: 'What will the woman most likely do next?',
-    audioScript: '(Reference same conversation as #32: Woman taking an early lunch break)',
+    audioScript: PART3_CONV_IT_OUTAGE,
     options: [
       { id: 'A', text: 'Go to lunch early.' },
       { id: 'B', text: 'Call the client immediately.' },
@@ -318,7 +326,7 @@ export const PRACTICE_QUESTIONS: Question[] = [
     part: 'part4',
     questionNumber: 71,
     prompt: 'Where is this announcement most likely being made?',
-    audioScript: 'Good afternoon, passengers traveling on SkyAir Flight 408 with nonstop service to Denver. Due to an unscheduled maintenance check on our aircraft\'s hydraulic cooling system, our departure will be delayed by approximately forty-five minutes. Ground crews are currently completing the final safety verification. In the meantime, boarding for Flight 408 has been relocated to Gate B22. Complimentary refreshments are available at the service desk adjacent to the gate. We sincerely apologize for any inconvenience caused to your travel schedule.',
+    audioScript: PART4_TALK_FLIGHT_DELAY,
     options: [
       { id: 'A', text: 'At a train depot' },
       { id: 'B', text: 'At an airport terminal' },
@@ -338,7 +346,7 @@ export const PRACTICE_QUESTIONS: Question[] = [
     part: 'part4',
     questionNumber: 72,
     prompt: 'Why has the departure been delayed?',
-    audioScript: '(Reference same flight announcement as #71: Unscheduled maintenance check)',
+    audioScript: PART4_TALK_FLIGHT_DELAY,
     options: [
       { id: 'A', text: 'Severe thunderstorm in Denver' },
       { id: 'B', text: 'An unscheduled aircraft maintenance inspection' },
@@ -358,7 +366,7 @@ export const PRACTICE_QUESTIONS: Question[] = [
     part: 'part4',
     questionNumber: 73,
     prompt: 'What are passengers offered near the gate?',
-    audioScript: '(Reference same flight announcement as #71: Complimentary refreshments)',
+    audioScript: PART4_TALK_FLIGHT_DELAY,
     options: [
       { id: 'A', text: 'Complimentary food and drinks' },
       { id: 'B', text: 'Discount vouchers for future flights' },

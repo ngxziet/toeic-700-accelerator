@@ -18,7 +18,7 @@ import {
   RotateCcw
 } from 'lucide-react';
 import { UserProgress } from '../types/toeic';
-import { ROADMAP_DAYS } from '../data/roadmapData';
+import { ROADMAP_DAYS, nextLessonDay } from '../data/roadmapData';
 import { TOEIC_TRICKS } from '../data/tricksData';
 import { StudyStatsPanel } from './StudyStatsPanel';
 import { toDateKey } from '../lib/dates';
@@ -44,7 +44,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
 }) => {
   // Find current day based on completed days
   const completedCount = userProgress.completedDays?.length || 0;
-  const currentDayNumber = completedCount + 1 <= 40 ? completedCount + 1 : 40;
+  const currentDayNumber = nextLessonDay(userProgress.completedDays);
   const todayLesson = ROADMAP_DAYS.find(d => d.day === currentDayNumber) || ROADMAP_DAYS[0];
 
   const latestScore = userProgress.testScores && userProgress.testScores.length > 0

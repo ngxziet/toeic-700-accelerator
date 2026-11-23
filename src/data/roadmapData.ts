@@ -1,6 +1,9 @@
 import { DailyLesson } from '../types/toeic';
+import { HIGH_FREQUENCY_VOCAB } from './vocabData';
+import { PRACTICE_QUESTIONS } from './questionsData';
+import { TOEIC_TRICKS } from './tricksData';
 
-export const ROADMAP_DAYS: DailyLesson[] = [
+const ROADMAP_BASE: DailyLesson[] = [
   // --- PHASE 1: HIGH FREQUENCY FOUNDATION (DAYS 1-10) ---
   {
     day: 1,
@@ -453,3 +456,101 @@ export const ROADMAP_DAYS: DailyLesson[] = [
     vocabIds: ['v-01', 'v-05', 'v-10']
   }
 ];
+
+// The original plan only spelled out 22 of the 40 days, so "Ngày 16" fell back to Day 1
+// and progress could never reach 40/40. These fill the gaps with review/drill days built
+// on the tricks and questions that already exist.
+function extraDay(
+  day: number,
+  phase: DailyLesson['phase'],
+  targetSkill: DailyLesson['targetSkill'],
+  targetPart: DailyLesson['targetPart'],
+  title: string,
+  focusSummary: string,
+  keyTrickId: string,
+  missionList: string[],
+  durationMinutes = 75
+): DailyLesson {
+  const trick = TOEIC_TRICKS.find(t => t.id === keyTrickId);
+  return {
+    day,
+    phase,
+    title,
+    targetSkill,
+    durationMinutes,
+    focusSummary,
+    targetPart,
+    keyTrickTitle: trick?.title ?? '',
+    keyTrickId,
+    practiceQuestionCount: 0,
+    vocabCount: 0,
+    missionList,
+    drillQuestionIds: [],
+    vocabIds: [],
+  };
+}
+
+const EXTRA_DAYS: DailyLesson[] = [
+  extraDay(16, 2, 'Listening', ['part3'], 'Part 3: Câu Hỏi Suy Luận & Ý Định Người Nói ("What does the man mean...")', 'Nhận diện câu hỏi suy luận: nghe ngữ điệu và câu thoại ngay trước/sau câu được trích để đoán ý định người nói.', 'trick-p3-paraphrase', ['Đọc lại mẹo bắt Paraphrase.', 'Luyện bộ câu Part 3, nghe tối đa 2 lần mỗi đoạn.', 'Học từ vựng của ngày và nghe câu ví dụ.', 'Ghi các câu sai vào Sổ Tay Lỗi.']),
+  extraDay(17, 2, 'Reading', ['part5'], 'Part 5: Đại Từ & Mệnh Đề Quan Hệ (who / which / whose / that)', 'Phân biệt đại từ nhân xưng – sở hữu – phản thân, và chọn đúng đại từ quan hệ theo danh từ đứng trước.', 'trick-p5-pos-5s', ['Ôn 4 vị trí vàng của từ loại.', 'Luyện bộ câu Part 5, bấm giờ 30 giây/câu.', 'Học từ vựng của ngày, chú ý phần "Họ từ".', 'Ghi các câu sai vào Sổ Tay Lỗi.']),
+  extraDay(18, 2, 'Listening', ['part4'], 'Part 4: Tin Nhắn Thoại (Voicemail) & Thông Báo Nội Bộ', 'Voicemail luôn theo khung: ai gọi → vì sao gọi → yêu cầu người nghe làm gì. Bắt 3 tín hiệu này là ăn trọn 3 câu.', 'trick-p3-preview', ['Đọc trước 3 câu hỏi trước khi nghe.', 'Luyện bộ câu Part 4.', 'Học từ vựng của ngày.', 'Nghe lại transcript, gạch chân từ khóa đã bỏ lỡ.']),
+  extraDay(19, 2, 'Reading', ['part6'], 'Part 6: Chọn Câu Điền Vào Đoạn Văn (Sentence Insertion)', 'Câu cần điền phải nối mạch với câu trước và câu sau: dò đại từ (this, they), từ nối và chủ đề đoạn.', 'trick-p5-conjunctions', ['Ôn cặp liên từ vs giới từ.', 'Luyện bộ câu Part 6.', 'Học từ vựng của ngày.', 'Ghi các câu sai vào Sổ Tay Lỗi.']),
+  extraDay(21, 2, 'Listening', ['part1', 'part2'], 'Mini Test Part 1 & 2 Ở Tốc Độ 1.2x', 'Tăng tốc độ nghe để thi thật thấy chậm hơn. Loại đáp án lặp từ / đồng âm trong 1 giây.', 'trick-p2-same-word-trap', ['Bật tốc độ 1.2x trong Audio Player.', 'Làm bộ câu Part 1 & 2, không xem lời trước khi chọn.', 'Học từ vựng của ngày.', 'Nghe lại câu sai ở tốc độ 0.8x.']),
+  extraDay(22, 2, 'Reading', ['part5'], 'Part 5: So Sánh Hơn/Nhất & Cặp Liên Từ (both/either/neither)', 'Nhận diện dấu hiệu than, the most, of all; ghép đúng cặp either…or, neither…nor, both…and, not only…but also.', 'trick-p5-pos-5s', ['Ôn cấu trúc trong nhóm "Từ nối & Giới từ (Part 5)".', 'Luyện bộ câu Part 5.', 'Học từ vựng của ngày.', 'Ghi các câu sai vào Sổ Tay Lỗi.']),
+  extraDay(23, 2, 'Listening', ['part2'], 'Part 2: Câu Đề Nghị & Yêu Cầu (Could you…? / Why don\'t we…?)', 'Câu đề nghị thường được đáp bằng đồng ý/từ chối khéo hoặc đưa ra phương án khác — không phải câu trả lời Yes/No máy móc.', 'trick-p2-indirect', ['Đọc lại mẹo đáp án gián tiếp.', 'Luyện bộ câu Part 2.', 'Học từ vựng của ngày.', 'Ghi các câu sai vào Sổ Tay Lỗi.']),
+  extraDay(24, 2, 'Reading', ['part7'], 'Part 7: Câu Hỏi NOT / TRUE & Suy Luận', 'Câu NOT/TRUE phải đối chiếu từng đáp án với bài — làm cuối cùng để tiết kiệm thời gian.', 'trick-p7-time-pacing', ['Ôn quy tắc phân bổ thời gian Part 7.', 'Luyện bộ câu Part 7.', 'Học từ vựng của ngày.', 'Ghi các câu sai vào Sổ Tay Lỗi.']),
+  extraDay(27, 3, 'Listening', ['part3'], 'Part 3: Hội Thoại 3 Người & Câu Hỏi Kèm Biểu Đồ', 'Hội thoại 3 người: ghi nhớ tên riêng. Câu hỏi biểu đồ: nhìn bảng trước, nghe thông tin KHÔNG có trong đáp án.', 'trick-p3-preview', ['Đọc trước câu hỏi và nhìn biểu đồ.', 'Luyện bộ câu Part 3.', 'Học từ vựng của ngày.', 'Ghi các câu sai vào Sổ Tay Lỗi.']),
+  extraDay(28, 3, 'Reading', ['part6'], 'Part 6: Chia Thì Động Từ Theo Ngữ Cảnh Cả Đoạn', 'Thì của chỗ trống phụ thuộc vào ngày tháng trong email/thông báo, không chỉ câu chứa chỗ trống.', 'trick-p5-conjunctions', ['Gạch chân mốc thời gian trong đoạn văn.', 'Luyện bộ câu Part 6.', 'Học từ vựng của ngày.', 'Ghi các câu sai vào Sổ Tay Lỗi.']),
+  extraDay(29, 3, 'Both', ['part2', 'part3', 'part5', 'part7'], 'Mini Test Hỗn Hợp Nghe + Đọc', 'Chuyển nhanh giữa kỹ năng nghe và đọc, giữ nhịp như phòng thi thật.', 'trick-p7-cross-reference', ['Làm bộ câu hỗn hợp bấm giờ.', 'Học từ vựng của ngày.', 'Xem lại Sổ Tay Lỗi và làm lại câu sai.'], 90),
+  extraDay(31, 3, 'Listening', ['part4'], 'Part 4: Quảng Cáo, Hướng Dẫn Tham Quan & Bản Tin', 'Quảng cáo: sản phẩm gì – ưu đãi gì – cách nhận ưu đãi. Hướng dẫn tham quan: địa điểm – lịch trình – lưu ý.', 'trick-p3-paraphrase', ['Đọc trước 3 câu hỏi.', 'Luyện bộ câu Part 4.', 'Học từ vựng của ngày.', 'Nghe lại transcript các câu sai.']),
+  extraDay(32, 3, 'Reading', ['part5'], 'Part 5 Tốc Độ: 30 Câu Trong 9 Phút', 'Câu từ loại làm trong 5 giây, dành thời gian cho câu từ vựng và ngữ pháp khó.', 'trick-p5-pos-5s', ['Bấm giờ 18 giây/câu.', 'Luyện bộ câu Part 5.', 'Học từ vựng của ngày.', 'Ghi các câu sai vào Sổ Tay Lỗi.']),
+  extraDay(33, 3, 'Reading', ['part7'], 'Part 7: Tin Nhắn Chat & Câu Hỏi Ý Định Người Viết', 'Câu "What does X mean when she writes…?" — đọc 2 tin nhắn trước và sau câu được trích.', 'trick-p7-time-pacing', ['Luyện bộ câu Part 7.', 'Học từ vựng của ngày.', 'Ghi các câu sai vào Sổ Tay Lỗi.']),
+  extraDay(34, 3, 'Both', ['part1', 'part2', 'part5', 'part6'], 'Tổng Kết Phase 3: Đề Rút Gọn & Sổ Tay Lỗi', 'Đánh giá lại điểm mạnh/yếu trước giai đoạn thi thử.', 'trick-p2-wh-yesno', ['Làm bộ câu hỗn hợp bấm giờ.', 'Học từ vựng của ngày.', 'Làm lại toàn bộ câu trong Sổ Tay Lỗi.'], 90),
+  extraDay(36, 4, 'Listening', ['part1', 'part2', 'part3', 'part4'], 'Full Listening 45 Phút: Luyện Bền Tập Trung', 'Giữ tập trung suốt 100 câu nghe; không nghĩ lại câu đã qua.', 'trick-p1-being', ['Làm bộ câu Listening không dừng.', 'Học từ vựng của ngày.', 'Nghe lại transcript các câu sai.'], 90),
+  extraDay(37, 4, 'Reading', ['part5', 'part6', 'part7'], 'Full Reading 75 Phút & Phân Bổ Thời Gian', 'Part 5: 10 phút, Part 6: 8 phút, Part 7: 54 phút, còn 3 phút tô phiếu.', 'trick-p7-time-pacing', ['Làm bộ câu Reading bấm giờ.', 'Học từ vựng của ngày.', 'Ghi các câu sai vào Sổ Tay Lỗi.'], 90),
+  extraDay(39, 4, 'Both', ['part1', 'part2', 'part3', 'part4', 'part5', 'part6', 'part7'], 'Thi Thử Full Test Đề 2 & So Sánh Điểm', 'So điểm với lần thi thử trước để biết phần nào cần ôn trong ngày cuối.', 'trick-p7-cross-reference', ['Vào Phòng Thi làm Full Test bấm giờ.', 'Học từ vựng của ngày.', 'So sánh điểm với lần thi trước.'], 120),
+];
+
+/**
+ * Turn the plan into what the UI shows:
+ * - every day 1–40 exists;
+ * - the word bank (ordered basic → advanced) is split evenly across the 40 days — the
+ *   hand-written ids covered only 1–3 words a day while the UI promised 15–20;
+ * - each day's drill includes every bank question from its target parts (capped), and the
+ *   advertised counts match what the buttons actually open.
+ */
+function buildRoadmap(base: DailyLesson[]): DailyLesson[] {
+  const days = [...base, ...EXTRA_DAYS].sort((a, b) => a.day - b.day);
+  const pool = HIGH_FREQUENCY_VOCAB.map(v => v.id);
+  const perDay = Math.floor(pool.length / days.length);
+  const extra = pool.length % days.length;
+  let cursor = 0;
+  return days.map((day, i) => {
+    const take = perDay + (i < extra ? 1 : 0);
+    const vocabIds = pool.slice(cursor, cursor + take);
+    cursor += take;
+
+    const partQuestions = PRACTICE_QUESTIONS.filter(q => day.targetPart.includes(q.part)).map(q => q.id);
+    const drillQuestionIds = Array.from(new Set([...day.drillQuestionIds, ...partQuestions])).slice(0, 20);
+
+    // Mission lines were written for the old 15/20-word plan; keep the numbers honest.
+    const missionList = day.missionList.map(m => m.replace(/\b(15|20) (cụm|từ)/, `${vocabIds.length} $2`));
+
+    return {
+      ...day,
+      vocabIds,
+      vocabCount: vocabIds.length,
+      drillQuestionIds,
+      practiceQuestionCount: drillQuestionIds.length,
+      missionList,
+    };
+  });
+}
+
+export const ROADMAP_DAYS: DailyLesson[] = buildRoadmap(ROADMAP_BASE);
+
+/** First roadmap day not yet completed (days may be finished out of order); 40 when all are done. */
+export function nextLessonDay(completedDays: number[] | undefined): number {
+  const done = new Set(completedDays ?? []);
+  return ROADMAP_DAYS.find(d => !done.has(d.day))?.day ?? ROADMAP_DAYS[ROADMAP_DAYS.length - 1].day;
+}

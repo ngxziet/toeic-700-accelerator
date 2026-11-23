@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useEffect } from 'react';
 import { 
   Layers, 
   Volume2, 
@@ -27,9 +27,15 @@ import {
   Repeat
 } from 'lucide-react';
 import { fireConfetti } from '../lib/confetti';
-import { VocabItem, UserProgress, VocabTopic } from '../types/toeic';
+import { VocabItem, UserProgress, VocabTopic, VocabLevel } from '../types/toeic';
 import { HIGH_FREQUENCY_VOCAB } from '../data/vocabData';
-import { AudioService } from '../lib/audioService';
+import { AudioService, SPEECH_ERROR_MESSAGES } from '../lib/audioService';
+
+const LEVEL_LABELS: Record<VocabLevel, { label: string; short: string; cls: string }> = {
+  basic: { label: 'Cơ bản (450+)', short: 'Cơ bản', cls: 'bg-emerald-100 text-emerald-700' },
+  intermediate: { label: 'Trung cấp (600+)', short: 'Trung cấp', cls: 'bg-amber-100 text-amber-800' },
+  advanced: { label: 'Nâng cao (750+)', short: 'Nâng cao', cls: 'bg-rose-100 text-rose-700' },
+};
 
 interface VocabViewProps {
   userProgress: UserProgress;
@@ -53,6 +59,8 @@ export const VocabView: React.FC<VocabViewProps> = ({
   // Main view state
   const [activeTab, setActiveTab] = useState<'all' | 'bookmarked' | 'custom' | 'review' | 'mastered'>('all');
   const [selectedTopic, setSelectedTopic] = useState<string>('all');
+  const [selectedLevel, setSelectedLevel] = useState<VocabLevel | 'all'>('all');
+  const [speechError, setSpeechError] = useState<string | null>(null);
   const [searchTerm, setSearchTerm] = useState<string>('');
   const [currentIndex, setCurrentIndex] = useState<number>(0);
   const [isFlipped, setIsFlipped] = useState<boolean>(false);
@@ -100,18 +108,39 @@ export const VocabView: React.FC<VocabViewProps> = ({
         return false;
       }
 
+      // Level filter (custom words have no level and only show under "all")
+      if (selectedLevel !== 'all' && item.level !== selectedLevel) {
+        return false;
+      }
+
       // Search filter
       if (searchTerm.trim() !== '') {
         const query = searchTerm.toLowerCase();
         const matchWord = item.word.toLowerCase().includes(query);
         const matchMeaning = item.meaning.toLowerCase().includes(query);
         const matchCollocation = item.toeicCollocation?.toLowerCase().includes(query);
-        if (!matchWord && !matchMeaning && !matchCollocation) return false;
+        const matchGrammar = item.grammar?.some(g => g.toLowerCase().includes(query));
+        if (!matchWord && !matchMeaning && !matchCollocation && !matchGrammar) return false;
       }
 
       return true;
     });
-  }, [allVocabList, activeTab, selectedTopic, searchTerm, userProgress]);
+  }, [allVocabList, activeTab, selectedTopic, selectedLevel, searchTerm, userProgress]);
+
+  // Keep the index valid when the list shrinks (e.g. marking a word mastered inside the
+  // "Cần Ôn" tab removes it) — otherwise the counter showed things like "Thẻ 5 / 4".
+  useEffect(() => {
+    if (filteredVocab.length > 0 && currentIndex >= filteredVocab.length) {
+      setCurrentIndex(filteredVocab.length - 1);
+    }
+  }, [filteredVocab.length, currentIndex]);
+
+  useEffect(() => () => AudioService.stop(), []);
+
+  const speakText = (text: string, rate = 0.9) => {
+    setSpeechError(null);
+    AudioService.speak(text, { rate, onError: kind => setSpeechError(SPEECH_ERROR_MESSAGES[kind]) });
+  };
 
   const currentWord: VocabItem = filteredVocab[currentIndex] || filteredVocab[0];
   const isMastered = userProgress.masteredVocabIds?.includes(currentWord?.id);
@@ -124,7 +153,7 @@ export const VocabView: React.FC<VocabViewProps> = ({
     const nextIdx = (currentIndex + 1) % filteredVocab.length;
     setCurrentIndex(nextIdx);
     if (autoPronounce && filteredVocab[nextIdx]) {
-      AudioService.speak(filteredVocab[nextIdx].word, { rate: 0.9 });
+      speakText(filteredVocab[nextIdx].word);
     }
   };
 
@@ -133,7 +162,7 @@ export const VocabView: React.FC<VocabViewProps> = ({
     const prevIdx = (currentIndex - 1 + filteredVocab.length) % filteredVocab.length;
     setCurrentIndex(prevIdx);
     if (autoPronounce && filteredVocab[prevIdx]) {
-      AudioService.speak(filteredVocab[prevIdx].word, { rate: 0.9 });
+      speakText(filteredVocab[prevIdx].word);
     }
   };
 
@@ -142,16 +171,41 @@ export const VocabView: React.FC<VocabViewProps> = ({
     const randomIndex = Math.floor(Math.random() * filteredVocab.length);
     setCurrentIndex(randomIndex);
     if (autoPronounce && filteredVocab[randomIndex]) {
-      AudioService.speak(filteredVocab[randomIndex].word, { rate: 0.9 });
+      speakText(filteredVocab[randomIndex].word);
     }
   };
 
   const handlePlayAudio = (e: React.MouseEvent) => {
     e.stopPropagation();
     if (currentWord) {
-      AudioService.speak(currentWord.word, { rate: 0.9 });
+      speakText(currentWord.word);
     }
   };
+
+  // Desktop shortcuts: Space/Enter flip, ←/→ navigate, P pronounce. A ref keeps the
+  // listener stable while always calling the latest handlers.
+  const shortcutRef = React.useRef<(e: KeyboardEvent) => void>(() => {});
+  shortcutRef.current = (e: KeyboardEvent) => {
+    if (isAddModalOpen || isBackupModalOpen || filteredVocab.length === 0) return;
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    const target = e.target as HTMLElement | null;
+    if (target && (target.isContentEditable || ['INPUT', 'TEXTAREA', 'SELECT', 'BUTTON'].includes(target.tagName))) return;
+    if (e.key === ' ' || e.key === 'Enter') {
+      e.preventDefault();
+      setIsFlipped(f => !f);
+    } else if (e.key === 'ArrowRight') {
+      handleNext();
+    } else if (e.key === 'ArrowLeft') {
+      handlePrev();
+    } else if (e.key.toLowerCase() === 'p' && currentWord) {
+      speakText(currentWord.word);
+    }
+  };
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => shortcutRef.current(e);
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, []);
 
   const handleBookmarkClick = (e: React.MouseEvent) => {
     e.stopPropagation();
@@ -255,33 +309,28 @@ export const VocabView: React.FC<VocabViewProps> = ({
     file.text().then(importFromText).catch(() => alert('Không đọc được file.'));
   };
 
+  // Derived from the data so new topics show up automatically; custom-word topic last.
   const topicsList = [
     'all',
-    'HR & Tuyển dụng',
-    'Văn phòng & Công việc',
-    'Tài chính & Ngân sách',
-    'Vận chuyển & Kho bãi',
-    'Du lịch & Dịch vụ',
-    'Hợp đồng & Đàm phán',
-    'Tiếp thị & Bán hàng',
-    'Từ Vựng Tự Lưu'
+    ...Array.from(new Set(HIGH_FREQUENCY_VOCAB.map(v => v.topic))),
+    'Từ Vựng Tự Lưu',
   ];
 
   return (
-    <div className="space-y-8 pb-16">
+    <div className="space-y-5 sm:space-y-8 pb-16">
       {/* Top Header */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
-          <div className="flex items-center gap-2 mb-1">
+          <div className="hidden sm:flex items-center gap-2 mb-1">
             <span className="px-2.5 py-0.5 text-xs font-bold bg-indigo-100 text-indigo-700 rounded-md">
               KHO TỪ VỰNG THỰC CHIẾN 600 - 700+
             </span>
             <span className="text-xs text-slate-500 font-medium">Lưu trữ &amp; Học Offline Mọi Lúc Mọi Nơi</span>
           </div>
-          <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900">
+          <h1 className="text-xl sm:text-3xl font-extrabold text-slate-900">
             Card Từ Vựng &amp; Cặp Collocation Tần Suất Cao
           </h1>
-          <p className="text-xs sm:text-sm text-slate-500 mt-1">
+          <p className="hidden sm:block text-xs sm:text-sm text-slate-500 mt-1">
             Học từ vựng theo cụm Collocation và câu thi thật ETS. Tự động lưu vết tiến độ vào máy của bạn để ôn tập bất cứ khi nào.
           </p>
         </div>
@@ -387,6 +436,37 @@ export const VocabView: React.FC<VocabViewProps> = ({
         ))}
       </div>
 
+      {/* Level Filter */}
+      <div className="flex items-center gap-2 overflow-x-auto pb-1 scrollbar-none -mt-2 sm:-mt-4">
+        <span className="text-[11px] font-bold text-slate-500 shrink-0">Cấp độ:</span>
+        {(['all', 'basic', 'intermediate', 'advanced'] as const).map(lv => {
+          const count = lv === 'all' ? HIGH_FREQUENCY_VOCAB.length : HIGH_FREQUENCY_VOCAB.filter(v => v.level === lv).length;
+          return (
+            <button
+              key={lv}
+              onClick={() => {
+                setSelectedLevel(lv);
+                setCurrentIndex(0);
+                setIsFlipped(false);
+              }}
+              className={`px-3 py-1.5 text-xs font-semibold whitespace-nowrap rounded-xl transition-all ${
+                selectedLevel === lv
+                  ? 'bg-slate-900 text-white shadow-sm'
+                  : 'bg-white text-slate-600 hover:bg-slate-100 border border-slate-200'
+              }`}
+            >
+              {lv === 'all' ? 'Tất cả' : LEVEL_LABELS[lv].label} · {count}
+            </button>
+          );
+        })}
+      </div>
+
+      {speechError && (
+        <div role="alert" className="max-w-xl mx-auto p-3 rounded-2xl bg-rose-50 border border-rose-200 text-rose-800 text-xs font-semibold">
+          🔇 {speechError}
+        </div>
+      )}
+
       {/* Main Flashcard Component */}
       {filteredVocab.length === 0 ? (
         <div className="bg-white rounded-3xl border border-slate-200 p-12 text-center max-w-lg mx-auto space-y-4 shadow-sm">
@@ -411,12 +491,17 @@ export const VocabView: React.FC<VocabViewProps> = ({
                 <span className="px-2.5 py-0.5 text-[10px] font-black uppercase rounded bg-indigo-100 text-indigo-700">
                   {currentWord?.topic}
                 </span>
+                {currentWord?.level && (
+                  <span className={`px-2 py-0.5 text-[10px] font-bold rounded whitespace-nowrap ${LEVEL_LABELS[currentWord.level].cls}`}>
+                    {LEVEL_LABELS[currentWord.level].short}
+                  </span>
+                )}
                 {currentWord?.isCustom ? (
                   <span className="px-2 py-0.5 text-[10px] font-bold rounded bg-purple-100 text-purple-700">
                     Từ Do Bạn Lưu
                   </span>
                 ) : (
-                  <span className="text-[10px] font-bold text-slate-400">
+                  <span className={`text-[10px] font-bold text-slate-400 ${currentWord?.level ? 'hidden sm:inline' : ''}`}>
                     {currentWord?.frequency}
                   </span>
                 )}
@@ -484,13 +569,25 @@ export const VocabView: React.FC<VocabViewProps> = ({
                 </div>
 
                 <p className="text-xs text-slate-400 font-medium pt-1">
-                  (Chạm vào thẻ để lật xem nghĩa, từ đồng nghĩa &amp; câu thi thật)
+                  (Chạm vào thẻ để lật xem nghĩa, ngữ pháp &amp; câu thi thật<span className="hidden sm:inline"> · phím Space lật, ← → chuyển thẻ, P nghe</span>)
                 </p>
               </div>
             ) : (
               /* Back of Card */
               <div className="space-y-4 my-auto text-left animate-fadeIn">
                 <div>
+                  <div className="flex items-center gap-2 flex-wrap mb-1">
+                    <span className="text-base sm:text-lg font-black text-indigo-700 break-words">{currentWord?.word}</span>
+                    <span className="text-[11px] font-mono text-slate-400">{currentWord?.phonetic}</span>
+                    <button
+                      onClick={handlePlayAudio}
+                      className="p-1 rounded-full text-slate-400 hover:text-indigo-600 hover:bg-slate-100"
+                      title="Nghe phát âm"
+                      aria-label="Nghe phát âm"
+                    >
+                      <Volume2 className="w-3.5 h-3.5" />
+                    </button>
+                  </div>
                   <span className="text-[10px] font-bold uppercase tracking-wider text-indigo-600 block mb-1">
                     Ý NGHĨA TIẾNG VIỆT
                   </span>
@@ -510,10 +607,45 @@ export const VocabView: React.FC<VocabViewProps> = ({
                   </div>
                 )}
 
+                {currentWord?.grammar && currentWord.grammar.length > 0 && (
+                  <div className="p-3.5 bg-amber-50/70 border border-amber-200 rounded-2xl space-y-1.5">
+                    <span className="text-[10px] font-extrabold uppercase text-amber-800 block">
+                      CẤU TRÚC NGỮ PHÁP
+                    </span>
+                    <ul className="space-y-1">
+                      {currentWord.grammar.map((g, idx) => (
+                        <li key={idx} className="text-xs text-slate-800 font-semibold leading-relaxed flex gap-1.5">
+                          <span className="text-amber-600 shrink-0">▸</span>
+                          <span>{g}</span>
+                        </li>
+                      ))}
+                    </ul>
+                    {currentWord.wordFamily && (
+                      <p className="text-[11px] text-slate-600 pt-1 border-t border-amber-200/70">
+                        <span className="font-bold text-amber-800">Họ từ: </span>
+                        {currentWord.wordFamily}
+                      </p>
+                    )}
+                  </div>
+                )}
+
                 <div className="p-4 bg-indigo-50/70 border border-indigo-100 rounded-2xl space-y-2">
-                  <span className="text-[10px] font-extrabold uppercase text-indigo-700 block">
-                    VÍ DỤ ĐỀ THI THẬT ETS
-                  </span>
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-[10px] font-extrabold uppercase text-indigo-700 block">
+                      VÍ DỤ ĐỀ THI THẬT ETS
+                    </span>
+                    <button
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        if (currentWord) speakText(currentWord.exampleSentence, 0.95);
+                      }}
+                      className="flex items-center gap-1 px-2 py-1 rounded-lg bg-white border border-indigo-200 text-indigo-700 text-[10px] font-bold hover:bg-indigo-100"
+                      title="Nghe câu ví dụ"
+                    >
+                      <Volume2 className="w-3.5 h-3.5" />
+                      Nghe câu
+                    </button>
+                  </div>
                   <p className="text-xs sm:text-sm font-semibold text-slate-800 leading-relaxed">
                     "{currentWord?.exampleSentence}"
                   </p>

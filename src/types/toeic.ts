@@ -79,7 +79,15 @@ export type VocabTopic =
   | 'Du lịch & Dịch vụ' 
   | 'Hợp đồng & Đàm phán'
   | 'Tiếp thị & Bán hàng'
+  | 'Mua sắm & Khách hàng'
+  | 'Sản xuất & Công nghệ'
+  | 'Nhà hàng & Sự kiện'
+  | 'Miêu tả tranh (Part 1)'
+  | 'Từ nối & Giới từ (Part 5)'
   | 'Từ Vựng Tự Lưu';
+
+/** basic ≈ 450+, intermediate ≈ 600+, advanced ≈ 750+ TOEIC. */
+export type VocabLevel = 'basic' | 'intermediate' | 'advanced';
 
 export interface VocabItem {
   id: string;
@@ -90,9 +98,14 @@ export interface VocabItem {
   exampleSentence: string;
   exampleTranslation: string;
   toeicCollocation: string;
-  frequency: 'Top 500 Cực Phổ Biến' | 'Từ Khóa Ghi Điểm 650+' | 'Paraphrase Hay Gặp';
+  frequency: 'Top 500 Cực Phổ Biến' | 'Từ Khóa Ghi Điểm 650+' | 'Paraphrase Hay Gặp' | 'Nâng Cao 750+';
   topic: VocabTopic;
   synonyms?: string[];
+  level?: VocabLevel;
+  /** Grammar patterns the word is used in, e.g. "apply for + vị trí". */
+  grammar?: string[];
+  /** Related forms, e.g. "apply (v) → application (n) → applicant (n)". */
+  wordFamily?: string;
   isCustom?: boolean;
   createdAt?: number;
 }
