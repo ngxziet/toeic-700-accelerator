@@ -1,4 +1,5 @@
 import { Question, ExamTest } from '../types/toeic';
+import { EXTRA_QUESTIONS } from './questions/extraQuestions';
 
 // Part 3/4: several questions share one recording, so each question carries the full script
 // (otherwise the player would read out a placeholder instead of the conversation).
@@ -8,7 +9,7 @@ const PART3_CONV_IT_OUTAGE =
 const PART4_TALK_FLIGHT_DELAY =
   'Good afternoon, passengers traveling on SkyAir Flight 408 with nonstop service to Denver. Due to an unscheduled maintenance check on our aircraft\'s hydraulic cooling system, our departure will be delayed by approximately forty-five minutes. Ground crews are currently completing the final safety verification. In the meantime, boarding for Flight 408 has been relocated to Gate B22. Complimentary refreshments are available at the service desk adjacent to the gate. We sincerely apologize for any inconvenience caused to your travel schedule.';
 
-export const PRACTICE_QUESTIONS: Question[] = [
+const BASE_QUESTIONS: Question[] = [
   // ==========================================
   // --- PART 1: PHOTOGRAPHS (TRANH MIÊU TẢ) ---
   // ==========================================
@@ -803,6 +804,33 @@ Important Note: Please bring photo identification to the front lobby desk upon a
   }
 ];
 
+const PART_ORDER: Question['part'][] = ['part1', 'part2', 'part3', 'part4', 'part5', 'part6', 'part7'];
+
+/**
+ * Some reading questions were written as "(Reference passage from #131 above)" instead of
+ * repeating the passage, so the reading pane showed only that line. Resolve those to the
+ * full passage (and title) of the referenced question number.
+ */
+function resolvePassageReferences(questions: Question[]): Question[] {
+  const byNumber = new Map(questions.map(q => [q.questionNumber, q]));
+  return questions.map(q => {
+    if (!q.passage?.startsWith('(Reference')) return q;
+    const num = Number(q.passage.match(/#(\d+)/)?.[1]);
+    const source = byNumber.get(num);
+    if (!source?.passage || source.passage.startsWith('(Reference')) return q;
+    return { ...q, passage: source.passage, passageTitle: source.passageTitle, passageType: source.passageType ?? q.passageType };
+  });
+}
+
+export const PRACTICE_QUESTIONS: Question[] = resolvePassageReferences([...BASE_QUESTIONS, ...EXTRA_QUESTIONS])
+  .sort((a, b) => PART_ORDER.indexOf(a.part) - PART_ORDER.indexOf(b.part) || a.questionNumber - b.questionNumber);
+
+const LISTENING_PARTS: Question['part'][] = ['part1', 'part2', 'part3', 'part4'];
+
+/** Real-test pace: 45 min per 100 listening questions, 75 min per 100 reading questions. */
+const examMinutes = (qs: Question[]) =>
+  Math.max(5, Math.ceil(qs.reduce((sum, q) => sum + (LISTENING_PARTS.includes(q.part) ? 0.45 : 0.75), 0)));
+
 export const MOCK_TESTS: ExamTest[] = [
   {
     id: 'test-full-diagnostic-ets',
@@ -810,7 +838,7 @@ export const MOCK_TESTS: ExamTest[] = [
     description: 'Đề thi chuẩn hóa mô phỏng đầy đủ cả 7 Part (Part 1 đến Part 7). Chấm điểm chuẩn ETS (10-990), có bảng tính thời gian, phiếu tô trắc nghiệm và lời giải chi tiết.',
     source: 'ETS 2024 & Study4 Standard Simulation',
     totalQuestions: PRACTICE_QUESTIONS.length,
-    durationMinutes: 45,
+    durationMinutes: examMinutes(PRACTICE_QUESTIONS),
     partsIncluded: ['part1', 'part2', 'part3', 'part4', 'part5', 'part6', 'part7'],
     questions: PRACTICE_QUESTIONS
   },
@@ -820,7 +848,7 @@ export const MOCK_TESTS: ExamTest[] = [
     description: 'Tập trung luyện tai nghe bắt bẫy "Being + V3", bẫy từ đồng âm, đáp án gián tiếp và kỹ thuật đọc trước 3 câu hỏi.',
     source: 'Hacker TOEIC Listening Booster',
     totalQuestions: PRACTICE_QUESTIONS.filter(q => ['part1', 'part2', 'part3', 'part4'].includes(q.part)).length,
-    durationMinutes: 20,
+    durationMinutes: examMinutes(PRACTICE_QUESTIONS.filter(q => LISTENING_PARTS.includes(q.part))),
     partsIncluded: ['part1', 'part2', 'part3', 'part4'],
     questions: PRACTICE_QUESTIONS.filter(q => ['part1', 'part2', 'part3', 'part4'].includes(q.part))
   },
@@ -830,7 +858,7 @@ export const MOCK_TESTS: ExamTest[] = [
     description: 'Rèn luyện phản xạ ngữ pháp 5 giây, điền từ đoạn văn Part 6 và kỹ thuật bắt cầu Cross-reference Part 7.',
     source: 'Study4 High-Frequency Reading',
     totalQuestions: PRACTICE_QUESTIONS.filter(q => ['part5', 'part6', 'part7'].includes(q.part)).length,
-    durationMinutes: 25,
+    durationMinutes: examMinutes(PRACTICE_QUESTIONS.filter(q => ['part5', 'part6', 'part7'].includes(q.part))),
     partsIncluded: ['part5', 'part6', 'part7'],
     questions: PRACTICE_QUESTIONS.filter(q => ['part5', 'part6', 'part7'].includes(q.part))
   }

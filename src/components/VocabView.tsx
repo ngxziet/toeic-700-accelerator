@@ -45,6 +45,10 @@ interface VocabViewProps {
   onDeleteCustomVocab: (vocabId: string) => void;
   onSetSRSStatus: (vocabId: string, status: 'learning' | 'review' | 'mastered') => void;
   onImportBackup: (jsonStr: string) => void;
+  /** When set, only these words are shown (e.g. one roadmap day), with the filters hidden. */
+  focusIds?: string[];
+  focusLabel?: string;
+  onClearFocus?: () => void;
 }
 
 export const VocabView: React.FC<VocabViewProps> = ({
@@ -55,6 +59,9 @@ export const VocabView: React.FC<VocabViewProps> = ({
   onDeleteCustomVocab,
   onSetSRSStatus,
   onImportBackup,
+  focusIds,
+  focusLabel,
+  onClearFocus,
 }) => {
   // Main view state
   const [activeTab, setActiveTab] = useState<'all' | 'bookmarked' | 'custom' | 'review' | 'mastered'>('all');
@@ -88,8 +95,23 @@ export const VocabView: React.FC<VocabViewProps> = ({
     return [...custom, ...HIGH_FREQUENCY_VOCAB];
   }, [userProgress.customVocabList]);
 
+  const isFocused = !!focusIds && focusIds.length > 0;
+  const focusList = useMemo(() => {
+    if (!focusIds) return [];
+    const byId = new Map(allVocabList.map(v => [v.id, v]));
+    return focusIds.map(id => byId.get(id)).filter((v): v is VocabItem => !!v);
+  }, [focusIds, allVocabList]);
+  const focusMastered = focusList.filter(v => userProgress.masteredVocabIds?.includes(v.id)).length;
+
+  // Start a focused set from its first card.
+  useEffect(() => {
+    setCurrentIndex(0);
+    setIsFlipped(false);
+  }, [focusIds]);
+
   // Filter list based on active tab, topic and search
   const filteredVocab = useMemo(() => {
+    if (isFocused) return focusList;
     return allVocabList.filter((item) => {
       // Tab filter
       if (activeTab === 'bookmarked') {
@@ -125,7 +147,7 @@ export const VocabView: React.FC<VocabViewProps> = ({
 
       return true;
     });
-  }, [allVocabList, activeTab, selectedTopic, selectedLevel, searchTerm, userProgress]);
+  }, [allVocabList, activeTab, selectedTopic, selectedLevel, searchTerm, userProgress, isFocused, focusList]);
 
   // Keep the index valid when the list shrinks (e.g. marking a word mastered inside the
   // "Cần Ôn" tab removes it) — otherwise the counter showed things like "Thẻ 5 / 4".
@@ -356,6 +378,24 @@ export const VocabView: React.FC<VocabViewProps> = ({
         </div>
       </div>
 
+      {isFocused && (
+        <div className="max-w-xl mx-auto w-full p-3.5 rounded-2xl bg-indigo-50 border border-indigo-200 flex items-center justify-between gap-3">
+          <div className="min-w-0">
+            <p className="text-sm font-extrabold text-indigo-900">Đang học {focusList.length} từ · {focusLabel}</p>
+            <p className="text-[11px] text-indigo-700 font-semibold">
+              Đã thuộc {focusMastered}/{focusList.length} — lật thẻ, rồi bấm “Đã Thành Thục” khi nhớ được từ.
+            </p>
+          </div>
+          <button
+            onClick={onClearFocus}
+            className="shrink-0 px-3 py-2 text-xs font-bold rounded-xl bg-white border border-indigo-200 text-indigo-700 hover:bg-indigo-100"
+          >
+            Toàn bộ kho từ
+          </button>
+        </div>
+      )}
+
+      {!isFocused && (<>
       {/* Navigation Filter Tabs */}
       <div className="flex flex-wrap items-center justify-between gap-4 bg-white p-3 rounded-2xl border border-slate-200 shadow-sm">
         <div className="flex items-center gap-1 overflow-x-auto pb-1 sm:pb-0 scrollbar-none">
@@ -460,6 +500,8 @@ export const VocabView: React.FC<VocabViewProps> = ({
           );
         })}
       </div>
+
+      </>)}
 
       {speechError && (
         <div role="alert" className="max-w-xl mx-auto p-3 rounded-2xl bg-rose-50 border border-rose-200 text-rose-800 text-xs font-semibold">

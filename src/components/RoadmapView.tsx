@@ -31,6 +31,7 @@ interface RoadmapViewProps {
   onMarkDayDone: (day: number) => void;
   onStartDrill: (questionIds: string[]) => void;
   onViewTrick: (trickId: string) => void;
+  onStudyWords: (ids: string[], label: string) => void;
   onOpenTimer: () => void;
 }
 
@@ -41,6 +42,7 @@ export const RoadmapView: React.FC<RoadmapViewProps> = ({
   onMarkDayDone,
   onStartDrill,
   onViewTrick,
+  onStudyWords,
   onOpenTimer,
 }) => {
   const [selectedPhase, setSelectedPhase] = useState<number | 'all'>('all');
@@ -321,9 +323,17 @@ export const RoadmapView: React.FC<RoadmapViewProps> = ({
                   <Layers className="w-4 h-4 text-indigo-600" />
                   Từ vựng Ngày {activeDay.day}
                 </h3>
-                <span className="text-[11px] font-semibold text-emerald-700">
-                  Đã thuộc {masteredCount}/{dayWords.length}
-                </span>
+                <div className="flex items-center gap-2">
+                  <span className="text-[11px] font-semibold text-emerald-700">
+                    Đã thuộc {masteredCount}/{dayWords.length}
+                  </span>
+                  <button
+                    onClick={() => onStudyWords(activeDay.vocabIds, `Ngày ${activeDay.day}`)}
+                    className="px-2.5 py-1 text-[11px] font-bold rounded-lg bg-amber-100 text-amber-800 hover:bg-amber-200"
+                  >
+                    Học bằng thẻ →
+                  </button>
+                </div>
               </div>
               <ul className="divide-y divide-slate-100 rounded-2xl border border-slate-200 overflow-hidden">
                 {visibleWords.map(w => {

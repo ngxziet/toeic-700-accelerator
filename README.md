@@ -15,10 +15,11 @@ Web ứng dụng học và luyện thi TOEIC cấp tốc nhắm thẳng mục ti
 
 ## 🚀 Tính Năng Hoàn Chỉnh
 
+1. **Học Mỗi Ngày Chỉ 3 Bước Ngay Trên Trang Chủ**: Đọc mẹo → Làm bộ câu của ngày (chấm ngay, có lời giải) → Học 9–10 từ của ngày bằng thẻ; có tiến độ từng bước và nút "Xong Ngày N".
 1. **Lộ Trình 40 Ngày (Bắt đầu từ Day 1)**:
    - Day 1: Part 5 Mẹo 5 giây nhìn 4 đáp án phân biệt từ loại & 15 collocations tuyển dụng.
    - Quản lý tiến độ chính xác, hỗ trợ nút "Đặt Lại Tiến Độ" bất cứ lúc nào.
-2. **Phòng Thi ETS & Luyện Đầy Đủ 7 Part (Part 1 -> Part 7)**:
+2. **Phòng Thi ETS & Luyện Đầy Đủ 7 Part (Part 1 -> Part 7) — 74 câu hỏi**:
    - Đầy đủ bài nghe, tranh ảnh, đoạn văn, câu hỏi đôi/ba.
    - Chấm điểm scaled ETS 10 - 990.
 3. **Kho 374 Từ Vựng TOEIC (Cơ bản → Nâng cao) & Lưu Trữ Mọi Lúc Mọi Nơi**:

@@ -63,6 +63,8 @@ export default function Home() {
   const [selectedDayNumber, setSelectedDayNumber] = useState<number>(1);
   const [selectedTrickId, setSelectedTrickId] = useState<string | undefined>(undefined);
   const [drillQuestionIds, setDrillQuestionIds] = useState<string[] | undefined>(undefined);
+  // Flashcards limited to one day's words (opened from the dashboard / roadmap).
+  const [vocabFocus, setVocabFocus] = useState<{ ids: string[]; label: string } | null>(null);
   const [isTimerOpen, setIsTimerOpen] = useState<boolean>(false);
   // Mount the timer only after it is first opened, then keep it mounted so a
   // running focus session survives closing the modal.
@@ -188,6 +190,11 @@ export default function Home() {
     setCurrentTab('practice');
   };
 
+  const handleStudyWords = (ids: string[], label: string) => {
+    setVocabFocus({ ids, label });
+    setCurrentTab('vocab');
+  };
+
   const handleViewTrick = (trickId: string) => {
     setSelectedTrickId(trickId);
     setCurrentTab('tricks');
@@ -201,6 +208,9 @@ export default function Home() {
         setCurrentTab={(tab) => {
           if (tab === 'practice') {
             setDrillQuestionIds(undefined);
+          }
+          if (tab === 'vocab') {
+            setVocabFocus(null);
           }
           setCurrentTab(tab);
         }}
@@ -221,6 +231,10 @@ export default function Home() {
               setCurrentTab('roadmap');
             }}
             onOpenTimer={openTimer}
+            onStartDrill={handleStartDrill}
+            onViewTrick={handleViewTrick}
+            onStudyWords={handleStudyWords}
+            onMarkDayDone={handleMarkDayDone}
             onResetProgress={handleResetProgress}
             onSetGoal={handleSetGoal}
             onSetExamDate={handleSetExamDate}
@@ -235,6 +249,7 @@ export default function Home() {
             onMarkDayDone={handleMarkDayDone}
             onStartDrill={handleStartDrill}
             onViewTrick={handleViewTrick}
+            onStudyWords={handleStudyWords}
             onOpenTimer={openTimer}
           />
         )}
@@ -272,6 +287,9 @@ export default function Home() {
             onDeleteCustomVocab={handleDeleteCustomVocab}
             onSetSRSStatus={handleSetSRSStatus}
             onImportBackup={handleImportBackup}
+            focusIds={vocabFocus?.ids}
+            focusLabel={vocabFocus?.label}
+            onClearFocus={() => setVocabFocus(null)}
           />
         )}
       </main>

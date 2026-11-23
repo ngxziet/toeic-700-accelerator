@@ -28,6 +28,10 @@ interface DashboardProps {
   onNavigate: (tab: string) => void;
   onSelectDay: (day: number) => void;
   onOpenTimer: () => void;
+  onStartDrill: (questionIds: string[]) => void;
+  onViewTrick: (trickId: string) => void;
+  onStudyWords: (ids: string[], label: string) => void;
+  onMarkDayDone: (day: number) => void;
   onResetProgress?: () => void;
   onSetGoal: (minutes: number) => void;
   onSetExamDate: (dateKey: string) => void;
@@ -38,6 +42,10 @@ export const Dashboard: React.FC<DashboardProps> = ({
   onNavigate,
   onSelectDay,
   onOpenTimer,
+  onStartDrill,
+  onViewTrick,
+  onStudyWords,
+  onMarkDayDone,
   onResetProgress,
   onSetGoal,
   onSetExamDate,
@@ -46,6 +54,10 @@ export const Dashboard: React.FC<DashboardProps> = ({
   const completedCount = userProgress.completedDays?.length || 0;
   const currentDayNumber = nextLessonDay(userProgress.completedDays);
   const todayLesson = ROADMAP_DAYS.find(d => d.day === currentDayNumber) || ROADMAP_DAYS[0];
+  const drillDone = todayLesson.drillQuestionIds.filter(id => userProgress.testedQuestions?.[id]).length;
+  const wordsDone = todayLesson.vocabIds.filter(id => userProgress.masteredVocabIds?.includes(id)).length;
+  const allStepsDone =
+    drillDone >= todayLesson.practiceQuestionCount && wordsDone >= todayLesson.vocabCount;
 
   const latestScore = userProgress.testScores && userProgress.testScores.length > 0
     ? userProgress.testScores[0]
@@ -65,7 +77,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
         <div className="absolute bottom-0 left-1/3 -mb-12 w-60 h-60 rounded-full bg-sky-500/10 blur-2xl pointer-events-none" />
 
         <div className="relative z-10 max-w-3xl">
-          <div className="inline-flex items-center gap-1.5 sm:gap-2 px-3 py-1 rounded-full bg-indigo-500/20 border border-indigo-400/30 text-indigo-200 text-[11px] sm:text-xs font-semibold mb-3 sm:mb-4 backdrop-blur-sm">
+          <div className="hidden sm:inline-flex items-center gap-1.5 sm:gap-2 px-3 py-1 rounded-full bg-indigo-500/20 border border-indigo-400/30 text-indigo-200 text-[11px] sm:text-xs font-semibold mb-3 sm:mb-4 backdrop-blur-sm">
             <Sparkles className="w-3.5 h-3.5 text-indigo-300" />
             <span>Phương pháp Pareto 80/20: Học đúng các dạng câu ra nhiều nhất</span>
           </div>
@@ -74,22 +86,11 @@ export const Dashboard: React.FC<DashboardProps> = ({
             Bứt Phá Điểm Số <span className="bg-gradient-to-r from-sky-400 via-indigo-300 to-amber-300 bg-clip-text text-transparent">TOEIC 600 - 700+</span> Trong 40 Ngày
           </h1>
 
-          <p className="text-slate-300 text-xs sm:text-base leading-relaxed mb-5 sm:mb-6">
+          <p className="hidden sm:block text-slate-300 text-xs sm:text-base leading-relaxed mb-5 sm:mb-6">
             Thiết kế riêng cho người đã có nền tảng: Bỏ qua lý thuyết vỡ lòng, đi thẳng vào các câu hỏi tần suất cao nhất, mẹo giải bẫy thực chiến tỉ lệ trúng &gt;90% chuẩn format ETS &amp; Study4.
           </p>
 
-          <div className="flex flex-wrap items-center gap-2.5 sm:gap-3">
-            <button
-              onClick={() => {
-                onSelectDay(todayLesson.day);
-                onNavigate('roadmap');
-              }}
-              className="w-full sm:w-auto flex items-center justify-center gap-2 px-5 py-3 bg-indigo-500 hover:bg-indigo-600 active:scale-[0.98] text-white font-bold text-xs sm:text-sm rounded-xl shadow-lg shadow-indigo-500/30 transition-all"
-            >
-              <span>Vào Học Ngày {todayLesson.day} ({todayLesson.durationMinutes}p)</span>
-              <ArrowRight className="w-4 h-4" />
-            </button>
-
+          <div className="flex flex-wrap items-center gap-2.5 sm:gap-3 mt-3 sm:mt-0">
             <button
               onClick={onOpenTimer}
               className="w-full sm:w-auto flex items-center justify-center gap-2 px-4 py-3 bg-white/10 hover:bg-white/20 active:bg-white/30 text-white font-semibold text-xs sm:text-sm rounded-xl border border-white/20 transition-all"
@@ -98,6 +99,105 @@ export const Dashboard: React.FC<DashboardProps> = ({
               <span>Bật Phòng Tập Trung 1-1.5h</span>
             </button>
           </div>
+        </div>
+      </div>
+
+      {/* Today's plan: the one place a learner needs — three steps, each one click away */}
+      <div id="today-plan" className="bg-white rounded-3xl border-2 border-indigo-200 shadow-sm p-4 sm:p-6 space-y-4">
+        <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-2">
+          <div className="min-w-0">
+            <div className="flex items-center gap-2 mb-1 flex-wrap">
+              <span className="px-2.5 py-0.5 text-[10px] sm:text-xs font-bold bg-indigo-600 text-white rounded-md">
+                HÔM NAY · NGÀY {todayLesson.day}/40
+              </span>
+              <span className="text-[11px] sm:text-xs font-medium text-slate-500">khoảng {todayLesson.durationMinutes} phút</span>
+            </div>
+            <h2 className="text-base sm:text-xl font-bold text-slate-900 leading-snug">{todayLesson.title}</h2>
+          </div>
+          <button
+            onClick={() => onSelectDay(todayLesson.day)}
+            className="self-start shrink-0 text-xs font-bold text-indigo-600 hover:text-indigo-800 hover:underline"
+          >
+            Chi tiết ngày →
+          </button>
+        </div>
+
+        <ol className="grid grid-cols-1 md:grid-cols-3 gap-2.5 sm:gap-3">
+          {[
+            {
+              n: 1,
+              title: 'Đọc mẹo',
+              detail: todayLesson.keyTrickTitle,
+              progress: 'khoảng 5 phút',
+              done: false,
+              onClick: () => onViewTrick(todayLesson.keyTrickId),
+              color: 'indigo',
+            },
+            {
+              n: 2,
+              title: `Làm ${todayLesson.practiceQuestionCount} câu luyện`,
+              detail: 'Chọn đáp án là biết đúng sai và xem lời giải ngay.',
+              progress: `Đã làm ${drillDone}/${todayLesson.practiceQuestionCount} câu`,
+              done: drillDone >= todayLesson.practiceQuestionCount && todayLesson.practiceQuestionCount > 0,
+              onClick: () => onStartDrill(todayLesson.drillQuestionIds),
+              color: 'sky',
+            },
+            {
+              n: 3,
+              title: `Học ${todayLesson.vocabCount} từ vựng`,
+              detail: 'Thẻ có nghĩa, cấu trúc ngữ pháp, phát âm và câu ví dụ.',
+              progress: `Đã thuộc ${wordsDone}/${todayLesson.vocabCount} từ`,
+              done: wordsDone >= todayLesson.vocabCount && todayLesson.vocabCount > 0,
+              onClick: () => onStudyWords(todayLesson.vocabIds, `Ngày ${todayLesson.day}`),
+              color: 'amber',
+            },
+          ].map(step => (
+            <li key={step.n}>
+              <button
+                onClick={step.onClick}
+                className={`w-full h-full text-left p-3.5 sm:p-4 rounded-2xl border transition-all active:scale-[0.99] flex gap-3 ${
+                  step.done
+                    ? 'bg-emerald-50 border-emerald-200 hover:border-emerald-300'
+                    : 'bg-slate-50 border-slate-200 hover:border-indigo-300 hover:bg-indigo-50/50'
+                }`}
+              >
+                <span
+                  className={`w-7 h-7 rounded-full flex items-center justify-center text-xs font-black shrink-0 ${
+                    step.done ? 'bg-emerald-600 text-white' : 'bg-white border border-slate-300 text-slate-700'
+                  }`}
+                >
+                  {step.done ? <CheckCircle2 className="w-4 h-4" /> : step.n}
+                </span>
+                <span className="min-w-0 flex-1">
+                  <span className="flex items-center justify-between gap-2">
+                    <span className="font-extrabold text-sm text-slate-900">{step.title}</span>
+                    <ArrowRight className="w-4 h-4 text-slate-400 shrink-0" />
+                  </span>
+                  <span className="block text-[11px] text-slate-500 leading-snug mt-0.5 line-clamp-2">{step.detail}</span>
+                  <span className={`block text-[11px] font-bold mt-1.5 ${step.done ? 'text-emerald-700' : 'text-slate-600'}`}>
+                    {step.progress}
+                  </span>
+                </span>
+              </button>
+            </li>
+          ))}
+        </ol>
+
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pt-1">
+          <p className="text-[11px] text-slate-500">
+            Làm lần lượt 1 → 2 → 3, xong thì bấm “Xong Ngày {todayLesson.day}” để sang ngày tiếp theo.
+          </p>
+          <button
+            onClick={() => onMarkDayDone(todayLesson.day)}
+            className={`shrink-0 px-4 py-2.5 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 transition-all ${
+              allStepsDone
+                ? 'bg-emerald-600 hover:bg-emerald-700 text-white shadow-md'
+                : 'bg-white border border-slate-200 text-slate-700 hover:border-emerald-300 hover:text-emerald-700'
+            }`}
+          >
+            <CheckCircle2 className="w-4 h-4" />
+            Xong Ngày {todayLesson.day}
+          </button>
         </div>
       </div>
 
@@ -217,72 +317,6 @@ export const Dashboard: React.FC<DashboardProps> = ({
         onSetGoal={onSetGoal}
         onSetExamDate={onSetExamDate}
       />
-
-      {/* Today's Mission & Action Card */}
-      <div className="bg-white rounded-3xl border border-slate-200 shadow-sm p-5 sm:p-8">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4 pb-4 sm:pb-6 border-b border-slate-100">
-          <div>
-            <div className="flex items-center gap-2 mb-1">
-              <span className="px-2.5 py-0.5 text-[10px] sm:text-xs font-bold bg-indigo-100 text-indigo-700 rounded-md">
-                NHIỆM VỤ HÔM NAY • DAY {todayLesson.day}
-              </span>
-              <span className="text-[11px] sm:text-xs font-medium text-slate-500">
-                {todayLesson.durationMinutes} phút
-              </span>
-            </div>
-            <h2 className="text-base sm:text-xl font-bold text-slate-900">{todayLesson.title}</h2>
-          </div>
-
-          <button
-            onClick={() => {
-              onSelectDay(todayLesson.day);
-              onNavigate('roadmap');
-            }}
-            className="w-full sm:w-auto flex items-center justify-center gap-2 px-5 py-2.5 bg-indigo-600 hover:bg-indigo-700 active:scale-[0.98] text-white text-xs font-bold rounded-xl shadow-md transition-all shrink-0"
-          >
-            <span>Bắt Đầu Buổi Học</span>
-            <ArrowRight className="w-4 h-4" />
-          </button>
-        </div>
-
-        {/* 3 Step Actions for Today */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-3 sm:gap-4 pt-4 sm:pt-6">
-          <div className="p-3.5 sm:p-4 rounded-2xl bg-slate-50 border border-slate-200/80">
-            <div className="flex items-center gap-2 text-indigo-700 font-bold text-xs mb-1.5">
-              <span className="w-5 h-5 rounded-full bg-indigo-100 flex items-center justify-center text-[11px]">1</span>
-              <span>MẸO THỰC CHIẾN</span>
-            </div>
-            <p className="font-semibold text-xs text-slate-800 mb-1">{todayLesson.keyTrickTitle}</p>
-            <p className="text-[11px] text-slate-500">{todayLesson.focusSummary}</p>
-          </div>
-
-          <div className="p-3.5 sm:p-4 rounded-2xl bg-slate-50 border border-slate-200/80">
-            <div className="flex items-center gap-2 text-sky-700 font-bold text-xs mb-1.5">
-              <span className="w-5 h-5 rounded-full bg-sky-100 flex items-center justify-center text-[11px]">2</span>
-              <span>BỘ CÂU HỎI TRỌNG TÂM</span>
-            </div>
-            <p className="font-semibold text-xs text-slate-800 mb-1">
-              {todayLesson.practiceQuestionCount} câu hỏi chuẩn ETS
-            </p>
-            <p className="text-[11px] text-slate-500">
-              Tập trung các bẫy điểm 650-700 hay lừa nhất.
-            </p>
-          </div>
-
-          <div className="p-3.5 sm:p-4 rounded-2xl bg-slate-50 border border-slate-200/80">
-            <div className="flex items-center gap-2 text-amber-700 font-bold text-xs mb-1.5">
-              <span className="w-5 h-5 rounded-full bg-amber-100 flex items-center justify-center text-[11px]">3</span>
-              <span>TỪ VỰNG &amp; COLLOCATION</span>
-            </div>
-            <p className="font-semibold text-xs text-slate-800 mb-1">
-              {todayLesson.vocabCount} cụm từ điểm nóng
-            </p>
-            <p className="text-[11px] text-slate-500">
-              Có audio phát âm và ngữ cảnh đề thi thật.
-            </p>
-          </div>
-        </div>
-      </div>
 
       {/* 4 Phases Overview */}
       <div className="space-y-3 sm:space-y-4">

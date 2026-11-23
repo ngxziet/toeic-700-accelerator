@@ -67,7 +67,7 @@ export default function PrivacyPage() {
         <section className="space-y-2">
           <h2 className="text-lg font-bold text-slate-900">4. Quyền của bạn</h2>
           <ul className="list-disc pl-5 space-y-1">
-            <li>Xuất toàn bộ dữ liệu: mục Flashcard → Sao lưu → Tải file sao lưu (.json).</li>
+            <li>Xuất toàn bộ dữ liệu: mục Từ Vựng → Sao Lưu / Đồng Bộ → Tải file sao lưu (.json).</li>
             <li>
               Xóa tài khoản và toàn bộ dữ liệu trên máy chủ bất cứ lúc nào: bấm ảnh đại diện → <strong>Xóa tài khoản</strong>.
               Việc xóa là vĩnh viễn.

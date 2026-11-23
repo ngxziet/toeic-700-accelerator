@@ -65,7 +65,7 @@ export const Navbar: React.FC<NavbarProps> = ({
     { id: 'tricks', label: 'Mẹo Bẫy', icon: Lightbulb },
     { id: 'practice', label: 'Phòng Thi', icon: FileText },
     { id: 'notebook', label: 'Sổ Câu Sai', icon: AlertCircle, badge: wrongCount > 0 ? wrongCount : undefined },
-    { id: 'vocab', label: 'Flashcard', icon: Layers },
+    { id: 'vocab', label: 'Từ Vựng', icon: Layers },
   ];
 
   return (
@@ -105,14 +105,14 @@ export const Navbar: React.FC<NavbarProps> = ({
                   aria-current={isActive ? 'page' : undefined}
                   title={item.label}
                   aria-label={item.label}
-                  className={`relative flex items-center gap-1.5 px-2.5 xl:px-3 py-2 text-xs whitespace-nowrap font-semibold rounded-lg transition-all ${
+                  className={`relative flex items-center gap-1.5 px-2 xl:px-3 py-2 text-xs whitespace-nowrap font-semibold rounded-lg transition-all ${
                     isActive
                       ? 'bg-indigo-50 text-indigo-700 border border-indigo-200 shadow-sm'
                       : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100'
                   }`}
                 >
-                  <Icon className={`w-4 h-4 ${isActive ? 'text-indigo-600' : 'text-slate-400'}`} />
-                  <span className={isActive ? "" : "hidden xl:inline"}>{item.label}</span>
+                  <Icon className={`hidden xl:block w-4 h-4 ${isActive ? 'text-indigo-600' : 'text-slate-400'}`} />
+                  <span>{item.label}</span>
                   {item.badge !== undefined && (
                     <span className="ml-1 px-1.5 py-0.5 text-[10px] font-bold bg-rose-500 text-white rounded-full">
                       {item.badge}

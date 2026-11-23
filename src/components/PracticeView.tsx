@@ -121,7 +121,9 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
   const [selectedPartFilter, setSelectedPartFilter] = useState<ToeicPart | 'all'>(initialPart);
   const [selectedScoreFilter, setSelectedScoreFilter] = useState<number | 'all'>('all');
   const [selectedTrapFilter, setSelectedTrapFilter] = useState<string>('all');
-  const [isExamMode, setIsExamMode] = useState<boolean>(true);
+  // Drills opened from another screen (today's plan, wrong-answer notebook, tricks) are for
+  // learning, so they give instant feedback; the exam lobby keeps timed exam mode.
+  const [isExamMode, setIsExamMode] = useState<boolean>(!(filterQuestionIds && filterQuestionIds.length > 0));
   const [currentIndex, setCurrentIndex] = useState<number>(0);
 
   // Mobile specific: Switch between reading passage and question
@@ -335,6 +337,14 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
       timeSpentSeconds: timeSpent
     });
   };
+
+  // Questions for a "Săn Bẫy" card: matched on trap label or tags. Shared by the card's
+  // count badge and its start button so the two can never disagree.
+  const trapQuestions = (trap: string) =>
+    PRACTICE_QUESTIONS.filter(q =>
+      q.trapType?.toLowerCase().includes(trap.toLowerCase()) ||
+      q.tags.some(t => t.toLowerCase().includes(trap.toLowerCase()))
+    );
 
   // Launch a Part drill directly
   const startPartDrill = (part: ToeicPart, mode: 'exam' | 'instant') => {
@@ -589,20 +599,17 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
 
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4">
                 {[
-                  { trap: 'Being + V3', label: 'Bẫy Being + V3 (Part 1)', count: 2, icon: '🖼️', part: 'part1' },
-                  { trap: 'Indirect', label: 'Bẫy Câu Trả Lời Gián Tiếp (Part 2)', count: 3, icon: '🎧', part: 'part2' },
-                  { trap: 'Paraphrase', label: 'Bẫy Paraphrase Từ Đồng Nghĩa (Part 3 & 4)', count: 3, icon: '🔄', part: 'part3' },
-                  { trap: 'Từ Loại', label: 'Bẫy Vị Trí Từ Loại N/Adj/Adv (Part 5)', count: 4, icon: '⏱️', part: 'part5' },
-                  { trap: 'Liên từ', label: 'Bẫy Liên Từ vs Giới Từ Although/Despite (Part 5)', count: 2, icon: '⚖️', part: 'part5' },
-                  { trap: 'Cross-Reference', label: 'Bẫy Bắt Cầu Đoạn Đôi & Ba (Part 7)', count: 3, icon: '🔗', part: 'part7' },
+                  { trap: 'Being + V3', label: 'Bẫy Being + V3 (Part 1)', icon: '🖼️', part: 'part1' },
+                  { trap: 'Indirect', label: 'Bẫy Câu Trả Lời Gián Tiếp (Part 2)', icon: '🎧', part: 'part2' },
+                  { trap: 'Paraphrase', label: 'Bẫy Paraphrase Từ Đồng Nghĩa (Part 3 & 4)', icon: '🔄', part: 'part3' },
+                  { trap: 'Từ Loại', label: 'Bẫy Vị Trí Từ Loại N/Adj/Adv (Part 5)', icon: '⏱️', part: 'part5' },
+                  { trap: 'Liên từ', label: 'Bẫy Liên Từ vs Giới Từ Although/Despite (Part 5)', icon: '⚖️', part: 'part5' },
+                  { trap: 'Cross-Reference', label: 'Bẫy Bắt Cầu Đoạn Đôi & Ba (Part 7)', icon: '🔗', part: 'part7' },
                 ].map((item, idx) => (
                   <div
                     key={idx}
                     onClick={() => {
-                      const matched = PRACTICE_QUESTIONS.filter(q => 
-                        q.trapType?.toLowerCase().includes(item.trap.toLowerCase()) ||
-                        q.tags.some(t => t.toLowerCase().includes(item.trap.toLowerCase()))
-                      );
+                      const matched = trapQuestions(item.trap);
                       setActiveTest({
                         id: `trap-drill-${idx}`,
                         title: `Luyện Bẫy: ${item.label}`,
@@ -624,7 +631,7 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
                     <div className="flex items-center justify-between mb-2">
                       <span className="text-2xl">{item.icon}</span>
                       <span className="text-[10px] font-extrabold uppercase px-2 py-0.5 rounded bg-amber-100 text-amber-800">
-                        {item.count} Câu Mẫu
+                        {trapQuestions(item.trap).length || PRACTICE_QUESTIONS.filter(q => q.part === item.part).length} Câu Mẫu
                       </span>
                     </div>
                     <h4 className="font-extrabold text-xs sm:text-sm text-slate-900 group-hover:text-amber-900 mb-1">
