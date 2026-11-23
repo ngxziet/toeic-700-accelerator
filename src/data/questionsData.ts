@@ -1,5 +1,6 @@
 import { Question, ExamTest } from '../types/toeic';
 import { EXTRA_QUESTIONS } from './questions/extraQuestions';
+import { FORMAT_QUESTIONS } from './questions/formatQuestions';
 
 // Part 3/4: several questions share one recording, so each question carries the full script
 // (otherwise the player would read out a placeholder instead of the conversation).
@@ -822,8 +823,18 @@ function resolvePassageReferences(questions: Question[]): Question[] {
   });
 }
 
-export const PRACTICE_QUESTIONS: Question[] = resolvePassageReferences([...BASE_QUESTIONS, ...EXTRA_QUESTIONS])
-  .sort((a, b) => PART_ORDER.indexOf(a.part) - PART_ORDER.indexOf(b.part) || a.questionNumber - b.questionNumber);
+export const PRACTICE_QUESTIONS: Question[] = [
+  ...resolvePassageReferences([...BASE_QUESTIONS, ...EXTRA_QUESTIONS]),
+  // Added after resolving: "(Reference passage from #131)" must not point at these.
+  ...FORMAT_QUESTIONS,
+]
+  // Within a part the new questions come after the old ones, so sets that share a number never interleave.
+  .sort(
+    (a, b) =>
+      PART_ORDER.indexOf(a.part) - PART_ORDER.indexOf(b.part) ||
+      Number(a.id.startsWith('q-fmt')) - Number(b.id.startsWith('q-fmt')) ||
+      a.questionNumber - b.questionNumber
+  );
 
 const LISTENING_PARTS: Question['part'][] = ['part1', 'part2', 'part3', 'part4'];
 

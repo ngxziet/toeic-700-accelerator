@@ -19,6 +19,7 @@ Web ứng dụng học và luyện thi TOEIC cấp tốc nhắm thẳng mục ti
 1. **Lộ Trình 40 Ngày (Bắt đầu từ Day 1)**:
    - Bản đồ 40 ngày chia 4 giai đoạn (Nền tảng → Tăng tốc → Phá ngưỡng 700 → Về đích); mỗi ngày 3 bước giống trang chủ.
    - Bài luyện mỗi ngày 18–50 câu lấy từ Đề 4–10 rồi đến ngân hàng luyện; Đề 1–3 để dành cho 3 ngày thi (Ngày 25, 35, 39). Ngày có câu lặp ghi rõ "câu mới + câu ôn lại"; Ngày 38 làm lại chính các câu trong Sổ Câu Sai.
+   - Mỗi ngày theo chủ đề lấy đúng dạng câu của ngày đó (câu OR, câu đề nghị, câu biểu đồ, hội thoại 3 người, câu ý định, chèn câu Part 6/7, đoạn đôi, đoạn ba, chat…). Dạng câu của từng đề nằm trong `src/data/tests/drillIndex.ts`; sau khi sửa đề, chạy `npm run drill-index` để tạo lại.
    - Quản lý tiến độ chính xác, hỗ trợ nút "Đặt Lại Tiến Độ" bất cứ lúc nào.
 2. **Bộ Đề Full Test 200 Câu / 120 Phút** (đang có Đề 1 – Khởi động 450–550, kế hoạch 10 đề từ dễ đến khó): đúng thứ tự Part 1 → 7, đồng hồ đếm ngược tự nộp bài, Part 3/4 nghe liền mạch theo bộ 3 câu, Part 7 có đoạn đôi & đoạn ba, ảnh Part 1 có ghi nguồn. Mỗi đề tải riêng khi mở.
 2. **Phòng Thi ETS & Luyện Đầy Đủ 7 Part (Part 1 -> Part 7) — 74 câu hỏi luyện theo dạng**:
@@ -30,8 +31,9 @@ Web ứng dụng học và luyện thi TOEIC cấp tốc nhắm thẳng mục ti
    - Phím tắt flashcard: `Space` lật thẻ, `←` `→` chuyển thẻ, `P` nghe phát âm.
    - Thêm từ mới tự do, lưu offline vào trình duyệt.
    - Sao lưu & đồng bộ JSON giữa các máy.
-4. **Kho Mẹo Thực Chiến Tỉ Lệ >90%**:
-   - Mẹo bẫy Being + V3, Đáp án gián tiếp Part 2, Paraphrase, Liên từ vs Giới từ.
+4. **Kho 24 Mẹo Cho Cả 7 Part**:
+   - Mỗi ngày trong lộ trình có một mẹo đúng chủ đề, có ví dụ và nút luyện ngay các câu cùng dạng.
+   - Có đủ các dạng của đề thật: câu hỏi biểu đồ, câu ý định người nói, hội thoại 3 người (giọng thứ hai được đọc khác), 4 loại bài nói Part 4, chọn câu điền Part 6, câu đồng nghĩa và chèn câu [1]–[4] Part 7.
 
 5. **Theo Dõi Học Tập Mỗi Ngày**:
    - Mục tiêu phút học/ngày (30–120 phút), tự cộng thời gian từ Phòng Tập Trung.

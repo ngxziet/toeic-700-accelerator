@@ -43,7 +43,9 @@ export const TricksView: React.FC<TricksViewProps> = ({
     { id: 'part1', label: 'Part 1 (Tranh)' },
     { id: 'part2', label: 'Part 2 (Hỏi - Đáp)' },
     { id: 'part3', label: 'Part 3 (Hội thoại)' },
+    { id: 'part4', label: 'Part 4 (Bài nói)' },
     { id: 'part5', label: 'Part 5 (Ngữ pháp)' },
+    { id: 'part6', label: 'Part 6 (Điền đoạn)' },
     { id: 'part7', label: 'Part 7 (Đọc hiểu)' },
   ];
 
@@ -56,7 +58,7 @@ export const TricksView: React.FC<TricksViewProps> = ({
             <span className="px-2.5 py-0.5 text-xs font-bold bg-amber-100 text-amber-800 rounded-md">
               BÍ KÍP THỰC CHIẾN ETS
             </span>
-            <span className="text-xs text-slate-500 font-medium">Tỉ lệ thành công 90% - 98%</span>
+            <span className="text-xs text-slate-500 font-medium">{TOEIC_TRICKS.length} mẹo cho cả 7 Part</span>
           </div>
           <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900">
             Mẹo Làm Bài &amp; Nhận Diện Bẫy Đạt Chuẩn 700+

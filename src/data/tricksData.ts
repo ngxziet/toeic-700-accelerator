@@ -1,6 +1,7 @@
 import { ToeicTrick } from '../types/toeic';
+import { TYPE_TRICKS } from './tricks/typeTricks';
 
-export const TOEIC_TRICKS: ToeicTrick[] = [
+const BASE_TRICKS: ToeicTrick[] = [
   // --- PART 1 TRICKS ---
   {
     id: 'trick-p1-being',
@@ -312,3 +313,6 @@ export const TOEIC_TRICKS: ToeicTrick[] = [
     sampleQuestionIds: ['q-p7-02']
   }
 ];
+
+/** All tricks, grouped by part (the sort is stable, so each part keeps its authored order). */
+export const TOEIC_TRICKS: ToeicTrick[] = [...BASE_TRICKS, ...TYPE_TRICKS].sort((a, b) => a.part.localeCompare(b.part));

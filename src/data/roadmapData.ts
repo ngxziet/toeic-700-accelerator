@@ -3,6 +3,8 @@ import { HIGH_FREQUENCY_VOCAB } from './vocabData';
 import { PRACTICE_QUESTIONS } from './questionsData';
 import { TOEIC_TRICKS } from './tricksData';
 import { FULL_TESTS } from './tests/registry';
+import { DRILL_INDEX, rowKinds } from './tests/drillIndex';
+import { QuestionKind, questionKinds } from './questionKinds';
 
 const ROADMAP_BASE: DailyLesson[] = [
   // --- PHASE 1: HIGH FREQUENCY FOUNDATION (DAYS 1-10) ---
@@ -136,7 +138,7 @@ const ROADMAP_BASE: DailyLesson[] = [
     focusSummary: 'Xử lý các câu hỏi chia thì phức tạp: Hiện tại hoàn thành, Tương lai, và các cấu trúc bị động có/không có tân ngữ.',
     targetPart: ['part5'],
     keyTrickTitle: 'Mẹo 5 Giây Nhìn Đáp Án: Phân Biệt Ngữ Pháp vs Từ Vựng',
-    keyTrickId: 'trick-p5-pos-5s',
+    keyTrickId: 'trick-p5-verb-tense',
     practiceQuestionCount: 20,
     vocabCount: 15,
     missionList: [
@@ -176,7 +178,7 @@ const ROADMAP_BASE: DailyLesson[] = [
     focusSummary: 'Phản xạ với câu hỏi "A or B" (tuyệt đối không chọn Yes/No) và các câu hỏi bắt đầu bằng "Don\'t you / Isn\'t it".',
     targetPart: ['part2'],
     keyTrickTitle: 'Mẹo "Đáp Án Gián Tiếp / Không Biết" (Tỉ lệ trúng 95%)',
-    keyTrickId: 'trick-p2-indirect',
+    keyTrickId: 'trick-p2-choice-negative',
     practiceQuestionCount: 20,
     vocabCount: 15,
     missionList: [
@@ -239,7 +241,7 @@ const ROADMAP_BASE: DailyLesson[] = [
     focusSummary: 'Dứt điểm bẫy By vs Until. Nắm chắc cách dùng During (khoảng thời gian xác định) vs For (khoảng thời gian có số đếm).',
     targetPart: ['part5'],
     keyTrickTitle: 'Mẹo 5 Giây Nhìn Đáp Án: Phân Biệt Ngữ Pháp vs Từ Vựng',
-    keyTrickId: 'trick-p5-pos-5s',
+    keyTrickId: 'trick-p5-prepositions',
     practiceQuestionCount: 20,
     vocabCount: 15,
     missionList: [
@@ -279,7 +281,7 @@ const ROADMAP_BASE: DailyLesson[] = [
     focusSummary: 'Luyện tai nghe với giọng thông báo loa phát thanh: chuyến bay bị hoãn, đổi cổng ga tàu, bảo trì đường sá.',
     targetPart: ['part4'],
     keyTrickTitle: 'Chiến Thuật Vàng: Đọc Trước 3 Câu Hỏi Trước Khi Băng Chạy',
-    keyTrickId: 'trick-p3-preview',
+    keyTrickId: 'trick-p4-talk-types',
     practiceQuestionCount: 15,
     vocabCount: 15,
     missionList: [
@@ -299,7 +301,7 @@ const ROADMAP_BASE: DailyLesson[] = [
     focusSummary: 'Cách nhận biết mối quan hệ logic giữa 2 câu văn trong đoạn văn: Quan hệ đối lập, nguyên nhân - kết quả hay bổ sung thông tin.',
     targetPart: ['part6'],
     keyTrickTitle: 'Mẹo 5 Giây Nhìn Đáp Án: Phân Biệt Ngữ Pháp vs Từ Vựng',
-    keyTrickId: 'trick-p5-pos-5s',
+    keyTrickId: 'trick-p6-context',
     practiceQuestionCount: 16,
     vocabCount: 15,
     missionList: [
@@ -492,20 +494,20 @@ function extraDay(
 }
 
 const EXTRA_DAYS: DailyLesson[] = [
-  extraDay(16, 2, 'Listening', ['part3'], 'Part 3: Câu Hỏi Suy Luận & Ý Định Người Nói ("What does the man mean...")', 'Nhận diện câu hỏi suy luận: nghe ngữ điệu và câu thoại ngay trước/sau câu được trích để đoán ý định người nói.', 'trick-p3-paraphrase', ['Đọc lại mẹo bắt Paraphrase.', 'Luyện bộ câu Part 3, nghe tối đa 2 lần mỗi đoạn.', 'Học từ vựng của ngày và nghe câu ví dụ.', 'Ghi các câu sai vào Sổ Tay Lỗi.']),
-  extraDay(17, 2, 'Reading', ['part5'], 'Part 5: Đại Từ & Mệnh Đề Quan Hệ (who / which / whose / that)', 'Phân biệt đại từ nhân xưng – sở hữu – phản thân, và chọn đúng đại từ quan hệ theo danh từ đứng trước.', 'trick-p5-pos-5s', ['Ôn 4 vị trí vàng của từ loại.', 'Luyện bộ câu Part 5, bấm giờ 30 giây/câu.', 'Học từ vựng của ngày, chú ý phần "Họ từ".', 'Ghi các câu sai vào Sổ Tay Lỗi.']),
-  extraDay(18, 2, 'Listening', ['part4'], 'Part 4: Tin Nhắn Thoại (Voicemail) & Thông Báo Nội Bộ', 'Voicemail luôn theo khung: ai gọi → vì sao gọi → yêu cầu người nghe làm gì. Bắt 3 tín hiệu này là ăn trọn 3 câu.', 'trick-p3-preview', ['Đọc trước 3 câu hỏi trước khi nghe.', 'Luyện bộ câu Part 4.', 'Học từ vựng của ngày.', 'Nghe lại transcript, gạch chân từ khóa đã bỏ lỡ.']),
-  extraDay(19, 2, 'Reading', ['part6'], 'Part 6: Chọn Câu Điền Vào Đoạn Văn (Sentence Insertion)', 'Câu cần điền phải nối mạch với câu trước và câu sau: dò đại từ (this, they), từ nối và chủ đề đoạn.', 'trick-p5-conjunctions', ['Ôn cặp liên từ vs giới từ.', 'Luyện bộ câu Part 6.', 'Học từ vựng của ngày.', 'Ghi các câu sai vào Sổ Tay Lỗi.']),
+  extraDay(16, 2, 'Listening', ['part3'], 'Part 3: Câu Hỏi Suy Luận & Ý Định Người Nói ("What does the man mean...")', 'Nhận diện câu hỏi suy luận: nghe ngữ điệu và câu thoại ngay trước/sau câu được trích để đoán ý định người nói.', 'trick-p3-intent', ['Đọc mẹo câu hỏi ý định người nói.', 'Luyện bộ câu Part 3, nghe tối đa 2 lần mỗi đoạn.', 'Học từ vựng của ngày và nghe câu ví dụ.', 'Ghi các câu sai vào Sổ Tay Lỗi.']),
+  extraDay(17, 2, 'Reading', ['part5'], 'Part 5: Đại Từ & Mệnh Đề Quan Hệ (who / which / whose / that)', 'Phân biệt đại từ nhân xưng – sở hữu – phản thân, và chọn đúng đại từ quan hệ theo danh từ đứng trước.', 'trick-p5-pronoun-relative', ['Đọc mẹo đại từ & đại từ quan hệ.', 'Luyện bộ câu Part 5, bấm giờ 30 giây/câu.', 'Học từ vựng của ngày, chú ý phần "Họ từ".', 'Ghi các câu sai vào Sổ Tay Lỗi.']),
+  extraDay(18, 2, 'Listening', ['part4'], 'Part 4: Tin Nhắn Thoại (Voicemail) & Thông Báo Nội Bộ', 'Voicemail luôn theo khung: ai gọi → vì sao gọi → yêu cầu người nghe làm gì. Bắt 3 tín hiệu này là ăn trọn 3 câu.', 'trick-p4-talk-types', ['Đọc mẹo 4 loại bài nói, rồi đọc trước 3 câu hỏi trước khi nghe.', 'Luyện bộ câu Part 4.', 'Học từ vựng của ngày.', 'Nghe lại transcript, gạch chân từ khóa đã bỏ lỡ.']),
+  extraDay(19, 2, 'Reading', ['part6'], 'Part 6: Chọn Câu Điền Vào Đoạn Văn (Sentence Insertion)', 'Câu cần điền phải nối mạch với câu trước và câu sau: dò đại từ (this, they), từ nối và chủ đề đoạn.', 'trick-p6-sentence-insert', ['Đọc mẹo chọn câu điền vào đoạn.', 'Luyện bộ câu Part 6.', 'Học từ vựng của ngày.', 'Ghi các câu sai vào Sổ Tay Lỗi.']),
   extraDay(21, 2, 'Listening', ['part1', 'part2'], 'Mini Test Part 1 & 2 Ở Tốc Độ 1.2x', 'Tăng tốc độ nghe để thi thật thấy chậm hơn. Loại đáp án lặp từ / đồng âm trong 1 giây.', 'trick-p2-same-word-trap', ['Bật tốc độ 1.2x trong Audio Player.', 'Làm bộ câu Part 1 & 2, không xem lời trước khi chọn.', 'Học từ vựng của ngày.', 'Nghe lại câu sai ở tốc độ 0.8x.']),
-  extraDay(22, 2, 'Reading', ['part5'], 'Part 5: So Sánh Hơn/Nhất & Cặp Liên Từ (both/either/neither)', 'Nhận diện dấu hiệu than, the most, of all; ghép đúng cặp either…or, neither…nor, both…and, not only…but also.', 'trick-p5-pos-5s', ['Ôn cấu trúc trong nhóm "Từ nối & Giới từ (Part 5)".', 'Luyện bộ câu Part 5.', 'Học từ vựng của ngày.', 'Ghi các câu sai vào Sổ Tay Lỗi.']),
-  extraDay(23, 2, 'Listening', ['part2'], 'Part 2: Câu Đề Nghị & Yêu Cầu (Could you…? / Why don\'t we…?)', 'Câu đề nghị thường được đáp bằng đồng ý/từ chối khéo hoặc đưa ra phương án khác — không phải câu trả lời Yes/No máy móc.', 'trick-p2-indirect', ['Đọc lại mẹo đáp án gián tiếp.', 'Luyện bộ câu Part 2.', 'Học từ vựng của ngày.', 'Ghi các câu sai vào Sổ Tay Lỗi.']),
-  extraDay(24, 2, 'Reading', ['part7'], 'Part 7: Câu Hỏi NOT / TRUE & Suy Luận', 'Câu NOT/TRUE phải đối chiếu từng đáp án với bài — làm cuối cùng để tiết kiệm thời gian.', 'trick-p7-time-pacing', ['Ôn quy tắc phân bổ thời gian Part 7.', 'Luyện bộ câu Part 7.', 'Học từ vựng của ngày.', 'Ghi các câu sai vào Sổ Tay Lỗi.']),
-  extraDay(27, 3, 'Listening', ['part3'], 'Part 3: Hội Thoại 3 Người & Câu Hỏi Kèm Biểu Đồ', 'Hội thoại 3 người: ghi nhớ tên riêng. Câu hỏi biểu đồ: nhìn bảng trước, nghe thông tin KHÔNG có trong đáp án.', 'trick-p3-preview', ['Đọc trước câu hỏi và nhìn biểu đồ.', 'Luyện bộ câu Part 3.', 'Học từ vựng của ngày.', 'Ghi các câu sai vào Sổ Tay Lỗi.']),
-  extraDay(28, 3, 'Reading', ['part6'], 'Part 6: Chia Thì Động Từ Theo Ngữ Cảnh Cả Đoạn', 'Thì của chỗ trống phụ thuộc vào ngày tháng trong email/thông báo, không chỉ câu chứa chỗ trống.', 'trick-p5-conjunctions', ['Gạch chân mốc thời gian trong đoạn văn.', 'Luyện bộ câu Part 6.', 'Học từ vựng của ngày.', 'Ghi các câu sai vào Sổ Tay Lỗi.']),
+  extraDay(22, 2, 'Reading', ['part5'], 'Part 5: So Sánh Hơn/Nhất & Cặp Liên Từ (both/either/neither)', 'Nhận diện dấu hiệu than, the most, of all; ghép đúng cặp either…or, neither…nor, both…and, not only…but also.', 'trick-p5-comparison-paired', ['Đọc mẹo so sánh & cặp từ.', 'Luyện bộ câu Part 5.', 'Học từ vựng của ngày.', 'Ghi các câu sai vào Sổ Tay Lỗi.']),
+  extraDay(23, 2, 'Listening', ['part2'], 'Part 2: Câu Đề Nghị & Yêu Cầu (Could you…? / Why don\'t we…?)', 'Câu đề nghị thường được đáp bằng đồng ý/từ chối khéo hoặc đưa ra phương án khác — không phải câu trả lời Yes/No máy móc.', 'trick-p2-suggestion', ['Đọc mẹo câu đề nghị & yêu cầu.', 'Luyện bộ câu Part 2.', 'Học từ vựng của ngày.', 'Ghi các câu sai vào Sổ Tay Lỗi.']),
+  extraDay(24, 2, 'Reading', ['part7'], 'Part 7: Câu NOT/TRUE, Câu Đồng Nghĩa & Câu Chèn [1]–[4]', 'Câu NOT/TRUE đối chiếu từng đáp án và làm cuối; câu đồng nghĩa thay từng đáp án vào câu; câu chèn tìm từ móc nối.', 'trick-p7-question-types', ['Đọc mẹo 3 dạng câu đặc biệt của Part 7.', 'Luyện bộ câu Part 7.', 'Học từ vựng của ngày.', 'Ghi các câu sai vào Sổ Tay Lỗi.']),
+  extraDay(27, 3, 'Listening', ['part3'], 'Part 3: Hội Thoại 3 Người & Câu Hỏi Kèm Biểu Đồ', 'Hội thoại 3 người: ghi nhớ tên riêng. Câu hỏi biểu đồ: nhìn bảng trước, nghe thông tin KHÔNG có trong đáp án.', 'trick-p3-graphic', ['Đọc trước câu hỏi và nhìn biểu đồ.', 'Luyện bộ câu Part 3.', 'Học từ vựng của ngày.', 'Ghi các câu sai vào Sổ Tay Lỗi.']),
+  extraDay(28, 3, 'Reading', ['part6'], 'Part 6: Chia Thì Động Từ Theo Ngữ Cảnh Cả Đoạn', 'Thì của chỗ trống phụ thuộc vào ngày tháng trong email/thông báo, không chỉ câu chứa chỗ trống.', 'trick-p6-context', ['Gạch chân mốc thời gian trong đoạn văn.', 'Luyện bộ câu Part 6.', 'Học từ vựng của ngày.', 'Ghi các câu sai vào Sổ Tay Lỗi.']),
   extraDay(29, 3, 'Both', ['part2', 'part3', 'part5', 'part7'], 'Mini Test Hỗn Hợp Nghe + Đọc', 'Chuyển nhanh giữa kỹ năng nghe và đọc, giữ nhịp như phòng thi thật.', 'trick-p7-cross-reference', ['Làm bộ câu hỗn hợp bấm giờ.', 'Học từ vựng của ngày.', 'Xem lại Sổ Tay Lỗi và làm lại câu sai.'], 90),
-  extraDay(31, 3, 'Listening', ['part4'], 'Part 4: Quảng Cáo, Hướng Dẫn Tham Quan & Bản Tin', 'Quảng cáo: sản phẩm gì – ưu đãi gì – cách nhận ưu đãi. Hướng dẫn tham quan: địa điểm – lịch trình – lưu ý.', 'trick-p3-paraphrase', ['Đọc trước 3 câu hỏi.', 'Luyện bộ câu Part 4.', 'Học từ vựng của ngày.', 'Nghe lại transcript các câu sai.']),
+  extraDay(31, 3, 'Listening', ['part4'], 'Part 4: Quảng Cáo, Tham Quan, Bản Tin & Câu Hỏi Biểu Đồ', 'Quảng cáo: sản phẩm gì – ưu đãi gì – cách nhận ưu đãi. Tham quan: địa điểm – lịch trình – lưu ý. Câu biểu đồ: nhìn bảng trước khi nghe.', 'trick-p4-talk-types', ['Đọc mẹo 4 loại bài nói và mẹo câu biểu đồ.', 'Luyện bộ câu Part 4.', 'Học từ vựng của ngày.', 'Nghe lại transcript các câu sai.']),
   extraDay(32, 3, 'Reading', ['part5'], 'Part 5 Tốc Độ: 18 Giây Mỗi Câu', 'Câu từ loại làm trong 5 giây, dành thời gian cho câu từ vựng và ngữ pháp khó.', 'trick-p5-pos-5s', ['Bấm giờ 18 giây/câu.', 'Luyện bộ câu Part 5.', 'Học từ vựng của ngày.', 'Ghi các câu sai vào Sổ Tay Lỗi.']),
-  extraDay(33, 3, 'Reading', ['part7'], 'Part 7: Tin Nhắn Chat & Câu Hỏi Ý Định Người Viết', 'Câu "What does X mean when she writes…?" — đọc 2 tin nhắn trước và sau câu được trích.', 'trick-p7-time-pacing', ['Luyện bộ câu Part 7.', 'Học từ vựng của ngày.', 'Ghi các câu sai vào Sổ Tay Lỗi.']),
+  extraDay(33, 3, 'Reading', ['part7'], 'Part 7: Tin Nhắn Chat & Câu Hỏi Ý Định Người Viết', 'Câu "What does X mean when she writes…?" — đọc 2 tin nhắn trước và sau câu được trích.', 'trick-p7-chat', ['Luyện bộ câu Part 7.', 'Học từ vựng của ngày.', 'Ghi các câu sai vào Sổ Tay Lỗi.']),
   extraDay(34, 3, 'Both', ['part1', 'part2', 'part5', 'part6'], 'Tổng Kết Phase 3: Đề Rút Gọn & Sổ Tay Lỗi', 'Đánh giá lại điểm mạnh/yếu trước giai đoạn thi thử.', 'trick-p2-wh-yesno', ['Làm bộ câu hỗn hợp bấm giờ.', 'Học từ vựng của ngày.', 'Làm lại toàn bộ câu trong Sổ Tay Lỗi.'], 90),
   extraDay(36, 4, 'Listening', ['part1', 'part2', 'part3', 'part4'], 'Luyện Bền Listening: Part 1–4 Không Dừng', 'Nghe liền mạch không dừng như phòng thi; không nghĩ lại câu đã qua.', 'trick-p1-being', ['Làm bộ câu Listening không dừng.', 'Học từ vựng của ngày.', 'Nghe lại transcript các câu sai.'], 90),
   extraDay(37, 4, 'Reading', ['part5', 'part6', 'part7'], 'Luyện Bền Reading: Part 5–7 & Phân Bổ Thời Gian', 'Part 5: 10 phút, Part 6: 8 phút, Part 7: 54 phút, còn 3 phút tô phiếu.', 'trick-p7-time-pacing', ['Làm bộ câu Reading bấm giờ.', 'Học từ vựng của ngày.', 'Ghi các câu sai vào Sổ Tay Lỗi.'], 90),
@@ -522,47 +524,77 @@ const FULL_TEST_DAY_NUMBERS = [25, 35, 39];
 const EXAM_TEST_NUMBERS = [1, 2, 3];
 const DRILL_TESTS = FULL_TESTS.filter(t => !EXAM_TEST_NUMBERS.includes(t.number));
 
-const range = (from: number, to: number) => Array.from({ length: to - from + 1 }, (_, i) => from + i);
-const chunk = (nums: number[], size: number) =>
-  Array.from({ length: Math.ceil(nums.length / size) }, (_, i) => nums.slice(i * size, i * size + size));
-
-/**
- * Question numbers that must stay together in every full test (same numbering as the
- * real exam): Part 3/4 sets of 3, Part 6 passages of 4, Part 7 double/triple sets of 5.
- * Part 7 single passages vary in length, so 147–175 is only ever taken as one block.
- */
-const TEST_UNITS: Record<ToeicPart | 'part7-singles', number[][]> = {
-  part1: chunk(range(1, 6), 3),
-  part2: chunk(range(7, 31), 5),
-  part3: chunk(range(32, 70), 3),
-  part4: chunk(range(71, 100), 3),
-  part5: chunk(range(101, 130), 5),
-  part6: chunk(range(131, 146), 4),
-  part7: chunk(range(176, 200), 5),
-  'part7-singles': [range(147, 175)],
-};
-
 const testQuestionId = (testNumber: number, n: number) =>
   `t${String(testNumber).padStart(2, '0')}-q${String(n).padStart(3, '0')}`;
 
-/** Practice-bank units, used only if no drill tests exist: recordings and passages stay whole. */
-function bankUnits(part: ToeicPart): string[][] {
-  const units = new Map<string, string[]>();
+/**
+ * A piece of a drill that stays whole: one Part 1/2/5 question, one Part 3/4 recording,
+ * one Part 6/7 passage — plus the question types inside it.
+ */
+interface DrillUnit {
+  ids: string[];
+  kinds: QuestionKind[];
+}
+
+/** Practice-bank units: recordings and passages stay whole. */
+function bankUnits(part: ToeicPart): DrillUnit[] {
+  const units = new Map<string, DrillUnit>();
   PRACTICE_QUESTIONS.filter(q => q.part === part).forEach(q => {
     const key = q.audioScript && (part === 'part3' || part === 'part4') ? q.audioScript : q.passage || q.id;
-    units.set(key, [...(units.get(key) ?? []), q.id]);
+    const unit = units.get(key) ?? { ids: [], kinds: [] };
+    unit.ids.push(q.id);
+    questionKinds(q).forEach(k => !unit.kinds.includes(k) && unit.kinds.push(k));
+    units.set(key, unit);
   });
   return Array.from(units.values());
 }
 
 /**
  * Every drillable unit of a part, in order: Đề 4's sets, Đề 5's, … then the practice
- * bank, so the bank's questions are used before anything repeats.
+ * bank. The full tests' units and question types come from the generated DRILL_INDEX,
+ * so the tests themselves still load only when a drill opens.
  */
-function drillUnits(part: ToeicPart | 'part7-singles'): string[][] {
-  const fromTests = DRILL_TESTS.flatMap(t => TEST_UNITS[part].map(nums => nums.map(n => testQuestionId(t.number, n))));
-  return part === 'part7-singles' ? fromTests : [...fromTests, ...bankUnits(part)];
+function drillUnits(part: ToeicPart): DrillUnit[] {
+  const partNumber = Number(part.slice(4));
+  const fromTests = DRILL_TESTS.flatMap(t =>
+    (DRILL_INDEX[t.number] ?? [])
+      .filter(row => row[0] === partNumber)
+      .map(row => ({
+        ids: Array.from({ length: row[2] }, (_, i) => testQuestionId(t.number, row[1] + i)),
+        kinds: rowKinds(row),
+      }))
+  );
+  return [...fromTests, ...bankUnits(part)];
 }
+
+/**
+ * Question types each topic day aims its drill at (the day's matching trick teaches
+ * them). Units with these types are picked first; the rest of the quota is filled with
+ * the usual rotation.
+ */
+const DAY_FOCUS: Record<number, QuestionKind[]> = {
+  1: ['p5-word-form'],
+  3: ['p2-wh'],
+  4: ['p5-conj-vs-prep'],
+  7: ['p5-verb-form'],
+  9: ['p2-choice', 'p2-negative-tag'],
+  12: ['p5-preposition'],
+  13: ['p7-single'],
+  14: ['p4-announcement'],
+  16: ['speaker-intent'],
+  17: ['p5-pronoun-relative'],
+  18: ['p4-voicemail'],
+  19: ['sentence-insert'],
+  20: ['p7-single'],
+  22: ['p5-comparison-paired'],
+  23: ['p2-suggestion', 'p2-statement'],
+  24: ['p7-not-true', 'p7-synonym', 'sentence-insert'],
+  26: ['p7-double'],
+  27: ['graphic', 'three-speakers'],
+  30: ['p7-triple'],
+  31: ['p4-ad-tour-news', 'graphic', 'speaker-intent'],
+  33: ['p7-text-chat'],
+};
 
 /**
  * Questions for a day that drills only this part. Part 1 has just 6 questions per test,
@@ -594,14 +626,36 @@ function buildRoadmap(base: DailyLesson[]): DailyLesson[] {
   const extra = pool.length % days.length;
   let cursor = 0;
 
-  type Queue = { units: string[][]; at: number };
-  const queues = new Map<string, Queue>();
-  const queue = (key: ToeicPart | 'part7-singles') => {
-    if (!queues.has(key)) queues.set(key, { units: drillUnits(key), at: 0 });
-    return queues.get(key)!;
+  // Per part: its units and how many times each has been given out so far.
+  const pools = new Map<ToeicPart, { units: DrillUnit[]; uses: number[] }>();
+  const poolFor = (part: ToeicPart) => {
+    if (!pools.has(part)) {
+      const units = drillUnits(part);
+      pools.set(part, { units, uses: units.map(() => 0) });
+    }
+    return pools.get(part)!;
   };
-  let part7Days = 0;
   const used = new Set<string>();
+
+  /**
+   * Take whole units until `quota` questions. Order: unused units of the day's focus
+   * types, then focus units seen once, then unused others, then the least-repeated —
+   * each group in test order (Đề 4 → Đề 10 → bank).
+   */
+  const takeUnits = (part: ToeicPart, quota: number, focus: QuestionKind[], picked: string[]) => {
+    const pool = poolFor(part);
+    const score = (i: number) => 2 * pool.uses[i] - (pool.units[i].kinds.some(k => focus.includes(k)) ? 3 : 0);
+    const order = pool.units.map((_, i) => i).sort((a, b) => score(a) - score(b) || a - b);
+    let count = 0;
+    for (const i of order) {
+      if (count >= quota) break;
+      // Don't let one long passage overshoot a small quota by much.
+      if (count > 0 && count + pool.units[i].ids.length > quota + 4) continue;
+      pool.uses[i]++;
+      pool.units[i].ids.forEach(id => !picked.includes(id) && picked.push(id));
+      count += pool.units[i].ids.length;
+    }
+  };
 
   return days.map((day, i) => {
     const take = perDay + (i < extra ? 1 : 0);
@@ -616,22 +670,11 @@ function buildRoadmap(base: DailyLesson[]): DailyLesson[] {
       // Review days that touch 5+ parts stay lighter: a few sets from each part.
       const total = parts.length <= 3 ? 40 : parts.length === 4 ? 45 : 28;
       const weightSum = parts.reduce((sum, p) => sum + MIXED_WEIGHT[p], 0);
+      const focus = DAY_FOCUS[day.day] ?? [];
       parts.forEach(part => {
         const perPart =
           parts.length === 1 ? SINGLE_PART_QUOTA[part] : Math.max(1, Math.round((total * MIXED_WEIGHT[part]) / weightSum));
-        // A Part 7-only day alternates between the single-passage block and the
-        // double/triple sets; mixed days only take the 5-question sets.
-        const useSingles = part === 'part7' && perPart >= 25 && part7Days++ % 2 === 0 && queue('part7-singles').units.length > 0;
-        const q = queue(useSingles ? 'part7-singles' : part);
-        let count = 0;
-        // The single-passage block (29 questions) is a whole day of Part 7 on its own.
-        const maxUnits = useSingles ? 1 : q.units.length;
-        for (let tries = 0; tries < maxUnits && count < perPart; tries++) {
-          const unit = q.units[q.at % q.units.length];
-          q.at++;
-          unit.forEach(id => !picked.includes(id) && picked.push(id));
-          count += unit.length;
-        }
+        takeUnits(part, perPart, focus, picked);
       });
     }
 
@@ -640,6 +683,8 @@ function buildRoadmap(base: DailyLesson[]): DailyLesson[] {
 
     return {
       ...day,
+      // The trick list is the source of truth for titles, so a renamed trick can't drift.
+      keyTrickTitle: TOEIC_TRICKS.find(t => t.id === day.keyTrickId)?.title ?? day.keyTrickTitle,
       fullTest,
       repeatCount,
       reviewNotebook: NOTEBOOK_DAY_NUMBERS.includes(day.day),

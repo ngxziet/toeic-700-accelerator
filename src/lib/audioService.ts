@@ -16,6 +16,8 @@ interface SpeakOptions {
 interface Segment {
   text: string;
   speaker: Speaker;
+  /** "M2:" / "W2:" — the second man or woman in a three-speaker conversation. */
+  second?: boolean;
 }
 
 // Speaker tags used in TOEIC scripts: "M:", "W:", "M1:", "W2:", "Man:", "Woman:", "Narrator:".
@@ -84,19 +86,21 @@ function chunkText(text: string): string[] {
 export function parseScript(script: string): Segment[] {
   const segments: Segment[] = [];
   let speaker: Speaker = 'narrator';
+  let second = false;
   const lines = script.split(/\n+/).map(l => l.trim()).filter(Boolean);
   lines.forEach(line => {
     const m = line.match(SPEAKER_RE);
     if (m) {
       const tag = m[1].toLowerCase();
       speaker = tag.startsWith('w') ? 'woman' : tag.startsWith('m') ? 'man' : 'narrator';
+      second = tag === 'm2' || tag === 'w2';
       line = line.slice(m[0].length);
     }
     // "(A) text" → "A. text" so voices read the letter clearly instead of skipping the brackets.
     line = line.replace(/^\(([A-D])\)\s*/, '$1. ');
     const chunks = chunkText(line);
     chunks.forEach(text => {
-      segments.push({ text, speaker });
+      segments.push({ text, speaker, second });
     });
   });
   return segments;
@@ -179,6 +183,26 @@ export class AudioService {
     return voice;
   }
 
+  /**
+   * A different voice of the same gender for the second man/woman in a three-speaker
+   * conversation (another accent is fine — the real test mixes accents). Null when the
+   * device has only one such voice; the caller then shifts the pitch instead.
+   */
+  private static pickSecondVoice(lang: Lang, speaker: Speaker): SpeechSynthesisVoice | null {
+    const key = `${lang}|${speaker}|2`;
+    if (this.voiceCache[key] !== undefined) return this.voiceCache[key];
+    const primary = this.pickVoice(lang, speaker);
+    const want = speaker === 'man' ? 'male' : speaker === 'woman' ? 'female' : null;
+    const voices = this.englishVoices();
+    if (!primary || !want || voices.length === 0) return null;
+    const others = voices
+      .filter(v => v !== primary && voiceGender(v) === want)
+      .sort((a, b) => Number(b.lang.replace('_', '-').startsWith(lang)) - Number(a.lang.replace('_', '-').startsWith(lang)) || voiceQuality(b) - voiceQuality(a));
+    const voice = others[0] ?? null;
+    this.voiceCache[key] = voice;
+    return voice;
+  }
+
   public static speak(text: string, options?: SpeakOptions): void {
     const synth = this.synth;
     if (!synth) {
@@ -230,13 +254,16 @@ export class AudioService {
       u.lang = lang;
       u.rate = rate;
       u.pitch = 1.0;
-      const voice = this.pickVoice(lang, seg.speaker);
+      const secondVoice = seg.second ? this.pickSecondVoice(lang, seg.speaker) : null;
+      const voice = secondVoice ?? this.pickVoice(lang, seg.speaker);
       if (voice) {
         u.voice = voice;
         u.lang = voice.lang;
       }
       if (sharedVoice && seg.speaker === 'man') u.pitch = 0.8;
       if (sharedVoice && seg.speaker === 'woman') u.pitch = 1.2;
+      // No second voice of that gender on this device: same voice, clearly different pitch.
+      if (seg.second && !secondVoice) u.pitch = seg.speaker === 'man' ? u.pitch * 1.2 : u.pitch * 0.8;
       u.onerror = (e) => {
         if (gen !== this.generation) return;
         // 'interrupted'/'canceled' come from our own stop(); anything else is a real failure.
