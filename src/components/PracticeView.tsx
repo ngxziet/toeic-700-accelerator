@@ -35,6 +35,7 @@ import { fireConfetti } from '../lib/confetti';
 import { Question, ExamTest, UserProgress, ToeicPart } from '../types/toeic';
 import { PRACTICE_QUESTIONS, MOCK_TESTS } from '../data/questionsData';
 import { AudioService, SPEECH_ERROR_MESSAGES } from '../lib/audioService';
+import { FULL_TESTS, LEVEL_INFO, PLANNED_TEST_COUNT, findQuestion, loadFullTest } from '../data/tests/registry';
 
 interface PracticeViewProps {
   userProgress: UserProgress;
@@ -149,10 +150,11 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
     if (activeTest) {
       return activeTest.questions;
     }
-    let list = PRACTICE_QUESTIONS;
-    if (filterQuestionIds && filterQuestionIds.length > 0) {
-      list = list.filter(q => filterQuestionIds.includes(q.id));
-    }
+    // Drills may include full-test questions (e.g. retrying wrong answers from Đề 1); the
+    // caller loads those tests first, so findQuestion can resolve every id.
+    let list: Question[] = filterQuestionIds && filterQuestionIds.length > 0
+      ? filterQuestionIds.map(id => findQuestion(id)).filter((q): q is Question => !!q)
+      : PRACTICE_QUESTIONS;
     if (selectedPartFilter !== 'all') {
       list = list.filter(q => q.part === selectedPartFilter);
     }
@@ -167,13 +169,31 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
 
   const currentQ: Question = questionsList[currentIndex] || questionsList[0];
 
-  // Stop any playing audio when moving to another question
+  // Stop audio when moving to another question — except within a Part 3/4 set, where the
+  // next question shares the same recording (like the real test, it keeps playing).
+  const playingScriptRef = useRef<string | null>(null);
   useEffect(() => {
-    AudioService.stop();
-    setIsPlayingAudio(false);
+    const sameRecording = !!playingScriptRef.current && playingScriptRef.current === currentQ?.audioScript;
+    if (!sameRecording) {
+      AudioService.stop();
+      setIsPlayingAudio(false);
+      playingScriptRef.current = null;
+    }
     setAudioError(null);
     setShowScript(false);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [currentIndex, activeTest]);
+
+  // Consecutive questions that share one recording, e.g. "Câu 32–34".
+  const audioSetRange = useMemo(() => {
+    if (!currentQ?.audioScript || !['part3', 'part4'].includes(currentQ.part)) return null;
+    let first = currentIndex;
+    let last = currentIndex;
+    while (first > 0 && questionsList[first - 1]?.audioScript === currentQ.audioScript) first--;
+    while (last < questionsList.length - 1 && questionsList[last + 1]?.audioScript === currentQ.audioScript) last++;
+    if (first === last) return null;
+    return [questionsList[first].questionNumber, questionsList[last].questionNumber] as const;
+  }, [currentQ, currentIndex, questionsList]);
 
   // Stop audio when leaving the practice tab entirely
   useEffect(() => () => AudioService.stop(), []);
@@ -189,11 +209,22 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
     return () => clearInterval(timer);
   }, [activeTest, testCompleted]);
 
+  // Exam mode counts down from the test's time limit and hands the test in at zero.
+  const timeLimitSeconds = activeTest && isExamMode ? activeTest.durationMinutes * 60 : null;
+  const secondsLeft = timeLimitSeconds !== null ? Math.max(0, timeLimitSeconds - timeSpent) : null;
+  useEffect(() => {
+    if (timeLimitSeconds !== null && !testCompleted && timeSpent >= timeLimitSeconds) {
+      handleFinishTest();
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [timeSpent, timeLimitSeconds, testCompleted]);
+
   // Audio synthesis player
   const handlePlayAudio = () => {
     if (isPlayingAudio) {
       AudioService.stop();
       setIsPlayingAudio(false);
+      playingScriptRef.current = null;
       return;
     }
 
@@ -202,9 +233,13 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
 
     setAudioError(null);
     setIsPlayingAudio(true);
+    playingScriptRef.current = currentQ?.audioScript ?? null;
     AudioService.speak(scriptToPlay, {
       rate: audioSpeed,
-      onEnd: () => setIsPlayingAudio(false),
+      onEnd: () => {
+        setIsPlayingAudio(false);
+        playingScriptRef.current = null;
+      },
       onError: (kind) => setAudioError(SPEECH_ERROR_MESSAGES[kind]),
     });
   };
@@ -346,6 +381,27 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
       q.tags.some(t => t.toLowerCase().includes(trap.toLowerCase()))
     );
 
+  // Full tests are downloaded on demand (each is its own chunk).
+  const [loadingTestId, setLoadingTestId] = useState<string | null>(null);
+  const startFullTest = async (testId: string, exam: boolean) => {
+    setLoadingTestId(testId);
+    try {
+      const test = await loadFullTest(testId);
+      setActiveTest(test);
+      setIsExamMode(exam);
+      setCurrentIndex(0);
+      setUserAnswers({});
+      setRevealedExplanations({});
+      setFlaggedIds([]);
+      setTestCompleted(false);
+      setTimeSpent(0);
+    } catch {
+      alert('Không tải được đề. Kiểm tra kết nối mạng rồi thử lại (đề đã mở một lần sẽ dùng được khi offline).');
+    } finally {
+      setLoadingTestId(null);
+    }
+  };
+
   // Launch a Part drill directly
   const startPartDrill = (part: ToeicPart, mode: 'exam' | 'instant') => {
     const partQuestions = PRACTICE_QUESTIONS.filter(q => q.part === part);
@@ -427,6 +483,65 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
         {/* TAB 1: PHÒNG THI ETS MÔ PHỎNG */}
         {activeTabMode === 'exam-room' && (
           <div className="space-y-6">
+            {/* Full 200-question tests, ordered by difficulty */}
+            <div className="space-y-3">
+              <div className="flex items-end justify-between gap-2">
+                <div>
+                  <h2 className="text-base sm:text-lg font-extrabold text-slate-900">Bộ Đề Full Test 200 Câu · 120 Phút</h2>
+                  <p className="text-[11px] sm:text-xs text-slate-500">
+                    Đúng format thi thật (Part 1 → 7). Làm từ đề dễ đến khó. Đã có {FULL_TESTS.length}/{PLANNED_TEST_COUNT} đề, các đề sau đang được bổ sung.
+                  </p>
+                </div>
+              </div>
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4">
+                {FULL_TESTS.map(meta => {
+                  const attempts = (userProgress.testScores || []).filter(s => s.testId === meta.id);
+                  const best = attempts.reduce<number | null>((m, s) => (m === null || s.totalScore > m ? s.totalScore : m), null);
+                  const isLoading = loadingTestId === meta.id;
+                  return (
+                    <div key={meta.id} className="bg-white rounded-3xl border border-slate-200 shadow-sm p-4 sm:p-5 flex flex-col gap-3">
+                      <div className="flex items-center justify-between gap-2">
+                        <span className={`px-2 py-0.5 text-[10px] font-black uppercase rounded-md border ${LEVEL_INFO[meta.level].cls}`}>
+                          {LEVEL_INFO[meta.level].label} · {meta.band}
+                        </span>
+                        <span className="text-[11px] text-slate-400 font-bold flex items-center gap-1">
+                          <Clock className="w-3.5 h-3.5" /> {meta.durationMinutes} phút
+                        </span>
+                      </div>
+                      <div>
+                        <h3 className="font-extrabold text-base text-slate-900">Đề {meta.number} — Full Test {meta.questionCount} câu</h3>
+                        <p className="text-xs text-slate-500 leading-relaxed mt-0.5">{meta.description}</p>
+                      </div>
+                      <p className="text-[11px] font-semibold text-slate-600">
+                        {attempts.length === 0
+                          ? 'Chưa làm lần nào'
+                          : `Đã thi ${attempts.length} lần · Cao nhất ${best} điểm`}
+                      </p>
+                      <div className="flex items-center gap-2 mt-auto">
+                        <button
+                          disabled={isLoading}
+                          onClick={() => startFullTest(meta.id, true)}
+                          className="flex-1 py-2.5 bg-indigo-600 hover:bg-indigo-700 disabled:opacity-60 text-white font-bold text-xs rounded-xl shadow-md flex items-center justify-center gap-1.5"
+                        >
+                          <Award className="w-4 h-4" />
+                          {isLoading ? 'Đang tải đề…' : 'Thi 120 phút'}
+                        </button>
+                        <button
+                          disabled={isLoading}
+                          onClick={() => startFullTest(meta.id, false)}
+                          className="px-3 py-2.5 bg-slate-100 hover:bg-slate-200 disabled:opacity-60 text-slate-700 font-semibold text-xs rounded-xl"
+                          title="Luyện từng câu, chấm ngay và xem lời giải"
+                        >
+                          Luyện
+                        </button>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+
+            <h2 className="text-base sm:text-lg font-extrabold text-slate-900 pt-2">Đề Luyện Ngắn Theo Kỹ Năng</h2>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5">
               {MOCK_TESTS.map((test) => (
                 <div 
@@ -720,11 +835,21 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
           </button>
 
           {/* Test Timer */}
-          <div className="flex items-center gap-1 px-2.5 py-1.5 bg-slate-900 text-white rounded-xl text-xs font-mono font-bold">
-            <Clock className="w-3 h-3 text-indigo-400" />
+          <div
+            className={`flex items-center gap-1 px-2.5 py-1.5 text-white rounded-xl text-xs font-mono font-bold ${
+              secondsLeft !== null && secondsLeft <= 300 ? 'bg-rose-600' : 'bg-slate-900'
+            }`}
+            title={secondsLeft !== null ? 'Thời gian còn lại — hết giờ bài sẽ tự nộp' : 'Thời gian đã làm'}
+          >
+            <Clock className="w-3 h-3 text-indigo-200" />
             <span>
-              {String(Math.floor(timeSpent / 60)).padStart(2, '0')}:
-              {String(timeSpent % 60).padStart(2, '0')}
+              {(() => {
+                const s = secondsLeft ?? timeSpent;
+                const h = Math.floor(s / 3600);
+                const mm = String(Math.floor((s % 3600) / 60)).padStart(2, '0');
+                const ss = String(s % 60).padStart(2, '0');
+                return h > 0 ? `${h}:${mm}:${ss}` : `${mm}:${ss}`;
+              })()}
             </span>
           </div>
 
@@ -793,6 +918,7 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
               </div>
               <p className="text-[11px] text-slate-400 mt-0.5 truncate">
                 {isPlayingAudio ? 'Đang phát âm thanh...' : 'Chạm Play để nghe câu hỏi'}
+                {audioSetRange && ` · Câu ${audioSetRange[0]}–${audioSetRange[1]} dùng chung bài nghe`}
               </p>
             </div>
           </div>
@@ -960,8 +1086,11 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
                 <img 
                   src={currentQ.image} 
                   alt="TOEIC Part 1 Photo" 
-                  className="w-full h-48 sm:h-56 object-cover"
+                  className="w-full h-56 sm:h-72 object-contain bg-slate-100"
                 />
+                {currentQ.imageCredit && (
+                  <p className="px-2 py-1 text-[9px] text-slate-400 bg-slate-50 text-right">Ảnh: {currentQ.imageCredit}</p>
+                )}
               </div>
             )}
 

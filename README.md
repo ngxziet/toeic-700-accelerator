@@ -19,7 +19,8 @@ Web ứng dụng học và luyện thi TOEIC cấp tốc nhắm thẳng mục ti
 1. **Lộ Trình 40 Ngày (Bắt đầu từ Day 1)**:
    - Day 1: Part 5 Mẹo 5 giây nhìn 4 đáp án phân biệt từ loại & 15 collocations tuyển dụng.
    - Quản lý tiến độ chính xác, hỗ trợ nút "Đặt Lại Tiến Độ" bất cứ lúc nào.
-2. **Phòng Thi ETS & Luyện Đầy Đủ 7 Part (Part 1 -> Part 7) — 74 câu hỏi**:
+2. **Bộ Đề Full Test 200 Câu / 120 Phút** (đang có Đề 1 – Khởi động 450–550, kế hoạch 10 đề từ dễ đến khó): đúng thứ tự Part 1 → 7, đồng hồ đếm ngược tự nộp bài, Part 3/4 nghe liền mạch theo bộ 3 câu, Part 7 có đoạn đôi & đoạn ba, ảnh Part 1 có ghi nguồn. Mỗi đề tải riêng khi mở.
+2. **Phòng Thi ETS & Luyện Đầy Đủ 7 Part (Part 1 -> Part 7) — 74 câu hỏi luyện theo dạng**:
    - Đầy đủ bài nghe, tranh ảnh, đoạn văn, câu hỏi đôi/ba.
    - Chấm điểm scaled ETS 10 - 990.
 3. **Kho 374 Từ Vựng TOEIC (Cơ bản → Nâng cao) & Lưu Trữ Mọi Lúc Mọi Nơi**:

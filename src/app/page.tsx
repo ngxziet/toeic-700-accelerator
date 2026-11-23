@@ -7,6 +7,7 @@ import { Dashboard } from '../components/Dashboard';
 import { UserProgress, VocabItem } from '../types/toeic';
 import { toDateKey } from '../lib/dates';
 import { nextLessonDay } from '../data/roadmapData';
+import { ensureQuestionsLoaded } from '../data/tests/registry';
 import {
   getStoredProgress,
   markDayCompleted,
@@ -185,7 +186,13 @@ export default function Home() {
   const handleSetExamDate = (dateKey: string) => setUserProgress(setExamDate(dateKey));
 
   // Cross-component navigations
-  const handleStartDrill = (questionIds: string[]) => {
+  const handleStartDrill = async (questionIds: string[]) => {
+    // Questions from full tests are resolved only after their test has been loaded.
+    try {
+      await ensureQuestionsLoaded(questionIds);
+    } catch {
+      // Offline and not cached: the drill opens with whatever questions are available.
+    }
     setDrillQuestionIds(questionIds);
     setCurrentTab('practice');
   };

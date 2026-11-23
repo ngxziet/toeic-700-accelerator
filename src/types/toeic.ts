@@ -11,6 +11,8 @@ export interface Question {
   questionNumber: number;
   prompt?: string;
   image?: string;
+  /** Photo attribution (author · license), shown under the image. */
+  imageCredit?: string;
   audioScript?: string;
   passage?: string;
   passageTitle?: string;

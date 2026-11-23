@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { 
   AlertCircle, 
   RotateCcw, 
@@ -14,7 +14,7 @@ import {
   Zap
 } from 'lucide-react';
 import { UserProgress, Question } from '../types/toeic';
-import { PRACTICE_QUESTIONS } from '../data/questionsData';
+import { ensureQuestionsLoaded, findQuestion } from '../data/tests/registry';
 
 interface WrongNotebookViewProps {
   userProgress: UserProgress;
@@ -31,9 +31,23 @@ export const WrongNotebookView: React.FC<WrongNotebookViewProps> = ({
 
   const errorEntries = userProgress.errorNotebook;
 
+  // Wrong answers from full tests need their test downloaded before they can be shown.
+  const [, setLoadedTick] = useState(0);
+  const errorKey = errorEntries.map(e => e.questionId).join(',');
+  useEffect(() => {
+    let alive = true;
+    ensureQuestionsLoaded(errorEntries.map(e => e.questionId))
+      .then(() => alive && setLoadedTick(t => t + 1))
+      .catch(() => {});
+    return () => {
+      alive = false;
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [errorKey]);
+
   // Match question data
   const wrongQuestions = errorEntries.map(entry => {
-    const question = PRACTICE_QUESTIONS.find(q => q.id === entry.questionId);
+    const question = findQuestion(entry.questionId);
     return {
       entry,
       question
