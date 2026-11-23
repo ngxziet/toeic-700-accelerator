@@ -27,6 +27,7 @@ interface RoadmapViewProps {
   onViewTrick: (trickId: string) => void;
   onStudyWords: (ids: string[], label: string) => void;
   onStartFullTest: (testId: string) => void;
+  onOpenGrammar: (topicId: string) => void;
   onOpenTimer: () => void;
 }
 
@@ -51,6 +52,7 @@ export const RoadmapView: React.FC<RoadmapViewProps> = ({
   onViewTrick,
   onStudyWords,
   onStartFullTest,
+  onOpenGrammar,
   onOpenTimer,
 }) => {
   const completed = new Set(userProgress.completedDays ?? []);
@@ -248,6 +250,7 @@ export const RoadmapView: React.FC<RoadmapViewProps> = ({
             onStartDrill={onStartDrill}
             onStudyWords={onStudyWords}
             onStartFullTest={onStartFullTest}
+            onOpenGrammar={onOpenGrammar}
           />
 
           {/* How to study today (tips, not a second checklist) */}

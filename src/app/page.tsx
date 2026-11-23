@@ -8,6 +8,8 @@ import { UserProgress, VocabItem } from '../types/toeic';
 import { toDateKey } from '../lib/dates';
 import { nextLessonDay } from '../data/roadmapData';
 import { ensureQuestionsLoaded } from '../data/tests/registry';
+import { VOCAB_QUIZ_PREFIX, vocabIdFromQuiz } from '../data/vocabQuiz';
+import { GRAMMAR_TOPICS } from '../data/grammar/topics';
 import {
   getStoredProgress,
   markDayCompleted,
@@ -37,6 +39,7 @@ const loadTricks = () => import('../components/TricksView').then(m => m.TricksVi
 const loadPractice = () => import('../components/PracticeView').then(m => m.PracticeView);
 const loadNotebook = () => import('../components/WrongNotebookView').then(m => m.WrongNotebookView);
 const loadVocab = () => import('../components/VocabView').then(m => m.VocabView);
+const loadGrammar = () => import('../components/GrammarView').then(m => m.GrammarView);
 const loadTimer = () => import('../components/FocusTimerModal').then(m => m.FocusTimerModal);
 
 const ViewLoading = () => (
@@ -50,13 +53,14 @@ const TricksView = dynamic(loadTricks, { ssr: false, loading: ViewLoading });
 const PracticeView = dynamic(loadPractice, { ssr: false, loading: ViewLoading });
 const WrongNotebookView = dynamic(loadNotebook, { ssr: false, loading: ViewLoading });
 const VocabView = dynamic(loadVocab, { ssr: false, loading: ViewLoading });
+const GrammarView = dynamic(loadGrammar, { ssr: false, loading: ViewLoading });
 const FocusTimerModal = dynamic(loadTimer, { ssr: false });
 const AccountModal = dynamic(() => import('../components/AccountModal').then(m => m.AccountModal), { ssr: false });
 
 type TestScore = UserProgress['testScores'][number];
 
 const TAB_KEY = 'toeic_vibe_last_tab';
-const TABS = ['dashboard', 'roadmap', 'tricks', 'practice', 'notebook', 'vocab'];
+const TABS = ['dashboard', 'roadmap', 'tricks', 'practice', 'notebook', 'vocab', 'grammar'];
 
 export default function Home() {
   const [currentTab, setCurrentTab] = useState<string>('dashboard');
@@ -67,6 +71,8 @@ export default function Home() {
   // Full test to open straight away when the exam room mounts (roadmap exam days).
   const [pendingFullTestId, setPendingFullTestId] = useState<string | null>(null);
   // Flashcards limited to one day's words (opened from the dashboard / roadmap).
+  const [grammarTopicId, setGrammarTopicId] = useState<string>(GRAMMAR_TOPICS[0].id);
+  const [grammarJump, setGrammarJump] = useState(false);
   const [vocabFocus, setVocabFocus] = useState<{ ids: string[]; label: string } | null>(null);
   const [isTimerOpen, setIsTimerOpen] = useState<boolean>(false);
   // Mount the timer only after it is first opened, then keep it mounted so a
@@ -119,7 +125,7 @@ export default function Home() {
   // so switching tabs stays instant after code-splitting.
   useEffect(() => {
     const preload = () => {
-      [loadRoadmap, loadPractice, loadVocab, loadTricks, loadNotebook, loadTimer].forEach(load => {
+      [loadRoadmap, loadPractice, loadVocab, loadGrammar, loadTricks, loadNotebook, loadTimer].forEach(load => {
         load().catch(() => {});
       });
     };
@@ -170,7 +176,14 @@ export default function Home() {
     selected: 'A' | 'B' | 'C' | 'D',
     isCorrect: boolean,
     notes?: string
-  ) => setUserProgress(recordQuestionAnswer(questionId, selected, isCorrect, notes));
+  ) => {
+    let next = recordQuestionAnswer(questionId, selected, isCorrect, notes);
+    // The vocabulary check is the real test of a word: right → learned, wrong → back to learning.
+    if (questionId.startsWith(VOCAB_QUIZ_PREFIX)) {
+      next = setVocabSRSStatus(vocabIdFromQuiz(questionId), isCorrect ? 'mastered' : 'learning');
+    }
+    setUserProgress(next);
+  };
 
   const handleRemoveError = (questionId: string) => setUserProgress(removeErrorFromNotebook(questionId));
   const handleToggleVocab = (vocabId: string) => setUserProgress(toggleVocabMastered(vocabId));
@@ -210,6 +223,12 @@ export default function Home() {
     setCurrentTab('vocab');
   };
 
+  const handleOpenGrammar = (topicId: string) => {
+    setGrammarTopicId(topicId);
+    setGrammarJump(true);
+    setCurrentTab('grammar');
+  };
+
   const handleViewTrick = (trickId: string) => {
     setSelectedTrickId(trickId);
     setCurrentTab('tricks');
@@ -226,6 +245,9 @@ export default function Home() {
           }
           if (tab === 'vocab') {
             setVocabFocus(null);
+          }
+          if (tab === 'grammar') {
+            setGrammarJump(false);
           }
           setCurrentTab(tab);
         }}
@@ -250,6 +272,7 @@ export default function Home() {
             onViewTrick={handleViewTrick}
             onStudyWords={handleStudyWords}
             onStartFullTest={handleStartFullTest}
+            onOpenGrammar={handleOpenGrammar}
             onMarkDayDone={handleMarkDayDone}
             onResetProgress={handleResetProgress}
             onSetGoal={handleSetGoal}
@@ -267,6 +290,7 @@ export default function Home() {
             onViewTrick={handleViewTrick}
             onStudyWords={handleStudyWords}
             onStartFullTest={handleStartFullTest}
+            onOpenGrammar={handleOpenGrammar}
             onOpenTimer={openTimer}
           />
         )}
@@ -294,6 +318,20 @@ export default function Home() {
             userProgress={userProgress}
             onRetestQuestions={handleStartDrill}
             onRemoveError={handleRemoveError}
+          />
+        )}
+
+        {currentTab === 'grammar' && (
+          <GrammarView
+            userProgress={userProgress}
+            selectedTopicId={grammarTopicId}
+            jumpToTopic={grammarJump}
+            onSelectTopic={setGrammarTopicId}
+            onStartQuiz={handleStartDrill}
+            onOpenDay={(day) => {
+              setSelectedDayNumber(day);
+              setCurrentTab('roadmap');
+            }}
           />
         )}
 

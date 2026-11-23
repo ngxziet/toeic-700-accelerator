@@ -15,9 +15,9 @@ Web ứng dụng học và luyện thi TOEIC cấp tốc nhắm thẳng mục ti
 
 ## 🚀 Tính Năng Hoàn Chỉnh
 
-1. **Học Mỗi Ngày Chỉ 3 Bước Ngay Trên Trang Chủ**: Đọc mẹo → Làm bộ câu của ngày (chấm ngay, có lời giải) → Học 9–10 từ của ngày bằng thẻ; có tiến độ từng bước và nút "Xong Ngày N".
+1. **Học Mỗi Ngày Theo Từng Bước Ngay Trên Trang Chủ**: Đọc mẹo → Làm bộ câu của ngày (chấm ngay, có lời giải) → Học 10–11 từ của ngày bằng thẻ → Kiểm tra từ (mỗi từ một câu kiểu Part 5, làm đúng là tính đã thuộc) → Ngữ pháp của ngày (nếu có), bấm vào là mở thẳng bài học và 20 câu kiểm tra. Có tiến độ từng bước và nút "Xong Ngày N".
 1. **Lộ Trình 40 Ngày (Bắt đầu từ Day 1)**:
-   - Bản đồ 40 ngày chia 4 giai đoạn (Nền tảng → Tăng tốc → Phá ngưỡng 700 → Về đích); mỗi ngày 3 bước giống trang chủ.
+   - Bản đồ 40 ngày chia 4 giai đoạn (Nền tảng → Tăng tốc → Phá ngưỡng 700 → Về đích); mỗi ngày các bước giống trang chủ.
    - Bài luyện mỗi ngày 18–50 câu lấy từ Đề 4–10 rồi đến ngân hàng luyện; Đề 1–3 để dành cho 3 ngày thi (Ngày 25, 35, 39). Ngày có câu lặp ghi rõ "câu mới + câu ôn lại"; Ngày 38 làm lại chính các câu trong Sổ Câu Sai.
    - Mỗi ngày theo chủ đề lấy đúng dạng câu của ngày đó (câu OR, câu đề nghị, câu biểu đồ, hội thoại 3 người, câu ý định, chèn câu Part 6/7, đoạn đôi, đoạn ba, chat…). Dạng câu của từng đề nằm trong `src/data/tests/drillIndex.ts`; sau khi sửa đề, chạy `npm run drill-index` để tạo lại.
    - Quản lý tiến độ chính xác, hỗ trợ nút "Đặt Lại Tiến Độ" bất cứ lúc nào.
@@ -25,7 +25,7 @@ Web ứng dụng học và luyện thi TOEIC cấp tốc nhắm thẳng mục ti
 2. **Phòng Thi ETS & Luyện Đầy Đủ 7 Part (Part 1 -> Part 7) — 74 câu hỏi luyện theo dạng**:
    - Đầy đủ bài nghe, tranh ảnh, đoạn văn, câu hỏi đôi/ba.
    - Chấm điểm scaled ETS 10 - 990.
-3. **Kho 374 Từ Vựng TOEIC (Cơ bản → Nâng cao) & Lưu Trữ Mọi Lúc Mọi Nơi**:
+3. **Kho 426 Từ Vựng TOEIC (Cơ bản → Nâng cao, có nhóm Tính từ & Trạng từ Part 5) & Lưu Trữ Mọi Lúc Mọi Nơi**:
    - 12 chủ đề, 3 cấp độ (Cơ bản 450+ / Trung cấp 600+ / Nâng cao 750+); mỗi từ có phiên âm, cấu trúc ngữ pháp đi kèm, họ từ (word family), collocation, câu ví dụ có nghe.
    - Từ vựng chia đều vào 40 ngày lộ trình (9–10 từ/ngày), xem ngay trong từng ngày.
    - Phím tắt flashcard: `Space` lật thẻ, `←` `→` chuyển thẻ, `P` nghe phát âm.
@@ -35,18 +35,24 @@ Web ứng dụng học và luyện thi TOEIC cấp tốc nhắm thẳng mục ti
    - Mỗi ngày trong lộ trình có một mẹo đúng chủ đề, có ví dụ và nút luyện ngay các câu cùng dạng.
    - Có đủ các dạng của đề thật: câu hỏi biểu đồ, câu ý định người nói, hội thoại 3 người (giọng thứ hai được đọc khác), 4 loại bài nói Part 4, chọn câu điền Part 6, câu đồng nghĩa và chèn câu [1]–[4] Part 7.
 
-5. **Theo Dõi Học Tập Mỗi Ngày**:
+5. **Ngữ Pháp TOEIC (13 chủ điểm)**:
+   - Từ loại, thì, bị động, hòa hợp chủ ngữ – động từ, đại từ, mệnh đề quan hệ, liên từ & từ nối, giới từ, so sánh, V-ing/to V, phân từ, câu điều kiện & giả định, lượng từ.
+   - Mỗi chủ điểm có quy tắc kèm ví dụ, bẫy hay gặp và 20 câu trắc nghiệm (7 cơ bản, 7 trung bình, 6 nâng cao) có giải thích.
+   - Đúng từ 16/20 câu (lần làm gần nhất) là "Đã nắm vững"; nút làm lại riêng các câu sai; câu sai vào Sổ Câu Sai.
+   - Mỗi chủ điểm ghi rõ học ở ngày nào trong lộ trình và bấm để mở ngày đó.
+
+6. **Theo Dõi Học Tập Mỗi Ngày**:
    - Mục tiêu phút học/ngày (30–120 phút), tự cộng thời gian từ Phòng Tập Trung.
    - Chuỗi ngày học thật (đứt khi bỏ 1 ngày), tính theo giờ địa phương.
    - Nhật ký học 15 tuần dạng bản đồ nhiệt + tổng kết 7 ngày gần nhất.
    - Đếm ngược tới ngày thi thật.
-6. **Phím Tắt Phòng Thi (máy tính)**: `A`–`D` / `1`–`4` chọn đáp án, `←` `→` chuyển câu, `Space` nghe audio, `F` đánh dấu.
-7. **Sao Lưu Bằng File**: tải file `.json` và khôi phục từ file (ngoài copy/paste).
-8. **Tài Khoản & Học Trên Mọi Thiết Bị** (Supabase):
+7. **Phím Tắt Phòng Thi (máy tính)**: `A`–`D` / `1`–`4` chọn đáp án, `←` `→` chuyển câu, `Space` nghe audio, `F` đánh dấu.
+8. **Sao Lưu Bằng File**: tải file `.json` và khôi phục từ file (ngoài copy/paste).
+9. **Tài Khoản & Học Trên Mọi Thiết Bị** (Supabase):
    - Đăng nhập bằng Google, email + mật khẩu, hoặc link qua email; quên/đổi mật khẩu, đổi tên, xóa tài khoản.
    - Tự đồng bộ tiến độ, sổ câu sai, từ vựng, điểm thi giữa điện thoại / máy tính; học offline vẫn được, có mạng tự gộp.
    - Cài đặt: xem [SUPABASE_SETUP.md](SUPABASE_SETUP.md). Không cấu hình thì app vẫn chạy, chỉ lưu trên 1 máy.
-9. **Chạy Offline**: sau lần mở đầu tiên, app hoạt động cả khi mất mạng (service worker) và có thể cài lên màn hình chính.
+10. **Chạy Offline**: sau lần mở đầu tiên, app hoạt động cả khi mất mạng (service worker) và có thể cài lên màn hình chính.
 
 ---
 

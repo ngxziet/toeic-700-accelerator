@@ -5,6 +5,8 @@ import { TOEIC_TRICKS } from './tricksData';
 import { FULL_TESTS } from './tests/registry';
 import { DRILL_INDEX, rowKinds } from './tests/drillIndex';
 import { QuestionKind, questionKinds } from './questionKinds';
+import { GrammarMastery, grammarMastery, grammarTopic } from './grammar/topics';
+import { vocabQuizId } from './vocabQuiz';
 
 const ROADMAP_BASE: DailyLesson[] = [
   // --- PHASE 1: HIGH FREQUENCY FOUNDATION (DAYS 1-10) ---
@@ -607,6 +609,25 @@ const SINGLE_PART_QUOTA: Record<ToeicPart, number> = {
 const MIXED_WEIGHT: Record<ToeicPart, number> = {
   part1: 0.5, part2: 1, part3: 1.2, part4: 1.2, part5: 1, part6: 0.8, part7: 1.2,
 };
+/**
+ * Grammar topics each day reviews, matched to its Part 5/6 theme. Every topic appears at
+ * least once; the step opens the topic's lesson and its 20-question check.
+ */
+const DAY_GRAMMAR: Record<number, string[]> = {
+  1: ['word-form'],
+  4: ['conjunctions'],
+  7: ['agreement', 'passive'],
+  10: ['tenses'],
+  12: ['prepositions'],
+  15: ['conjunctions'],
+  17: ['pronouns', 'relative'],
+  22: ['comparison'],
+  28: ['tenses'],
+  32: ['gerund-infinitive', 'participles'],
+  34: ['quantifiers'],
+  37: ['conditionals'],
+};
+
 /** Day 38 ("Tái đấu Sổ Tay Lỗi") drills the learner's own wrong answers when there are any. */
 const NOTEBOOK_DAY_NUMBERS = [38];
 
@@ -688,6 +709,7 @@ function buildRoadmap(base: DailyLesson[]): DailyLesson[] {
       fullTest,
       repeatCount,
       reviewNotebook: NOTEBOOK_DAY_NUMBERS.includes(day.day),
+      grammarTopicIds: (DAY_GRAMMAR[day.day] ?? []).filter(id => grammarTopic(id)),
       durationMinutes: fullTest ? 120 : day.durationMinutes,
       vocabIds,
       vocabCount: vocabIds.length,
@@ -721,6 +743,11 @@ export interface LessonProgress {
   exam: { testId: string; label: string; done: boolean } | null;
   practiceDone: boolean;
   wordsComplete: boolean;
+  /** "Kiểm tra từ": the day's words answered correctly (latest answer) in the vocabulary check. */
+  vocabCheck: { ids: string[]; correct: number; done: boolean };
+  /** The day's grammar topics and how far the learner is with each. */
+  grammar: { topicId: string; title: string; mastery: GrammarMastery }[];
+  grammarDone: boolean;
   allDone: boolean;
 }
 
@@ -754,5 +781,28 @@ export function lessonProgress(lesson: DailyLesson, progress: UserProgress): Les
 
   const practiceDone = exam ? exam.done : review ? review.fixed === review.ids.length : lesson.practiceQuestionCount > 0 && drillDone >= lesson.practiceQuestionCount;
   const wordsComplete = lesson.vocabCount > 0 && wordsDone >= lesson.vocabCount;
-  return { drillDone, wordsDone, exam, review, practiceDone, wordsComplete, allDone: practiceDone && wordsComplete };
+
+  const checkIds = lesson.vocabIds.map(vocabQuizId);
+  const checkCorrect = checkIds.filter(id => progress.testedQuestions?.[id]?.isCorrect).length;
+  const vocabCheck = { ids: checkIds, correct: checkCorrect, done: checkIds.length > 0 && checkCorrect === checkIds.length };
+
+  const grammar = (lesson.grammarTopicIds ?? []).map(topicId => ({
+    topicId,
+    title: grammarTopic(topicId)?.title ?? topicId,
+    mastery: grammarMastery(topicId, progress),
+  }));
+  const grammarDone = grammar.every(g => g.mastery.status === 'mastered');
+
+  return {
+    drillDone,
+    wordsDone,
+    exam,
+    review,
+    practiceDone,
+    wordsComplete,
+    vocabCheck,
+    grammar,
+    grammarDone,
+    allDone: practiceDone && wordsComplete && vocabCheck.done && grammarDone,
+  };
 }

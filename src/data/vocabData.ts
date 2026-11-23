@@ -4,6 +4,7 @@ import { FINANCE_VOCAB, LOGISTICS_VOCAB } from './vocab/financeLogistics';
 import { TRAVEL_VOCAB, CONTRACT_VOCAB } from './vocab/travelContracts';
 import { MARKETING_VOCAB, SHOPPING_VOCAB, TECH_VOCAB } from './vocab/marketShopTech';
 import { EVENTS_VOCAB, PART1_VOCAB, PART5_VOCAB } from './vocab/eventsPart1Part5';
+import { ADVERB_ADJECTIVE_VOCAB } from './vocab/adverbsAdjectives';
 
 // The original 30 words keep their v-01…v-30 ids so saved progress (mastered, bookmarks) survives.
 const CORE_VOCAB: VocabItem[] = [
@@ -461,6 +462,7 @@ const ALL_WORDS: VocabItem[] = [
   ...EVENTS_VOCAB,
   ...PART1_VOCAB,
   ...PART5_VOCAB,
+  ...ADVERB_ADJECTIVE_VOCAB,
 ];
 
 /** Built-in word bank, ordered basic → intermediate → advanced (stable within a level). */

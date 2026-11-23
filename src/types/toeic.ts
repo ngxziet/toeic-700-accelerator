@@ -77,6 +77,8 @@ export interface DailyLesson {
   repeatCount?: number;
   /** Day whose drill is the learner's own wrong-answer notebook when it has entries. */
   reviewNotebook?: boolean;
+  /** Grammar topics (see data/grammar/topics.ts) the day reviews, each with a 20-question check. */
+  grammarTopicIds?: string[];
 }
 
 export type VocabTopic = 
@@ -92,6 +94,7 @@ export type VocabTopic =
   | 'Nhà hàng & Sự kiện'
   | 'Miêu tả tranh (Part 1)'
   | 'Từ nối & Giới từ (Part 5)'
+  | 'Tính từ & Trạng từ (Part 5)'
   | 'Từ Vựng Tự Lưu';
 
 /** basic ≈ 450+, intermediate ≈ 600+, advanced ≈ 750+ TOEIC. */

@@ -1,26 +1,11 @@
 'use client';
 
 import React from 'react';
-import { 
-  Flame, 
-  Target, 
-  ArrowRight, 
-  Lightbulb, 
-  FileText, 
-  AlertCircle, 
-  CheckCircle2, 
-  Layers, 
-  TrendingUp, 
-  Zap, 
-  Award,
-  Clock,
-  Sparkles,
-  RotateCcw
-} from 'lucide-react';
+import { Flame, ArrowRight, AlertCircle, CheckCircle2, TrendingUp, Clock, RotateCcw, SpellCheck, Trophy, CalendarDays } from 'lucide-react';
 import { UserProgress } from '../types/toeic';
-import { ROADMAP_DAYS, lessonProgress, nextLessonDay } from '../data/roadmapData';
-import { DaySteps } from './DaySteps';
-import { TOEIC_TRICKS } from '../data/tricksData';
+import { ROADMAP_DAYS, ROADMAP_PHASES, lessonProgress, nextLessonDay } from '../data/roadmapData';
+import { GRAMMAR_TOPICS, grammarMastery } from '../data/grammar/topics';
+import { DaySteps, buildDaySteps, nextDayStep } from './DaySteps';
 import { StudyStatsPanel } from './StudyStatsPanel';
 import { toDateKey } from '../lib/dates';
 
@@ -33,11 +18,14 @@ interface DashboardProps {
   onViewTrick: (trickId: string) => void;
   onStudyWords: (ids: string[], label: string) => void;
   onStartFullTest: (testId: string) => void;
+  onOpenGrammar: (topicId: string) => void;
   onMarkDayDone: (day: number) => void;
   onResetProgress?: () => void;
   onSetGoal: (minutes: number) => void;
   onSetExamDate: (dateKey: string) => void;
 }
+
+const TOTAL_DAYS = ROADMAP_DAYS.length;
 
 export const Dashboard: React.FC<DashboardProps> = ({
   userProgress,
@@ -48,343 +36,245 @@ export const Dashboard: React.FC<DashboardProps> = ({
   onViewTrick,
   onStudyWords,
   onStartFullTest,
+  onOpenGrammar,
   onMarkDayDone,
   onResetProgress,
   onSetGoal,
   onSetExamDate,
 }) => {
-  // Find current day based on completed days
-  const completedCount = userProgress.completedDays?.length || 0;
+  const completedDays = new Set(userProgress.completedDays ?? []);
+  const completedCount = completedDays.size;
   const currentDayNumber = nextLessonDay(userProgress.completedDays);
   const todayLesson = ROADMAP_DAYS.find(d => d.day === currentDayNumber) || ROADMAP_DAYS[0];
   const todayProgress = lessonProgress(todayLesson, userProgress);
-  const allStepsDone = todayProgress.allDone;
+  const phase = ROADMAP_PHASES.find(p => todayLesson.day >= p.from && todayLesson.day <= p.to);
 
-  const latestScore = userProgress.testScores && userProgress.testScores.length > 0
-    ? userProgress.testScores[0]
-    : null;
+  const stepProps = {
+    lesson: todayLesson,
+    progress: todayProgress,
+    onViewTrick,
+    onStartDrill,
+    onStudyWords,
+    onStartFullTest,
+    onOpenGrammar,
+  };
+  const steps = buildDaySteps(stepProps);
+  const next = nextDayStep(steps);
+  const tracked = steps.filter(s => s.tracked);
+  const doneCount = tracked.filter(s => s.done).length;
+  const dayFinished = completedDays.has(todayLesson.day);
 
-  const previousScore = userProgress.testScores.length > 1 ? userProgress.testScores[1] : null;
+  const latestScore = userProgress.testScores?.[0] ?? null;
+  const previousScore = userProgress.testScores?.[1] ?? null;
   const scoreDelta = latestScore && previousScore ? latestScore.totalScore - previousScore.totalScore : null;
   const studiedToday = userProgress.lastActiveDate === toDateKey();
+  const grammarMastered = GRAMMAR_TOPICS.filter(t => grammarMastery(t.id, userProgress).status === 'mastered').length;
+  const nextGrammarTopic = GRAMMAR_TOPICS.find(t => grammarMastery(t.id, userProgress).status !== 'mastered') ?? GRAMMAR_TOPICS[0];
+  const wrongCount = userProgress.errorNotebook?.length || 0;
 
-  const highSuccessTricks = TOEIC_TRICKS.filter(t => t.successRate >= 95);
+  const tiles = [
+    {
+      label: 'Điểm thi thử',
+      value: latestScore ? String(latestScore.totalScore) : '—',
+      note: latestScore
+        ? `Nghe ${latestScore.listeningScore} · Đọc ${latestScore.readingScore}${scoreDelta ? ` · ${scoreDelta > 0 ? '▲' : '▼'}${Math.abs(scoreDelta)}` : ''}`
+        : 'Chưa thi lần nào',
+      icon: TrendingUp,
+      tone: 'text-emerald-600 bg-emerald-50',
+      onClick: () => onNavigate('practice'),
+    },
+    {
+      label: 'Chuỗi học',
+      value: `${userProgress.streak || 0} ngày`,
+      note: userProgress.streak === 0 ? 'Học hôm nay để bắt đầu' : studiedToday ? 'Đã học hôm nay' : 'Học hôm nay để giữ chuỗi',
+      icon: Flame,
+      tone: 'text-orange-600 bg-orange-50',
+      onClick: onOpenTimer,
+    },
+    {
+      label: 'Ngữ pháp',
+      value: `${grammarMastered}/${GRAMMAR_TOPICS.length}`,
+      note: grammarMastered === GRAMMAR_TOPICS.length ? 'Đã nắm vững tất cả' : `Tiếp: ${nextGrammarTopic.title.split(' (')[0]}`,
+      icon: SpellCheck,
+      tone: 'text-indigo-600 bg-indigo-50',
+      onClick: () => onOpenGrammar(nextGrammarTopic.id),
+    },
+    {
+      label: 'Sổ câu sai',
+      value: String(wrongCount),
+      note: wrongCount > 0 ? 'Bấm để làm lại' : 'Chưa có câu sai',
+      icon: AlertCircle,
+      tone: 'text-rose-600 bg-rose-50',
+      onClick: () => onNavigate('notebook'),
+    },
+  ];
 
   return (
-    <div className="space-y-6 sm:space-y-8 pb-16">
-      {/* Hero Banner */}
-      <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-indigo-900 via-indigo-800 to-slate-900 text-white p-5 sm:p-10 shadow-xl border border-indigo-700/30">
-        <div className="absolute top-0 right-0 -mt-10 -mr-10 w-80 h-80 rounded-full bg-indigo-500/10 blur-3xl pointer-events-none" />
-        <div className="absolute bottom-0 left-1/3 -mb-12 w-60 h-60 rounded-full bg-sky-500/10 blur-2xl pointer-events-none" />
-
-        <div className="relative z-10 max-w-3xl">
-          <div className="hidden sm:inline-flex items-center gap-1.5 sm:gap-2 px-3 py-1 rounded-full bg-indigo-500/20 border border-indigo-400/30 text-indigo-200 text-[11px] sm:text-xs font-semibold mb-3 sm:mb-4 backdrop-blur-sm">
-            <Sparkles className="w-3.5 h-3.5 text-indigo-300" />
-            <span>Phương pháp Pareto 80/20: Học đúng các dạng câu ra nhiều nhất</span>
+    <div className="space-y-5 sm:space-y-6 pb-16">
+      {/* Today at a glance: where you are and the one thing to do next */}
+      <section className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-indigo-700 via-indigo-800 to-slate-900 text-white p-5 sm:p-7 shadow-lg">
+        <div className="absolute -top-16 -right-10 w-72 h-72 rounded-full bg-sky-400/15 blur-3xl pointer-events-none" />
+        <div className="relative flex flex-col lg:flex-row lg:items-end justify-between gap-5">
+          <div className="min-w-0">
+            <p className="text-xs font-semibold text-indigo-200 flex items-center gap-1.5">
+              <CalendarDays className="w-4 h-4" />
+              Ngày {todayLesson.day}/{TOTAL_DAYS}
+              {phase && <span className="text-indigo-300">· Giai đoạn {phase.phase}: {phase.name}</span>}
+            </p>
+            <h1 className="mt-1.5 text-lg sm:text-2xl font-extrabold leading-snug">{todayLesson.title}</h1>
+            <p className="mt-1.5 text-xs sm:text-sm text-indigo-100/90">
+              {dayFinished
+                ? 'Bạn đã xong ngày này. Có thể ôn lại hoặc mở lộ trình để xem ngày tiếp theo.'
+                : next
+                ? `Đã xong ${doneCount}/${tracked.length} bước · khoảng ${todayLesson.durationMinutes} phút mỗi ngày`
+                : 'Đã xong mọi bước — bấm "Xong Ngày" để sang ngày tiếp theo.'}
+            </p>
           </div>
-
-          <h1 className="text-xl sm:text-4xl font-extrabold tracking-tight leading-snug sm:leading-tight mb-2 sm:mb-3">
-            Bứt Phá Điểm Số <span className="bg-gradient-to-r from-sky-400 via-indigo-300 to-amber-300 bg-clip-text text-transparent">TOEIC 600 - 700+</span> Trong 40 Ngày
-          </h1>
-
-          <p className="hidden sm:block text-slate-300 text-xs sm:text-base leading-relaxed mb-5 sm:mb-6">
-            Thiết kế riêng cho người đã có nền tảng: Bỏ qua lý thuyết vỡ lòng, đi thẳng vào các câu hỏi tần suất cao nhất, mẹo giải bẫy thực chiến tỉ lệ trúng &gt;90% chuẩn format ETS &amp; Study4.
-          </p>
-
-          <div className="flex flex-wrap items-center gap-2.5 sm:gap-3 mt-3 sm:mt-0">
+          <div className="flex flex-col sm:flex-row gap-2 shrink-0">
+            {next ? (
+              <button
+                onClick={next.onClick}
+                className="flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-white text-indigo-800 font-bold text-sm shadow-md hover:bg-indigo-50 active:scale-[0.98] transition-all"
+              >
+                Tiếp tục: {next.title}
+                <ArrowRight className="w-4 h-4" />
+              </button>
+            ) : (
+              !dayFinished && (
+                <button
+                  onClick={() => onMarkDayDone(todayLesson.day)}
+                  className="flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-white font-bold text-sm shadow-md active:scale-[0.98] transition-all"
+                >
+                  <CheckCircle2 className="w-4 h-4" /> Xong Ngày {todayLesson.day}
+                </button>
+              )
+            )}
             <button
               onClick={onOpenTimer}
-              className="w-full sm:w-auto flex items-center justify-center gap-2 px-4 py-3 bg-white/10 hover:bg-white/20 active:bg-white/30 text-white font-semibold text-xs sm:text-sm rounded-xl border border-white/20 transition-all"
+              className="flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 font-semibold text-sm transition-all"
             >
-              <Clock className="w-4 h-4 text-sky-300" />
-              <span>Bật Phòng Tập Trung 1-1.5h</span>
+              <Clock className="w-4 h-4 text-sky-300" /> Hẹn giờ tập trung
             </button>
           </div>
         </div>
-      </div>
-
-      {/* Today's plan: the one place a learner needs — three steps, each one click away */}
-      <div id="today-plan" className="bg-white rounded-3xl border-2 border-indigo-200 shadow-sm p-4 sm:p-6 space-y-4">
-        <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-2">
-          <div className="min-w-0">
-            <div className="flex items-center gap-2 mb-1 flex-wrap">
-              <span className="px-2.5 py-0.5 text-[10px] sm:text-xs font-bold bg-indigo-600 text-white rounded-md">
-                HÔM NAY · NGÀY {todayLesson.day}/40
-              </span>
-              <span className="text-[11px] sm:text-xs font-medium text-slate-500">khoảng {todayLesson.durationMinutes} phút</span>
-            </div>
-            <h2 className="text-base sm:text-xl font-bold text-slate-900 leading-snug">{todayLesson.title}</h2>
+        <div className="relative mt-5">
+          <div className="flex justify-between text-[11px] text-indigo-200 mb-1">
+            <span>Lộ trình 40 ngày</span>
+            <span>
+              {completedCount}/{TOTAL_DAYS} ngày
+            </span>
           </div>
-          <button
-            onClick={() => onSelectDay(todayLesson.day)}
-            className="self-start shrink-0 text-xs font-bold text-indigo-600 hover:text-indigo-800 hover:underline"
-          >
-            Chi tiết ngày →
+          <div className="h-1.5 rounded-full bg-white/15 overflow-hidden">
+            <div className="h-full rounded-full bg-gradient-to-r from-sky-300 to-emerald-300 transition-all" style={{ width: `${(completedCount / TOTAL_DAYS) * 100}%` }} />
+          </div>
+        </div>
+      </section>
+
+      {/* The day's steps */}
+      <section id="today-plan" className="bg-white rounded-3xl border border-slate-200 shadow-sm p-4 sm:p-6 space-y-4">
+        <div className="flex items-center justify-between gap-2">
+          <h2 className="text-base sm:text-lg font-extrabold text-slate-900">Các bước hôm nay</h2>
+          <button onClick={() => onSelectDay(todayLesson.day)} className="text-xs font-bold text-indigo-600 hover:text-indigo-800 flex items-center gap-1">
+            Chi tiết ngày <ArrowRight className="w-3.5 h-3.5" />
           </button>
         </div>
 
-        <DaySteps
-          lesson={todayLesson}
-          progress={todayProgress}
-          onViewTrick={onViewTrick}
-          onStartDrill={onStartDrill}
-          onStudyWords={onStudyWords}
-          onStartFullTest={onStartFullTest}
-        />
+        <DaySteps {...stepProps} />
 
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pt-1">
-          <p className="text-[11px] text-slate-500">
-            Làm lần lượt 1 → 2 → 3, xong thì bấm “Xong Ngày {todayLesson.day}” để sang ngày tiếp theo.
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pt-1 border-t border-slate-100">
+          <p className="text-[11px] text-slate-500 pt-2 sm:pt-3">
+            Bấm vào từng bước để mở đúng chỗ cần học. Xong hết thì bấm “Xong Ngày {todayLesson.day}”.
           </p>
           <button
             onClick={() => onMarkDayDone(todayLesson.day)}
-            className={`shrink-0 px-4 py-2.5 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 transition-all ${
-              allStepsDone
+            disabled={dayFinished}
+            className={`sm:mt-3 shrink-0 px-4 py-2.5 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 transition-all ${
+              dayFinished
+                ? 'bg-emerald-50 text-emerald-700 border border-emerald-200 cursor-default'
+                : todayProgress.allDone
                 ? 'bg-emerald-600 hover:bg-emerald-700 text-white shadow-md'
                 : 'bg-white border border-slate-200 text-slate-700 hover:border-emerald-300 hover:text-emerald-700'
             }`}
           >
             <CheckCircle2 className="w-4 h-4" />
-            Xong Ngày {todayLesson.day}
+            {dayFinished ? `Đã xong Ngày ${todayLesson.day}` : `Xong Ngày ${todayLesson.day}`}
           </button>
         </div>
-      </div>
+      </section>
 
-      {/* KPI Stats Grid */}
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
-        {/* Estimated Score */}
-        <div className="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200 shadow-sm card-hover flex flex-col justify-between">
-          <div>
-            <div className="flex items-center justify-between mb-2">
-              <span className="text-[10px] sm:text-xs font-semibold text-slate-500 uppercase tracking-wider">Điểm Thi Thử</span>
-              <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-emerald-50 text-emerald-600 flex items-center justify-center">
-                <TrendingUp className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
-              </div>
-            </div>
-            <div className="flex items-baseline gap-1.5 sm:gap-2">
-              <span className="text-xl sm:text-3xl font-black text-slate-900">
-                {latestScore ? latestScore.totalScore : 'Chưa thi'}
-              </span>
-              {scoreDelta !== null && scoreDelta !== 0 ? (
-                <span className={`text-[10px] sm:text-xs font-bold ${scoreDelta > 0 ? 'text-emerald-600' : 'text-rose-600'}`}>
-                  {scoreDelta > 0 ? '▲' : '▼'} {Math.abs(scoreDelta)}
+      {/* Key numbers — each opens the place to improve it */}
+      <section className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+        {tiles.map(tile => {
+          const Icon = tile.icon;
+          return (
+            <button
+              key={tile.label}
+              onClick={tile.onClick}
+              className="text-left bg-white p-4 rounded-2xl border border-slate-200 shadow-sm hover:border-indigo-200 hover:shadow-md active:scale-[0.99] transition-all"
+            >
+              <span className="flex items-center justify-between">
+                <span className="text-[11px] font-semibold text-slate-500 uppercase tracking-wide">{tile.label}</span>
+                <span className={`w-7 h-7 rounded-lg flex items-center justify-center ${tile.tone}`}>
+                  <Icon className="w-4 h-4" />
                 </span>
-              ) : (
-                <span className="text-[10px] sm:text-xs font-bold text-emerald-600">Aim 700+</span>
-              )}
-            </div>
-          </div>
-          <div className="mt-2 text-[10px] sm:text-[11px] text-slate-500 flex items-center justify-between">
-            {latestScore ? (
-              <>
-                <span>L: {latestScore.listeningScore}</span>
-                <span>R: {latestScore.readingScore}</span>
-              </>
-            ) : (
-              <span 
-                onClick={() => onNavigate('practice')}
-                className="text-indigo-600 font-bold hover:underline cursor-pointer"
-              >
-                Vào thi thử ngay →
               </span>
-            )}
-          </div>
-        </div>
-
-        {/* Study Streak */}
-        <div className="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200 shadow-sm card-hover flex flex-col justify-between">
-          <div>
-            <div className="flex items-center justify-between mb-2">
-              <span className="text-[10px] sm:text-xs font-semibold text-slate-500 uppercase tracking-wider">Chuỗi Học</span>
-              <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-orange-50 text-orange-600 flex items-center justify-center">
-                <Flame className="w-3.5 h-3.5 sm:w-4 sm:h-4 fill-orange-500" />
-              </div>
-            </div>
-            <div className="flex items-baseline gap-1.5 sm:gap-2">
-              <span className="text-xl sm:text-3xl font-black text-slate-900">{userProgress.streak || 0}</span>
-              <span className="text-[10px] sm:text-xs font-bold text-orange-600">Ngày</span>
-            </div>
-          </div>
-          <p className="mt-2 text-[10px] sm:text-[11px] text-slate-500 truncate">
-            {userProgress.streak === 0
-              ? 'Học hôm nay để bắt đầu chuỗi!'
-              : studiedToday
-              ? '✓ Đã học hôm nay'
-              : '⚠ Học hôm nay để giữ chuỗi!'}
-          </p>
-        </div>
-
-        {/* Roadmap Progress */}
-        <div className="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200 shadow-sm card-hover flex flex-col justify-between">
-          <div>
-            <div className="flex items-center justify-between mb-2">
-              <span className="text-[10px] sm:text-xs font-semibold text-slate-500 uppercase tracking-wider">Lộ Trình</span>
-              <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-indigo-50 text-indigo-600 flex items-center justify-center">
-                <Target className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
-              </div>
-            </div>
-            <div className="flex items-baseline gap-1.5 sm:gap-2">
-              <span className="text-xl sm:text-3xl font-black text-slate-900">{completedCount}/40</span>
-              <span className="text-[10px] sm:text-xs font-bold text-indigo-600">{Math.round((completedCount / 40) * 100)}%</span>
-            </div>
-          </div>
-          <div className="w-full bg-slate-100 rounded-full h-1.5 mt-2 overflow-hidden">
-            <div 
-              className="bg-indigo-600 h-full rounded-full transition-all duration-500" 
-              style={{ width: `${Math.max(2, (completedCount / 40) * 100)}%` }} 
-            />
-          </div>
-        </div>
-
-        {/* Error Notebook */}
-        <div className="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200 shadow-sm card-hover flex flex-col justify-between">
-          <div>
-            <div className="flex items-center justify-between mb-2">
-              <span className="text-[10px] sm:text-xs font-semibold text-slate-500 uppercase tracking-wider">Sổ Câu Sai</span>
-              <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-rose-50 text-rose-600 flex items-center justify-center">
-                <AlertCircle className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
-              </div>
-            </div>
-            <div className="flex items-baseline gap-1.5 sm:gap-2">
-              <span className="text-xl sm:text-3xl font-black text-slate-900">{userProgress.errorNotebook?.length || 0}</span>
-              <span className="text-[10px] sm:text-xs font-bold text-rose-600">Câu sai</span>
-            </div>
-          </div>
-          <button 
-            onClick={() => onNavigate('notebook')}
-            className="mt-2 text-[10px] sm:text-[11px] font-bold text-rose-600 hover:text-rose-700 underline text-left truncate"
-          >
-            {userProgress.errorNotebook?.length > 0 ? 'Làm lại câu sai ngay →' : 'Chưa có câu sai'}
-          </button>
-        </div>
-      </div>
+              <span className="block mt-2 text-2xl font-black text-slate-900">{tile.value}</span>
+              <span className="block mt-1 text-[11px] text-slate-500 truncate">{tile.note}</span>
+            </button>
+          );
+        })}
+      </section>
 
       {/* Daily goal, exam countdown & activity heatmap */}
-      <StudyStatsPanel
-        userProgress={userProgress}
-        onOpenTimer={onOpenTimer}
-        onSetGoal={onSetGoal}
-        onSetExamDate={onSetExamDate}
-      />
+      <StudyStatsPanel userProgress={userProgress} onOpenTimer={onOpenTimer} onSetGoal={onSetGoal} onSetExamDate={onSetExamDate} />
 
-      {/* 4 Phases Overview */}
-      <div className="space-y-3 sm:space-y-4">
+      {/* The four phases, from the same data as the roadmap */}
+      <section className="space-y-3">
         <div className="flex items-center justify-between">
-          <div>
-            <h3 className="text-base sm:text-lg font-bold text-slate-900">Chiến Lược 4 Giai Đoạn (40 Ngày)</h3>
-            <p className="text-xs text-slate-500">Từ nền tảng sẵn có đến phản xạ 700+ TOEIC</p>
-          </div>
-          <button
-            onClick={() => onNavigate('roadmap')}
-            className="text-xs font-bold text-indigo-600 hover:text-indigo-700 flex items-center gap-1"
-          >
-            <span>Chi tiết</span>
-            <ArrowRight className="w-3.5 h-3.5" />
+          <h3 className="text-base sm:text-lg font-extrabold text-slate-900">4 giai đoạn của lộ trình</h3>
+          <button onClick={() => onNavigate('roadmap')} className="text-xs font-bold text-indigo-600 hover:text-indigo-800 flex items-center gap-1">
+            Xem lộ trình <ArrowRight className="w-3.5 h-3.5" />
           </button>
         </div>
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
-          {/* Phase 1 */}
-          <div className="p-4 sm:p-5 rounded-2xl bg-white border border-slate-200 shadow-sm relative overflow-hidden">
-            <div className="w-1.5 bg-indigo-600 absolute left-0 top-0 bottom-0" />
-            <span className="text-[10px] font-black uppercase text-indigo-600 tracking-wider">Phase 1 • Day 1-10</span>
-            <h4 className="font-bold text-sm text-slate-900 mt-1 mb-1.5">High-Frequency Core</h4>
-            <p className="text-xs text-slate-500 leading-relaxed mb-3">
-              Ăn trọn điểm Part 1, Part 2 và 15 dạng ngữ pháp Part 5 chiếm 75% đề thi.
-            </p>
-            <div className="flex items-center gap-1 text-[11px] font-bold text-emerald-600">
-              <CheckCircle2 className="w-3.5 h-3.5" />
-              <span>Mục tiêu: Đạt mốc 550-600</span>
-            </div>
-          </div>
-
-          {/* Phase 2 */}
-          <div className="p-4 sm:p-5 rounded-2xl bg-white border border-slate-200 shadow-sm relative overflow-hidden">
-            <div className="w-1.5 bg-sky-500 absolute left-0 top-0 bottom-0" />
-            <span className="text-[10px] font-black uppercase text-sky-600 tracking-wider">Phase 2 • Day 11-25</span>
-            <h4 className="font-bold text-sm text-slate-900 mt-1 mb-1.5">Listening &amp; Speed Reading</h4>
-            <p className="text-xs text-slate-500 leading-relaxed mb-3">
-              Kỹ thuật bắt Paraphrase Part 3, 4 và Skimming/Scanning Part 7.
-            </p>
-            <div className="flex items-center gap-1 text-[11px] font-bold text-sky-600">
-              <TrendingUp className="w-3.5 h-3.5" />
-              <span>Mục tiêu: Đạt mốc 600-650</span>
-            </div>
-          </div>
-
-          {/* Phase 3 */}
-          <div className="p-4 sm:p-5 rounded-2xl bg-white border border-slate-200 shadow-sm relative overflow-hidden">
-            <div className="w-1.5 bg-amber-500 absolute left-0 top-0 bottom-0" />
-            <span className="text-[10px] font-black uppercase text-amber-600 tracking-wider">Phase 3 • Day 26-34</span>
-            <h4 className="font-bold text-sm text-slate-900 mt-1 mb-1.5">700+ Barrier Breakers</h4>
-            <p className="text-xs text-slate-500 leading-relaxed mb-3">
-              Chinh phục đoạn đôi, đoạn ba (Cross-reference), câu hỏi ngụ ý.
-            </p>
-            <div className="flex items-center gap-1 text-[11px] font-bold text-amber-600">
-              <Award className="w-3.5 h-3.5" />
-              <span>Mục tiêu: Vượt ngưỡng 650+</span>
-            </div>
-          </div>
-
-          {/* Phase 4 */}
-          <div className="p-4 sm:p-5 rounded-2xl bg-white border border-slate-200 shadow-sm relative overflow-hidden">
-            <div className="w-1.5 bg-rose-500 absolute left-0 top-0 bottom-0" />
-            <span className="text-[10px] font-black uppercase text-rose-600 tracking-wider">Phase 4 • Day 35-40</span>
-            <h4 className="font-bold text-sm text-slate-900 mt-1 mb-1.5">Full Simulation &amp; Pacing</h4>
-            <p className="text-xs text-slate-500 leading-relaxed mb-3">
-              Luyện đề Full Test 120 phút format ETS / Study4, kỷ luật 54p Part 7.
-            </p>
-            <div className="flex items-center gap-1 text-[11px] font-bold text-rose-600">
-              <Zap className="w-3.5 h-3.5" />
-              <span>Mục tiêu: Vững vàng 700+</span>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      {/* Featured High-Success Tricks Sneak Peek */}
-      <div className="bg-gradient-to-r from-amber-50 to-orange-50 border border-amber-200/80 rounded-3xl p-5 sm:p-8">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
-          <div className="flex items-center gap-2">
-            <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-xl bg-amber-500 text-white flex items-center justify-center shadow-sm shrink-0">
-              <Zap className="w-3.5 h-3.5 sm:w-4 sm:h-4 fill-white" />
-            </div>
-            <div>
-              <h3 className="font-bold text-slate-900 text-sm sm:text-lg">Bộ Mẹo Thực Chiến Tỉ Lệ Đúng &gt;95%</h3>
-              <p className="text-[11px] sm:text-xs text-slate-600">Những quy luật bất thành văn của ETS giúp bạn tiết kiệm 50% thời gian</p>
-            </div>
-          </div>
-          <button
-            onClick={() => onNavigate('tricks')}
-            className="text-xs font-bold text-amber-700 hover:text-amber-800 underline self-start sm:self-auto"
-          >
-            Tất cả mẹo →
-          </button>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-3 sm:gap-4">
-          {highSuccessTricks.slice(0, 2).map((trick) => (
-            <div 
-              key={trick.id}
-              onClick={() => onNavigate('tricks')}
-              className="p-4 bg-white/90 backdrop-blur-sm rounded-2xl border border-amber-200/60 shadow-sm cursor-pointer hover:border-amber-400 transition-colors"
-            >
-              <div className="flex items-center justify-between mb-1.5">
-                <span className="px-2 py-0.5 text-[10px] font-bold uppercase rounded bg-amber-100 text-amber-800">
-                  {trick.part.toUpperCase()}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+          {ROADMAP_PHASES.map(p => {
+            const total = p.to - p.from + 1;
+            const done = ROADMAP_DAYS.filter(d => d.day >= p.from && d.day <= p.to && completedDays.has(d.day)).length;
+            const current = phase?.phase === p.phase;
+            return (
+              <button
+                key={p.phase}
+                onClick={() => onSelectDay(current ? todayLesson.day : p.from)}
+                className={`text-left p-4 rounded-2xl border transition-all hover:shadow-md ${
+                  current ? 'bg-indigo-50 border-indigo-300 ring-1 ring-indigo-200' : 'bg-white border-slate-200 hover:border-indigo-200'
+                }`}
+              >
+                <span className="flex items-center justify-between">
+                  <span className={`text-[11px] font-bold uppercase tracking-wide ${current ? 'text-indigo-700' : 'text-slate-500'}`}>
+                    Giai đoạn {p.phase} · Ngày {p.from}–{p.to}
+                  </span>
+                  {done === total ? (
+                    <Trophy className="w-4 h-4 text-amber-500" />
+                  ) : current ? (
+                    <span className="text-[10px] font-bold text-indigo-700 bg-white px-1.5 py-0.5 rounded">Đang học</span>
+                  ) : null}
                 </span>
-                <span className="text-xs font-black text-emerald-600 flex items-center gap-1">
-                  ✓ {trick.successRate}% Success
+                <span className="block mt-1 font-bold text-sm text-slate-900">{p.name}</span>
+                <span className="block mt-1 text-xs text-slate-500 leading-snug line-clamp-2">{p.goal}</span>
+                <span className="mt-3 flex items-center gap-2">
+                  <span className="flex-1 h-1.5 rounded-full bg-slate-100 overflow-hidden">
+                    <span className="block h-full rounded-full bg-indigo-500" style={{ width: `${(done / total) * 100}%` }} />
+                  </span>
+                  <span className="text-[11px] font-semibold text-slate-500">
+                    {done}/{total}
+                  </span>
                 </span>
-              </div>
-              <h5 className="font-bold text-xs sm:text-sm text-slate-900 mb-1">{trick.title}</h5>
-              <p className="text-[11px] sm:text-xs text-slate-600 line-clamp-2">{trick.tagline}</p>
-            </div>
-          ))}
+              </button>
+            );
+          })}
         </div>
-      </div>
+      </section>
 
-      {/* Reset Progress Confirmation if needed */}
       {onResetProgress && (
         <div className="flex justify-center pt-2">
           <button
@@ -396,7 +286,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
             className="text-xs text-slate-400 hover:text-rose-600 flex items-center gap-1.5 transition-colors"
           >
             <RotateCcw className="w-3.5 h-3.5" />
-            <span>Đặt Lại Tiến Độ Học Tập Về Ban Đầu</span>
+            <span>Đặt lại tiến độ học tập về ban đầu</span>
           </button>
         </div>
       )}

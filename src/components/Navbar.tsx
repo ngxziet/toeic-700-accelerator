@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useEffect, useRef } from 'react';
+import React from 'react';
 import { 
   Flame, 
   Target, 
@@ -11,7 +11,8 @@ import {
   Layers, 
   Clock, 
   Sparkles,
-  UserCircle2
+  UserCircle2,
+  SpellCheck
 } from 'lucide-react';
 import type { CloudState } from '../lib/cloudSync';
 import { UserProgress } from '../types/toeic';
@@ -51,21 +52,16 @@ export const Navbar: React.FC<NavbarProps> = ({
 }) => {
   const wrongCount = userProgress.errorNotebook?.length || 0;
   const studiedToday = userProgress.lastActiveDate === toDateKey();
-  const mobileNavRef = useRef<HTMLDivElement>(null);
-
-  // Keep the active tab visible in the mobile horizontal scroller
-  useEffect(() => {
-    const active = mobileNavRef.current?.querySelector<HTMLElement>('[aria-current="page"]');
-    active?.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'smooth' });
-  }, [currentTab]);
-
+  // `short` is the label under the icon in the phone / tablet tab grid, where all seven
+  // tabs must fit side by side without scrolling.
   const navItems = [
-    { id: 'dashboard', label: 'Tổng Quan', icon: Target },
-    { id: 'roadmap', label: 'Lộ Trình', icon: BookOpen },
-    { id: 'tricks', label: 'Mẹo Bẫy', icon: Lightbulb },
-    { id: 'practice', label: 'Phòng Thi', icon: FileText },
-    { id: 'notebook', label: 'Sổ Câu Sai', icon: AlertCircle, badge: wrongCount > 0 ? wrongCount : undefined },
-    { id: 'vocab', label: 'Từ Vựng', icon: Layers },
+    { id: 'dashboard', label: 'Hôm Nay', short: 'Hôm nay', icon: Target },
+    { id: 'roadmap', label: 'Lộ Trình', short: 'Lộ trình', icon: BookOpen },
+    { id: 'practice', label: 'Phòng Thi', short: 'Phòng thi', icon: FileText },
+    { id: 'vocab', label: 'Từ Vựng', short: 'Từ vựng', icon: Layers },
+    { id: 'grammar', label: 'Ngữ Pháp', short: 'Ngữ pháp', icon: SpellCheck },
+    { id: 'tricks', label: 'Mẹo', short: 'Mẹo', icon: Lightbulb },
+    { id: 'notebook', label: 'Sổ Câu Sai', short: 'Câu sai', icon: AlertCircle, badge: wrongCount > 0 ? wrongCount : undefined },
   ];
 
   return (
@@ -89,12 +85,12 @@ export const Navbar: React.FC<NavbarProps> = ({
                   700+
                 </span>
               </div>
-              <p className="hidden sm:block lg:hidden xl:block text-[11px] text-slate-500 font-medium">80/20 High Frequency &amp; Battle Tricks</p>
+              <p className="hidden sm:block text-[11px] text-slate-500 font-medium">Lộ trình 40 ngày đến 700+</p>
             </div>
           </div>
 
           {/* Desktop Nav Items */}
-          <nav className="hidden lg:flex items-center gap-1">
+          <nav className="hidden xl:flex items-center gap-1">
             {navItems.map((item) => {
               const Icon = item.icon;
               const isActive = currentTab === item.id;
@@ -105,13 +101,13 @@ export const Navbar: React.FC<NavbarProps> = ({
                   aria-current={isActive ? 'page' : undefined}
                   title={item.label}
                   aria-label={item.label}
-                  className={`relative flex items-center gap-1.5 px-2 xl:px-3 py-2 text-xs whitespace-nowrap font-semibold rounded-lg transition-all ${
+                  className={`relative flex items-center gap-1.5 px-3 py-2 text-xs whitespace-nowrap font-semibold rounded-lg transition-all ${
                     isActive
                       ? 'bg-indigo-50 text-indigo-700 border border-indigo-200 shadow-sm'
                       : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100'
                   }`}
                 >
-                  <Icon className={`hidden xl:block w-4 h-4 ${isActive ? 'text-indigo-600' : 'text-slate-400'}`} />
+                  <Icon className={`w-4 h-4 ${isActive ? 'text-indigo-600' : 'text-slate-400'}`} />
                   <span>{item.label}</span>
                   {item.badge !== undefined && (
                     <span className="ml-1 px-1.5 py-0.5 text-[10px] font-bold bg-rose-500 text-white rounded-full">
@@ -179,8 +175,8 @@ export const Navbar: React.FC<NavbarProps> = ({
         </div>
       </div>
 
-      {/* Mobile Horizontal Nav Scroller with Momentum Scrolling */}
-      <div ref={mobileNavRef} className="lg:hidden flex items-center gap-1.5 overflow-x-auto px-3 py-2 bg-slate-50/95 border-t border-slate-200 scrollbar-none touch-pan-x">
+      {/* Phone / tablet tabs: all seven visible at once, icon above a short label */}
+      <nav className="xl:hidden grid grid-cols-7 border-t border-slate-200 bg-white/95 px-1 sm:px-4">
         {navItems.map((item) => {
           const Icon = item.icon;
           const isActive = currentTab === item.id;
@@ -189,25 +185,30 @@ export const Navbar: React.FC<NavbarProps> = ({
               key={item.id}
               onClick={() => setCurrentTab(item.id)}
               aria-current={isActive ? 'page' : undefined}
-              className={`flex items-center gap-1 px-3 py-1.5 text-xs font-medium whitespace-nowrap rounded-xl transition-all shrink-0 ${
-                isActive
-                  ? 'bg-indigo-600 text-white font-bold shadow-sm'
-                  : 'bg-white text-slate-700 border border-slate-200/90 active:bg-slate-100'
+              aria-label={item.label}
+              className={`relative flex flex-col items-center justify-center gap-0.5 py-1.5 sm:py-2 transition-colors ${
+                isActive ? 'text-indigo-700' : 'text-slate-500 active:text-slate-800'
               }`}
             >
-              <Icon className="w-3.5 h-3.5" />
-              <span>{item.label}</span>
-              {item.badge !== undefined && (
-                <span className={`text-[10px] px-1.5 py-0.5 rounded-full font-bold ${
-                  isActive ? 'bg-white text-indigo-700' : 'bg-rose-500 text-white'
-                }`}>
-                  {item.badge}
-                </span>
-              )}
+              <span
+                className={`relative flex items-center justify-center w-9 h-7 sm:w-11 rounded-full transition-colors ${
+                  isActive ? 'bg-indigo-100' : ''
+                }`}
+              >
+                <Icon className="w-[18px] h-[18px]" strokeWidth={isActive ? 2.4 : 2} />
+                {item.badge !== undefined && (
+                  <span className="absolute -top-1 right-0 min-w-[16px] h-4 px-1 text-[9px] leading-4 font-bold bg-rose-500 text-white rounded-full text-center">
+                    {item.badge > 99 ? '99+' : item.badge}
+                  </span>
+                )}
+              </span>
+              <span className={`text-[10px] sm:text-[11px] leading-tight whitespace-nowrap ${isActive ? 'font-bold' : 'font-medium'}`}>
+                {item.short}
+              </span>
             </button>
           );
         })}
-      </div>
+      </nav>
     </header>
   );
 };

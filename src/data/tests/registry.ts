@@ -1,5 +1,6 @@
 import { ExamTest, Question } from '../../types/toeic';
 import { PRACTICE_QUESTIONS } from '../questionsData';
+import { VOCAB_QUIZ_PREFIX, vocabQuizQuestion } from '../vocabQuiz';
 
 export type TestLevel = 'easy' | 'medium' | 'hard';
 
@@ -158,13 +159,29 @@ export function testIdForQuestion(questionId: string): string | null {
   return m ? `full-${m[1].padStart(2, '0')}` : null;
 }
 
-/** Synchronous lookup; full-test questions are only known once their test has been loaded. */
+/**
+ * Synchronous lookup. Full-test ("t01-…") and grammar ("g-…") questions are only known once
+ * loaded; vocabulary-check questions ("vq-…") are generated from the word list.
+ */
 export function findQuestion(id: string): Question | undefined {
-  return PRACTICE_BY_ID.get(id) ?? loadedQuestions.get(id);
+  return PRACTICE_BY_ID.get(id) ?? loadedQuestions.get(id) ?? (id.startsWith(VOCAB_QUIZ_PREFIX) ? vocabQuizQuestion(id) : undefined);
 }
 
-/** Load whichever tests the given question ids belong to. */
+let grammarLoad: Promise<void> | null = null;
+/** The grammar lessons and quizzes live in their own chunk. */
+export function loadGrammarQuestions(): Promise<void> {
+  if (!grammarLoad) {
+    grammarLoad = import('../grammar/bank').then(m => {
+      m.GRAMMAR_QUESTIONS.forEach(q => loadedQuestions.set(q.id, q));
+    });
+    grammarLoad.catch(() => (grammarLoad = null));
+  }
+  return grammarLoad;
+}
+
+/** Load whichever tests (and the grammar bank) the given question ids belong to. */
 export async function ensureQuestionsLoaded(ids: string[]): Promise<void> {
   const testIds = new Set(ids.map(testIdForQuestion).filter((t): t is string => !!t && !!FULL_TESTS.find(f => f.id === t)));
-  await Promise.all(Array.from(testIds).map(loadFullTest));
+  const needsGrammar = ids.some(id => id.startsWith('g-'));
+  await Promise.all([...Array.from(testIds).map(loadFullTest), ...(needsGrammar ? [loadGrammarQuestions()] : [])]);
 }
