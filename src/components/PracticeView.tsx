@@ -36,6 +36,7 @@ import { Question, ExamTest, UserProgress, ToeicPart } from '../types/toeic';
 import { PRACTICE_QUESTIONS, MOCK_TESTS } from '../data/questionsData';
 import { AudioService, SPEECH_ERROR_MESSAGES } from '../lib/audioService';
 import { FULL_TESTS, LEVEL_INFO, PLANNED_TEST_COUNT, ensureQuestionsLoaded, findQuestion, loadFullTest } from '../data/tests/registry';
+import { PracticeClock } from './PracticeClock';
 
 interface PracticeViewProps {
   userProgress: UserProgress;
@@ -140,6 +141,8 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
   const [revealedExplanations, setRevealedExplanations] = useState<Record<string, boolean>>({});
   const [testCompleted, setTestCompleted] = useState<boolean>(false);
   const [timeSpent, setTimeSpent] = useState<number>(0);
+  const [testStartedAt, setTestStartedAt] = useState<number | null>(null);
+  const finishRecorded = useRef(false);
   const [audioSpeed, setAudioSpeed] = useState<number>(1.0);
   const [isPlayingAudio, setIsPlayingAudio] = useState<boolean>(false);
   const [showScript, setShowScript] = useState<boolean>(false);
@@ -226,26 +229,13 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
   // Stop audio when leaving the practice tab entirely
   useEffect(() => () => AudioService.stop(), []);
 
-  // Timer for test
-  useEffect(() => {
-    let timer: NodeJS.Timeout;
-    if (activeTest && !testCompleted) {
-      timer = setInterval(() => {
-        setTimeSpent(prev => prev + 1);
-      }, 1000);
-    }
-    return () => clearInterval(timer);
-  }, [activeTest, testCompleted]);
-
-  // Exam mode counts down from the test's time limit and hands the test in at zero.
   const timeLimitSeconds = activeTest && isExamMode ? activeTest.durationMinutes * 60 : null;
-  const secondsLeft = timeLimitSeconds !== null ? Math.max(0, timeLimitSeconds - timeSpent) : null;
-  useEffect(() => {
-    if (timeLimitSeconds !== null && !testCompleted && timeSpent >= timeLimitSeconds) {
-      handleFinishTest();
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [timeSpent, timeLimitSeconds, testCompleted]);
+
+  const resetTestClock = () => {
+    finishRecorded.current = false;
+    setTestStartedAt(Date.now());
+    setTimeSpent(0);
+  };
 
   // Audio synthesis player
   const handlePlayAudio = () => {
@@ -377,6 +367,11 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
   };
 
   const handleFinishTest = () => {
+    if (finishRecorded.current) return;
+    finishRecorded.current = true;
+    const elapsed = activeTest && testStartedAt !== null ? Math.max(0, Math.floor((Date.now() - testStartedAt) / 1000)) : 0;
+    const duration = timeLimitSeconds === null ? elapsed : Math.min(elapsed, timeLimitSeconds);
+    setTimeSpent(duration);
     setTestCompleted(true);
     AudioService.stop();
     setIsPlayingAudio(false);
@@ -397,7 +392,7 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
       totalScore: scores.totalScore,
       correctCount: scores.correctCount,
       totalCount: scores.totalCount,
-      timeSpentSeconds: timeSpent
+      timeSpentSeconds: duration
     });
   };
 
@@ -422,7 +417,7 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
       setRevealedExplanations({});
       setFlaggedIds([]);
       setTestCompleted(false);
-      setTimeSpent(0);
+      resetTestClock();
     } catch {
       alert('Không tải được đề. Kiểm tra kết nối mạng rồi thử lại (đề đã mở một lần sẽ dùng được khi offline).');
     } finally {
@@ -455,7 +450,7 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
     setUserAnswers({});
     setRevealedExplanations({});
     setTestCompleted(false);
-    setTimeSpent(0);
+    resetTestClock();
   };
 
   // ==========================================
@@ -620,7 +615,7 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
                         setUserAnswers({});
                         setRevealedExplanations({});
                         setTestCompleted(false);
-                        setTimeSpent(0);
+                        resetTestClock();
                       }}
                       className="flex-1 py-3 bg-indigo-600 hover:bg-indigo-700 active:scale-[0.98] text-white font-bold text-xs rounded-xl shadow-md transition-all text-center flex items-center justify-center gap-1.5"
                     >
@@ -636,7 +631,7 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
                         setUserAnswers({});
                         setRevealedExplanations({});
                         setTestCompleted(false);
-                        setTimeSpent(0);
+                        resetTestClock();
                       }}
                       className="px-3.5 py-3 bg-slate-100 hover:bg-slate-200 active:bg-slate-300 text-slate-700 font-semibold text-xs rounded-xl transition-all"
                       title="Luyện tập xem đáp án ngay"
@@ -775,6 +770,7 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
                       setUserAnswers({});
                       setRevealedExplanations({});
                       setTestCompleted(false);
+                      resetTestClock();
                     }}
                     className="p-4 sm:p-5 rounded-2xl bg-slate-50 hover:bg-amber-50 active:bg-amber-100 border border-slate-200 hover:border-amber-300 transition-all cursor-pointer group"
                   >
@@ -893,23 +889,13 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
           </button>
 
           {/* Test Timer */}
-          <div
-            className={`flex items-center gap-1 px-2.5 py-1.5 text-white rounded-xl text-xs font-mono font-bold ${
-              secondsLeft !== null && secondsLeft <= 300 ? 'bg-rose-600' : 'bg-slate-900'
-            }`}
-            title={secondsLeft !== null ? 'Thời gian còn lại — hết giờ bài sẽ tự nộp' : 'Thời gian đã làm'}
-          >
-            <Clock className="w-3 h-3 text-indigo-200" />
-            <span>
-              {(() => {
-                const s = secondsLeft ?? timeSpent;
-                const h = Math.floor(s / 3600);
-                const mm = String(Math.floor((s % 3600) / 60)).padStart(2, '0');
-                const ss = String(s % 60).padStart(2, '0');
-                return h > 0 ? `${h}:${mm}:${ss}` : `${mm}:${ss}`;
-              })()}
-            </span>
-          </div>
+          <PracticeClock
+            key={testStartedAt}
+            startedAt={activeTest ? testStartedAt : null}
+            limitSeconds={timeLimitSeconds}
+            finishedSeconds={testCompleted ? timeSpent : null}
+            onExpire={handleFinishTest}
+          />
 
           {/* Flag button */}
           <button
@@ -1319,7 +1305,7 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
       )}
 
       {/* Bottom Floating Question Palette with Mobile Safe Area */}
-      <div className="fixed bottom-0 left-0 right-0 z-30 bg-white/95 backdrop-blur-md border-t border-slate-200 py-2 sm:py-2.5 px-3 sm:px-4 shadow-lg pb-[calc(env(safe-area-inset-bottom,0px)+0.5rem)]">
+      <div className="fixed bottom-0 left-0 right-0 z-30 bg-white lg:bg-white/95 lg:backdrop-blur-md border-t border-slate-200 py-2 sm:py-2.5 px-3 sm:px-4 shadow-lg pb-[calc(env(safe-area-inset-bottom,0px)+0.5rem)]">
         <div className="max-w-7xl mx-auto flex items-center justify-between gap-2 sm:gap-4">
           <div className="flex items-center gap-1.5 overflow-x-auto scrollbar-none py-0.5 touch-pan-x">
             {questionsList.map((q, idx) => {
@@ -1436,6 +1422,8 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
                 onClick={() => {
                   // Review mode: show the key for every question, including skipped ones.
                   setRevealedExplanations(Object.fromEntries(questionsList.map(q => [q.id, true])));
+                  finishRecorded.current = false;
+                  if (activeTest) setTestStartedAt(Date.now() - timeSpent * 1000);
                   setTestCompleted(false);
                   setIsExamMode(false);
                   setCurrentIndex(0);

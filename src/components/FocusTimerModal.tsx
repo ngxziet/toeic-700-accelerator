@@ -60,15 +60,20 @@ export const FocusTimerModal: React.FC<FocusTimerModalProps> = ({
     }
     if (!isRunning) {
       endAtRef.current = Date.now() + timeLeft * 1000;
+    } else {
+      setTimeLeft(Math.max(0, Math.ceil((endAtRef.current - Date.now()) / 1000)));
     }
     setIsRunning(r => !r);
   };
 
   useEffect(() => {
     if (!isRunning) return;
+    let timer: number | undefined;
 
     const tick = () => {
-      const remaining = Math.max(0, Math.ceil((endAtRef.current - Date.now()) / 1000));
+      window.clearTimeout(timer);
+      const remainingMs = Math.max(0, endAtRef.current - Date.now());
+      const remaining = Math.ceil(remainingMs / 1000);
       setTimeLeft(remaining);
 
       // Log each newly completed whole minute
@@ -85,29 +90,41 @@ export const FocusTimerModal: React.FC<FocusTimerModalProps> = ({
         AudioService.playCorrectSound();
         fireConfetti({ particleCount: 100, spread: 70, origin: { y: 0.6 } });
         if (typeof Notification !== 'undefined' && Notification.permission === 'granted' && document.hidden) {
-          new Notification('TOEIC VIBE', { body: `Hoàn thành ${selectedMinutes} phút tập trung! 🎉` });
+          const options = { body: `Hoàn thành ${selectedMinutes} phút tập trung! 🎉` };
+          const registration = navigator.serviceWorker?.getRegistration();
+          void Promise.resolve(registration).then(worker => {
+            if (worker) return worker.showNotification('TOEIC VIBE', options);
+            new Notification('TOEIC VIBE', options);
+          }).catch(() => {});
         }
+        return;
       }
+
+      // While the clock is hidden, wake up only to log the next full minute.
+      const step = isOpen && !document.hidden ? 1000 : 60_000;
+      timer = window.setTimeout(tick, remainingMs % step || step);
     };
 
     tick();
-    const interval = setInterval(tick, 1000);
     // Re-sync immediately when the user comes back to the tab
     document.addEventListener('visibilitychange', tick);
     return () => {
-      clearInterval(interval);
+      window.clearTimeout(timer);
       document.removeEventListener('visibilitychange', tick);
     };
-  }, [isRunning, totalSeconds, selectedMinutes]);
+  }, [isOpen, isRunning, totalSeconds, selectedMinutes]);
 
   // Show the countdown in the browser tab title while running
   useEffect(() => {
     if (!isRunning) return;
     const original = document.title;
-    document.title = `⏱ ${formatTime(timeLeft)} • TOEIC VIBE`;
     return () => {
       document.title = original;
     };
+  }, [isRunning]);
+
+  useEffect(() => {
+    if (isRunning) document.title = `⏱ ${formatTime(timeLeft)} • TOEIC VIBE`;
   }, [isRunning, timeLeft]);
 
   // Close on Escape

@@ -667,9 +667,10 @@ function buildRoadmap(base: DailyLesson[]): DailyLesson[] {
   const takeUnits = (part: ToeicPart, quota: number, focus: QuestionKind[], picked: string[]) => {
     const pool = poolFor(part);
     const score = (i: number) => 2 * pool.uses[i] - (pool.units[i].kinds.some(k => focus.includes(k)) ? 3 : 0);
-    const order = pool.units.map((_, i) => i).sort((a, b) => score(a) - score(b) || a - b);
+    const order = pool.units.map((_, index) => ({ index, score: score(index) }))
+      .sort((a, b) => a.score - b.score || a.index - b.index);
     let count = 0;
-    for (const i of order) {
+    for (const { index: i } of order) {
       if (count >= quota) break;
       // Don't let one long passage overshoot a small quota by much.
       if (count > 0 && count + pool.units[i].ids.length > quota + 4) continue;

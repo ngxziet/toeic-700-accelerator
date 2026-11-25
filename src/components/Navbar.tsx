@@ -65,7 +65,7 @@ export const Navbar: React.FC<NavbarProps> = ({
   ];
 
   return (
-    <header className="sticky top-0 z-40 pt-safe bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm transition-all">
+    <header className="sticky top-0 z-40 pt-safe bg-white xl:bg-white/95 xl:backdrop-blur-md border-b border-slate-200 shadow-sm">
       <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-14 sm:h-16 gap-2">
           {/* Brand Logo */}
@@ -132,7 +132,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             >
               <Flame className={`w-3.5 h-3.5 sm:w-4 sm:h-4 ${
                 userProgress.streak > 0 ? 'text-orange-500 fill-orange-500' : 'text-slate-400'
-              } ${userProgress.streak > 0 && !studiedToday ? 'animate-pulse' : ''}`} />
+              }`} />
               <span>{userProgress.streak}d</span>
             </div>
 
@@ -176,7 +176,7 @@ export const Navbar: React.FC<NavbarProps> = ({
       </div>
 
       {/* Phone / tablet tabs: all seven visible at once, icon above a short label */}
-      <nav className="xl:hidden grid grid-cols-7 border-t border-slate-200 bg-white/95 px-1 sm:px-4">
+      <nav className="xl:hidden grid grid-cols-7 border-t border-slate-200 bg-white px-1 sm:px-4">
         {navItems.map((item) => {
           const Icon = item.icon;
           const isActive = currentTab === item.id;

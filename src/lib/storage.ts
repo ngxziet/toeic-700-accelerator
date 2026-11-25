@@ -78,7 +78,7 @@ const readFromStorage = (): UserProgress => {
 // --- Change notifications & cloud-sync bookkeeping ---
 
 export type ProgressChangeSource = 'local' | 'remote';
-type Listener = (progress: UserProgress, source: ProgressChangeSource) => void;
+type Listener = (source: ProgressChangeSource) => void;
 const listeners = new Set<Listener>();
 
 /** Subscribe to every progress change. Returns an unsubscribe function. */
@@ -89,10 +89,10 @@ export const subscribeProgress = (listener: Listener): (() => void) => {
   };
 };
 
-const notify = (progress: UserProgress, source: ProgressChangeSource) => {
+const notify = (source: ProgressChangeSource) => {
   listeners.forEach(l => {
     try {
-      l(clone(progress), source);
+      l(source);
     } catch (err) {
       console.error(err);
     }
@@ -141,7 +141,7 @@ if (typeof window !== 'undefined') {
   window.addEventListener('storage', (e) => {
     if (e.key === STORAGE_KEY) {
       cache = null;
-      notify(getStoredProgress(), 'remote');
+      notify('remote');
     }
   });
 }
@@ -182,9 +182,10 @@ const logActivity = (p: UserProgress, delta: Partial<DailyActivity>): void => {
 
 export const saveProgress = (progress: UserProgress, source: ProgressChangeSource = 'local'): void => {
   if (typeof window === 'undefined') return;
-  cache = clone(progress);
+  const serialized = JSON.stringify(progress);
+  cache = JSON.parse(serialized);
   try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(progress));
+    localStorage.setItem(STORAGE_KEY, serialized);
   } catch (err) {
     console.error('Failed saving user progress to local storage', err);
   }
@@ -192,7 +193,7 @@ export const saveProgress = (progress: UserProgress, source: ProgressChangeSourc
     localRevision++;
     if (!getSyncMeta().dirty) setSyncMeta({ dirty: true });
   }
-  notify(progress, source);
+  notify(source);
 };
 
 /** Replace local progress with data that came from the cloud (does not mark it as a local change). */

@@ -26,6 +26,7 @@ const SUPABASE_ANON_KEY = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
 export const isCloudConfigured = Boolean(SUPABASE_URL && SUPABASE_ANON_KEY);
 
 const TABLE = 'user_progress';
+const AUTH_STORAGE_KEY = 'toeic_vibe_auth';
 const PUSH_DEBOUNCE_MS = 1500;
 const PERIODIC_SYNC_MS = 2 * 60 * 1000;
 
@@ -41,10 +42,13 @@ const getSupabase = (): Promise<SupabaseClient> => {
           persistSession: true,
           autoRefreshToken: true,
           detectSessionInUrl: true,
-          storageKey: 'toeic_vibe_auth',
+          storageKey: AUTH_STORAGE_KEY,
         },
       })
-    );
+    ).catch(error => {
+      clientPromise = null;
+      throw error;
+    });
   }
   return clientPromise;
 };
@@ -73,7 +77,7 @@ export interface CloudState {
 }
 
 let state: CloudState = {
-  status: isCloudConfigured ? 'loading' : 'disabled',
+  status: isCloudConfigured ? 'signed-out' : 'disabled',
   user: null,
   lastSyncedAt: null,
   error: null,
@@ -138,19 +142,21 @@ export const describeError = (err: unknown): string => {
 // Sync engine
 // ---------------------------------------------------------------------------
 
-const sameData = (a: UserProgress, b: UserProgress | null) => !!b && JSON.stringify(a) === JSON.stringify(b);
+const sameData = (a: UserProgress, b: UserProgress | null) => a === b || (!!b && JSON.stringify(a) === JSON.stringify(b));
 
 let inFlight: Promise<void> | null = null;
 let rerunRequested = false;
 
 /** Pull the cloud copy, merge with local changes if needed, and push the result. */
-export const syncNow = (): Promise<void> => {
+export const syncNow = (): Promise<void> => requestSync(false);
+
+const requestSync = (checkVersionFirst: boolean): Promise<void> => {
   if (!state.user) return Promise.resolve();
   if (inFlight) {
-    rerunRequested = true;
+    if (!checkVersionFirst) rerunRequested = true;
     return inFlight;
   }
-  inFlight = runSync().finally(() => {
+  inFlight = runSync(checkVersionFirst).finally(() => {
     inFlight = null;
     if (rerunRequested) {
       rerunRequested = false;
@@ -160,7 +166,7 @@ export const syncNow = (): Promise<void> => {
   return inFlight;
 };
 
-const runSync = async (): Promise<void> => {
+const runSync = async (checkVersionFirst: boolean): Promise<void> => {
   const user = state.user;
   if (!user) return;
   if (typeof navigator !== 'undefined' && !navigator.onLine) {
@@ -168,11 +174,24 @@ const runSync = async (): Promise<void> => {
     return;
   }
 
-  setState({ status: 'syncing', error: null });
   try {
     const sb = await getSupabase();
+    // An idle check can avoid transferring and parsing the entire progress record.
+    if (checkVersionFirst && state.status === 'synced') {
+      const before = getSyncMeta();
+      if (before.userId === user.id && before.remoteVersion && !before.dirty) {
+        const { data: version, error: versionError } = await sb.from(TABLE).select('updated_at').eq('user_id', user.id).maybeSingle();
+        if (versionError) throw versionError;
+        const after = getSyncMeta();
+        if (version?.updated_at === before.remoteVersion && after.remoteVersion === before.remoteVersion &&
+            after.userId === user.id && !after.dirty) return;
+      }
+    }
+    if (state.user?.id !== user.id) return;
+    setState({ status: 'syncing', error: null });
     const { data: row, error } = await sb.from(TABLE).select('data, updated_at').eq('user_id', user.id).maybeSingle();
     if (error) throw error;
+    if (state.user?.id !== user.id) return;
 
     const meta = getSyncMeta();
     const revisionAtRead = getLocalRevision();
@@ -212,6 +231,7 @@ const runSync = async (): Promise<void> => {
       if (upErr) throw upErr;
       version = saved.updated_at;
     }
+    if (state.user?.id !== user.id) return;
 
     const now = Date.now();
     setSyncMeta({
@@ -224,6 +244,7 @@ const runSync = async (): Promise<void> => {
     setState({ status: 'synced', lastSyncedAt: now, error: null });
     if (getSyncMeta().dirty) schedulePush();
   } catch (err) {
+    if (state.user?.id !== user.id) return;
     const offline = typeof navigator !== 'undefined' && !navigator.onLine;
     setState({ status: offline ? 'offline' : 'error', error: offline ? null : describeError(err) });
   }
@@ -231,7 +252,7 @@ const runSync = async (): Promise<void> => {
 
 let pushTimer: ReturnType<typeof setTimeout> | null = null;
 const schedulePush = () => {
-  if (!state.user) return;
+  if (!state.user || !navigator.onLine) return;
   if (pushTimer) clearTimeout(pushTimer);
   pushTimer = setTimeout(() => {
     pushTimer = null;
@@ -244,11 +265,35 @@ const schedulePush = () => {
 // ---------------------------------------------------------------------------
 
 let initialized = false;
+let periodicSync: number | undefined;
+
+const updatePeriodicSync = () => {
+  if (state.user && !document.hidden && navigator.onLine) {
+    periodicSync ??= window.setInterval(() => void requestSync(true), PERIODIC_SYNC_MS);
+  } else {
+    window.clearInterval(periodicSync);
+    periodicSync = undefined;
+  }
+};
+
+const isResumingAuth = () => {
+  const { search, hash } = window.location;
+  const callbackParams = ['code', 'access_token', 'error', 'error_description', 'error_code'];
+  if ([new URLSearchParams(search), new URLSearchParams(hash.slice(1))]
+    .some(params => callbackParams.some(key => params.has(key)))) return true;
+  try {
+    return !!localStorage.getItem(AUTH_STORAGE_KEY);
+  } catch {
+    return true;
+  }
+};
 
 /** Call once on the client. Safe to call when cloud sync is not configured. */
-export const initCloudSync = (): void => {
+export const initCloudSync = (openAccount = false): void => {
   if (initialized || typeof window === 'undefined' || !isCloudConfigured) return;
+  if (!openAccount && !isResumingAuth()) return;
   initialized = true;
+  setState({ status: 'loading', error: null });
 
   getSupabase()
     .then((sb) => {
@@ -260,31 +305,45 @@ export const initCloudSync = (): void => {
           const changed = nextUser?.id !== state.user?.id;
           if (!nextUser) {
             setState({ user: null, status: 'signed-out', passwordRecovery: false });
+            updatePeriodicSync();
             return;
           }
           setState({ user: nextUser, status: changed ? 'syncing' : state.status });
-          if (changed || event === 'SIGNED_IN') void syncNow();
+          updatePeriodicSync();
+          if (changed) void syncNow();
         }, 0);
       });
+
+      subscribeProgress(source => {
+        if (source === 'local') schedulePush();
+      });
+
+      document.addEventListener('visibilitychange', () => {
+        updatePeriodicSync();
+        if (!document.hidden && navigator.onLine) void requestSync(true);
+      });
+      window.addEventListener('online', () => {
+        updatePeriodicSync();
+        void syncNow();
+      });
+      window.addEventListener('offline', () => {
+        updatePeriodicSync();
+        if (state.user) setState({ status: 'offline' });
+      });
     })
-    .catch((err) => setState({ status: 'error', error: describeError(err) }));
-
-  // Upload shortly after every local change
-  subscribeProgress((_p, source) => {
-    if (source === 'local' && state.user) schedulePush();
-  });
-
-  // Pick up changes from other devices when coming back to the app
-  const onVisible = () => {
-    if (document.visibilityState === 'visible') void syncNow();
-  };
-  document.addEventListener('visibilitychange', onVisible);
-  window.addEventListener('online', () => void syncNow());
-  window.addEventListener('offline', () => state.user && setState({ status: 'offline' }));
-  setInterval(() => {
-    if (document.visibilityState === 'visible') void syncNow();
-  }, PERIODIC_SYNC_MS);
+    .catch(err => {
+      initialized = false;
+      setState({ status: 'error', error: describeError(err) });
+    });
 };
+
+if (typeof window !== 'undefined' && isCloudConfigured) {
+  // A signed-out tab can stay light and still pick up a login in another tab.
+  window.addEventListener('storage', event => {
+    if (event.key === AUTH_STORAGE_KEY && event.newValue) initCloudSync();
+  });
+  window.addEventListener('online', () => initCloudSync());
+}
 
 // ---------------------------------------------------------------------------
 // Account actions (used by the account modal)
@@ -292,15 +351,20 @@ export const initCloudSync = (): void => {
 
 const redirectTo = () => window.location.origin + '/';
 
+const getAccountClient = () => {
+  initCloudSync(true);
+  return getSupabase();
+};
+
 export const signInWithPassword = async (email: string, password: string) => {
-  const sb = await getSupabase();
+  const sb = await getAccountClient();
   const { error } = await sb.auth.signInWithPassword({ email, password });
   if (error) throw new Error(describeError(error));
 };
 
 /** Returns true when the user must confirm their email before signing in. */
 export const signUpWithPassword = async (email: string, password: string, name: string): Promise<boolean> => {
-  const sb = await getSupabase();
+  const sb = await getAccountClient();
   const { data, error } = await sb.auth.signUp({
     email,
     password,
@@ -316,19 +380,19 @@ export const signUpWithPassword = async (email: string, password: string, name: 
 };
 
 export const sendMagicLink = async (email: string) => {
-  const sb = await getSupabase();
+  const sb = await getAccountClient();
   const { error } = await sb.auth.signInWithOtp({ email, options: { emailRedirectTo: redirectTo() } });
   if (error) throw new Error(describeError(error));
 };
 
 export const signInWithGoogle = async () => {
-  const sb = await getSupabase();
+  const sb = await getAccountClient();
   const { error } = await sb.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: redirectTo() } });
   if (error) throw new Error(describeError(error));
 };
 
 export const sendPasswordReset = async (email: string) => {
-  const sb = await getSupabase();
+  const sb = await getAccountClient();
   const { error } = await sb.auth.resetPasswordForEmail(email, { redirectTo: redirectTo() });
   if (error) throw new Error(describeError(error));
 };

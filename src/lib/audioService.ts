@@ -119,6 +119,7 @@ export class AudioService {
   // One shared AudioContext: browsers cap how many can exist, and creating
   // a new one per click leaked contexts until sounds stopped working.
   private static audioCtx: AudioContext | null = null;
+  private static activeTones = 0;
   private static voiceCache: Record<string, SpeechSynthesisVoice | null> = {};
   private static voiceListenerAttached = false;
 
@@ -325,9 +326,6 @@ export class AudioService {
         if (!Ctor) return null;
         this.audioCtx = new Ctor();
       }
-      if (this.audioCtx.state === 'suspended') {
-        void this.audioCtx.resume();
-      }
       return this.audioCtx;
     } catch {
       return null;
@@ -350,9 +348,13 @@ export class AudioService {
       osc.onended = () => {
         osc.disconnect();
         gain.disconnect();
+        if (--this.activeTones === 0) void ctx.suspend().catch(() => {});
       };
       osc.start(t0);
+      this.activeTones++;
       osc.stop(t0 + duration);
+      // Also queue a resume when a previous tone's suspend is still pending.
+      void ctx.resume().catch(() => {});
     } catch {
       // AudioContext may be blocked before a user gesture
     }

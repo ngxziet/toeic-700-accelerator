@@ -31,6 +31,7 @@ import {
   subscribeProgress
 } from '../lib/storage';
 import { initCloudSync, useCloud } from '../lib/cloudSync';
+import { prepareOfflineStudy } from '../lib/offlineStudy';
 
 // Code-split every tab except the Dashboard (the landing tab), so the first
 // load only ships what is needed. The heavy data files (questions, vocab,
@@ -85,8 +86,8 @@ export default function Home() {
   // Cloud sync: start it, and refresh the UI whenever data arrives from
   // another device (or another tab).
   useEffect(() => {
-    const unsubscribe = subscribeProgress((progress, source) => {
-      if (source === 'remote') setUserProgress(progress);
+    const unsubscribe = subscribeProgress(source => {
+      if (source === 'remote') setUserProgress(getStoredProgress());
     });
     initCloudSync();
     return unsubscribe;
@@ -115,44 +116,9 @@ export default function Home() {
     }
   }, [currentTab]);
 
-  // Wait for the service worker to control the page before preloading the tabs
-  // so they can be cached for offline visits, including on the first visit.
-  useEffect(() => {
-    const worker = process.env.NODE_ENV === 'production' ? navigator.serviceWorker : undefined;
-    let cancelPreload: (() => void) | undefined;
-    let disposed = false;
-
-    const preload = () => {
-      [loadRoadmap, loadPractice, loadVocab, loadGrammar, loadTricks, loadNotebook, loadTimer].forEach(load => {
-        load().catch(() => {});
-      });
-    };
-
-    const schedulePreload = () => {
-      if (disposed || cancelPreload) return;
-      if (window.requestIdleCallback) {
-        const id = window.requestIdleCallback(preload, { timeout: 3000 });
-        cancelPreload = () => window.cancelIdleCallback(id);
-      } else {
-        const id = window.setTimeout(preload, 1500);
-        cancelPreload = () => window.clearTimeout(id);
-      }
-    };
-
-    if (worker) {
-      worker.addEventListener('controllerchange', schedulePreload);
-      if (worker.controller) schedulePreload();
-      worker.register('/sw.js').catch(schedulePreload);
-    } else {
-      schedulePreload();
-    }
-
-    return () => {
-      disposed = true;
-      worker?.removeEventListener('controllerchange', schedulePreload);
-      cancelPreload?.();
-    };
-  }, []);
+  useEffect(() => prepareOfflineStudy(() =>
+    Promise.all([loadRoadmap(), loadPractice(), loadVocab(), loadGrammar(), loadTricks(), loadNotebook(), loadTimer()])
+  ), []);
 
   // Scroll back to the top when switching tabs (important on mobile)
   useEffect(() => {
@@ -271,7 +237,10 @@ export default function Home() {
         }}
         userProgress={userProgress}
         onOpenTimer={openTimer}
-        onOpenAccount={() => setIsAccountOpen(true)}
+        onOpenAccount={() => {
+          initCloudSync(true);
+          setIsAccountOpen(true);
+        }}
         cloud={cloud}
       />
 
