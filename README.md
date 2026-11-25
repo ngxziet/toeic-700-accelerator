@@ -52,7 +52,7 @@ Web ứng dụng học và luyện thi TOEIC cấp tốc nhắm thẳng mục ti
    - Đăng nhập bằng Google, email + mật khẩu, hoặc link qua email; quên/đổi mật khẩu, đổi tên, xóa tài khoản.
    - Tự đồng bộ tiến độ, sổ câu sai, từ vựng, điểm thi giữa điện thoại / máy tính; học offline vẫn được, có mạng tự gộp.
    - Cài đặt: xem [SUPABASE_SETUP.md](SUPABASE_SETUP.md). Không cấu hình thì app vẫn chạy, chỉ lưu trên 1 máy.
-10. **Cài App Trên Android**: bấm **Tải APK** ở tab **Hôm nay** hoặc [tải file cài đặt TOEIC Vibe](https://toeic-700-accelerator.vercel.app/downloads/toeic-vibe.apk). Mở file đã tải và xác nhận cài đặt. Sau lần tải qua mạng, app có thể mở lại và học với nội dung đã lưu khi mất kết nối.
+10. **Cài App Trên Android**: trên web, bấm **Tải APK** ở banner đầu tab **Hôm nay** hoặc **Tải APK Android** ở chân trang. Bạn cũng có thể dùng [link tải APK trực tiếp](https://toeic-700-accelerator.vercel.app/downloads/toeic-vibe.apk). Mở file đã tải trên Android và xác nhận cài đặt. Sau lần tải qua mạng, app có thể mở lại và học với nội dung đã lưu khi mất kết nối.
 
 ## Cập nhật bản Android
 

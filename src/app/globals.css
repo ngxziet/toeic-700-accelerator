@@ -28,6 +28,12 @@ html, body {
   padding-top: env(safe-area-inset-top, 0px);
 }
 
+@media (display-mode: standalone) {
+  .browser-only {
+    display: none;
+  }
+}
+
 /* Custom Scrollbar */
 ::-webkit-scrollbar {
   width: 5px;

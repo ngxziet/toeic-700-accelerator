@@ -393,9 +393,9 @@ export default function Home() {
             <span>•</span>
             <span>Chiến Thuật 80/20 &amp; Mẹo Bẫy ETS</span>
           </div>
-          <div>
-            Kỷ luật 1 - 1.5h/ngày trong 40 ngày • Tối ưu hóa điểm số nhanh nhất
-            {' • '}
+          <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-2 sm:justify-end">
+            <span>Kỷ luật 1 - 1.5h/ngày trong 40 ngày • Tối ưu hóa điểm số nhanh nhất</span>
+            <AndroidDownload compact />
             <a href="/privacy" className="underline hover:text-indigo-600">Quyền riêng tư</a>
           </div>
         </div>

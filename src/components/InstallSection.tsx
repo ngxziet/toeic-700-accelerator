@@ -2,27 +2,39 @@
 
 import { useId, useState } from 'react';
 import { Download, Share, Smartphone } from 'lucide-react';
-import { isAndroid, promptInstall, useInstallState } from '../lib/pwaInstall';
+import { promptInstall, useInstallState } from '../lib/pwaInstall';
 
-export function AndroidDownload() {
-  const install = useInstallState();
-  if (install === 'unsupported' || install === 'installed' || !isAndroid()) return null;
+const APK_DOWNLOAD_URL = '/downloads/toeic-vibe.apk';
+
+export function AndroidDownload({ compact = false }: { compact?: boolean }) {
+  if (compact) {
+    return (
+      <a href={APK_DOWNLOAD_URL} download className="browser-only font-semibold text-indigo-700 underline hover:text-indigo-900">
+        Tải APK Android
+      </a>
+    );
+  }
 
   return (
-    <div className="mb-4 flex items-center justify-between gap-3 rounded-2xl border border-indigo-100 bg-indigo-50 px-3 py-2">
-      <div className="flex min-w-0 items-center gap-2 text-sm font-bold text-slate-800">
-        <Smartphone className="h-4 w-4 shrink-0 text-indigo-600" aria-hidden="true" />
-        TOEIC Vibe trên Android
+    <aside aria-label="Tải TOEIC Vibe cho Android" className="browser-only mb-4 flex items-center justify-between gap-3 rounded-2xl border border-indigo-200 bg-indigo-50 p-3 sm:gap-4 sm:px-4">
+      <div className="flex min-w-0 items-center gap-2.5 sm:gap-3">
+        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-white text-indigo-700 sm:h-11 sm:w-11">
+          <Smartphone className="h-5 w-5" aria-hidden="true" />
+        </span>
+        <div>
+          <p className="text-sm font-bold leading-tight text-indigo-950 sm:text-base">TOEIC Vibe cho Android</p>
+          <p className="mt-1 text-xs leading-snug text-slate-600">Mở file APK trên điện thoại để cài đặt.</p>
+        </div>
       </div>
       <a
-        href="/downloads/toeic-vibe.apk"
+        href={APK_DOWNLOAD_URL}
         download
-        className="flex min-h-11 shrink-0 items-center gap-1.5 rounded-xl bg-indigo-600 px-3 text-xs font-bold text-white hover:bg-indigo-700"
+        className="flex min-h-11 shrink-0 items-center gap-1.5 rounded-xl bg-indigo-600 px-3 text-xs font-bold text-white hover:bg-indigo-700 sm:px-4 sm:text-sm"
       >
         <Download className="h-4 w-4" aria-hidden="true" />
         Tải APK
       </a>
-    </div>
+    </aside>
   );
 }
 
