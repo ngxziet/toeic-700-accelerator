@@ -4,6 +4,7 @@ import React, { useState, useEffect } from 'react';
 import dynamic from 'next/dynamic';
 import { Navbar } from '../components/Navbar';
 import { Dashboard } from '../components/Dashboard';
+import { AndroidDownload } from '../components/InstallSection';
 import { UserProgress, VocabItem } from '../types/toeic';
 import { toDateKey } from '../lib/dates';
 import { nextLessonDay } from '../data/roadmapData';
@@ -30,7 +31,6 @@ import {
   subscribeProgress
 } from '../lib/storage';
 import { initCloudSync, useCloud } from '../lib/cloudSync';
-import '../lib/pwaInstall'; // start listening for the install prompt early
 
 // Code-split every tab except the Dashboard (the landing tab), so the first
 // load only ships what is needed. The heavy data files (questions, vocab,
@@ -115,31 +115,43 @@ export default function Home() {
     }
   }, [currentTab]);
 
-  // Offline support: register the service worker (production builds only,
-  // so it never caches stale code during development).
+  // Wait for the service worker to control the page before preloading the tabs
+  // so they can be cached for offline visits, including on the first visit.
   useEffect(() => {
-    if (process.env.NODE_ENV !== 'production' || !('serviceWorker' in navigator)) return;
-    navigator.serviceWorker.register('/sw.js').catch(() => {});
-  }, []);
+    const worker = process.env.NODE_ENV === 'production' ? navigator.serviceWorker : undefined;
+    let cancelPreload: (() => void) | undefined;
+    let disposed = false;
 
-  // Warm up the other tabs in the background once the browser is idle,
-  // so switching tabs stays instant after code-splitting.
-  useEffect(() => {
     const preload = () => {
       [loadRoadmap, loadPractice, loadVocab, loadGrammar, loadTricks, loadNotebook, loadTimer].forEach(load => {
         load().catch(() => {});
       });
     };
-    const w = window as Window & {
-      requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number;
-      cancelIdleCallback?: (id: number) => void;
+
+    const schedulePreload = () => {
+      if (disposed || cancelPreload) return;
+      if (window.requestIdleCallback) {
+        const id = window.requestIdleCallback(preload, { timeout: 3000 });
+        cancelPreload = () => window.cancelIdleCallback(id);
+      } else {
+        const id = window.setTimeout(preload, 1500);
+        cancelPreload = () => window.clearTimeout(id);
+      }
     };
-    if (w.requestIdleCallback) {
-      const id = w.requestIdleCallback(preload, { timeout: 3000 });
-      return () => w.cancelIdleCallback?.(id);
+
+    if (worker) {
+      worker.addEventListener('controllerchange', schedulePreload);
+      if (worker.controller) schedulePreload();
+      worker.register('/sw.js').catch(schedulePreload);
+    } else {
+      schedulePreload();
     }
-    const t = setTimeout(preload, 1500);
-    return () => clearTimeout(t);
+
+    return () => {
+      disposed = true;
+      worker?.removeEventListener('controllerchange', schedulePreload);
+      cancelPreload?.();
+    };
   }, []);
 
   // Scroll back to the top when switching tabs (important on mobile)
@@ -265,6 +277,7 @@ export default function Home() {
 
       {/* Main Body Content */}
       <main className="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 lg:px-8 pt-4 sm:pt-8">
+        {currentTab === 'dashboard' && <AndroidDownload />}
         {currentTab === 'dashboard' && (
           <Dashboard
             userProgress={userProgress}

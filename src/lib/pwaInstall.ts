@@ -29,7 +29,9 @@ if (typeof window !== 'undefined') {
   });
 }
 
-export type InstallState = 'installed' | 'available' | 'ios' | 'unsupported';
+export type InstallState = 'installed' | 'available' | 'android' | 'ios' | 'unsupported';
+
+export const isAndroid = () => typeof navigator !== 'undefined' && /android/i.test(navigator.userAgent);
 
 const isIOS = () =>
   typeof navigator !== 'undefined' &&
@@ -39,6 +41,7 @@ const isIOS = () =>
 const getInstallState = (): InstallState => {
   if (installed) return 'installed';
   if (deferredPrompt) return 'available';
+  if (isAndroid()) return 'android';
   if (isIOS()) return 'ios';
   return 'unsupported';
 };
@@ -59,8 +62,13 @@ export const promptInstall = async (): Promise<boolean> => {
   if (!deferredPrompt) return false;
   const evt = deferredPrompt;
   deferredPrompt = null;
-  await evt.prompt();
-  const choice = await evt.userChoice;
-  emit();
-  return choice.outcome === 'accepted';
+  try {
+    await evt.prompt();
+    const choice = await evt.userChoice;
+    return choice.outcome === 'accepted';
+  } catch {
+    return false;
+  } finally {
+    emit();
+  }
 };

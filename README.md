@@ -52,7 +52,21 @@ Web ứng dụng học và luyện thi TOEIC cấp tốc nhắm thẳng mục ti
    - Đăng nhập bằng Google, email + mật khẩu, hoặc link qua email; quên/đổi mật khẩu, đổi tên, xóa tài khoản.
    - Tự đồng bộ tiến độ, sổ câu sai, từ vựng, điểm thi giữa điện thoại / máy tính; học offline vẫn được, có mạng tự gộp.
    - Cài đặt: xem [SUPABASE_SETUP.md](SUPABASE_SETUP.md). Không cấu hình thì app vẫn chạy, chỉ lưu trên 1 máy.
-10. **Chạy Offline**: sau lần mở đầu tiên, app hoạt động cả khi mất mạng (service worker) và có thể cài lên màn hình chính.
+10. **Cài App Trên Android**: bấm **Tải APK** ở tab **Hôm nay** hoặc [tải file cài đặt TOEIC Vibe](https://toeic-700-accelerator.vercel.app/downloads/toeic-vibe.apk). Mở file đã tải và xác nhận cài đặt. Sau lần tải qua mạng, app có thể mở lại và học với nội dung đã lưu khi mất kết nối.
+
+## Cập nhật bản Android
+
+APK dùng Trusted Web Activity để mở bản production tại `toeic-700-accelerator.vercel.app`. Khi thay đổi bài học, giao diện hoặc logic học, push hoặc merge code vào `master`. Vercel tự triển khai. APK đã cài sẽ dùng bản mới ở lần tải trang tiếp theo có mạng.
+
+Khi đổi phần Android như biểu tượng trên trình khởi chạy, tên app hoặc phiên bản SDK, sửa [cấu hình Android](android/twa-manifest.json) và tăng `appVersionCode`. Trên Windows, chạy lệnh dưới đây từ thư mục dự án với Node.js, Android Studio có JDK 21, Android SDK Platform 36 và Build Tools 36.1.0.
+
+```powershell
+powershell -NoProfile -File android/build-apk.ps1
+```
+
+Script ghi APK đã ký vào `public/downloads/toeic-vibe.apk` và kiểm tra chứng chỉ với `public/.well-known/assetlinks.json`. GitHub Actions cũng chạy script khi phần Android thay đổi trên `master`. Bạn có thể tải artifact `toeic-vibe-android` ở tab **Actions**, hoặc chọn **Run workflow** để build thủ công. Để cập nhật link tải công khai, commit APK mới tại `public/downloads/toeic-vibe.apk` vào `master`. Người dùng cài APK mới đè lên bản có sẵn khi cần cập nhật phần Android.
+
+Giữ nguyên tên gói `com.ngxziet.toeicvibe` và khóa ký để Android chấp nhận cài đè. Máy tạo bản đầu tiên lưu khóa trong `%LOCALAPPDATA%\TOEIC-Vibe\Signing` kèm mật khẩu mã hóa cho tài khoản Windows hiện tại. Khi chuyển máy, sao lưu khóa và mật khẩu riêng. Script nhận `-KeystorePath` và biến môi trường `TOEIC_ANDROID_STORE_PASSWORD` nếu dùng bản sao lưu. Trên GitHub, lưu khóa PKCS#12 dạng Base64 trong `TOEIC_ANDROID_KEYSTORE_BASE64` và mật khẩu trong `TOEIC_ANDROID_STORE_PASSWORD` ở **Actions secrets**.
 
 ---
 

@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.ngxziet.toeicvibe",
+      "sha256_cert_fingerprints": [
+        "CB:83:A5:DF:C9:1C:FB:04:16:54:AD:13:89:E4:5E:62:3F:E8:11:9C:C9:B4:15:8A:B9:67:71:EF:87:CA:0D:43"
+      ]
+    }
+  }
+]

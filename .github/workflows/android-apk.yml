@@ -1,0 +1,49 @@
+name: Android APK
+
+on:
+  push:
+    branches: [master]
+    paths:
+      - '.github/workflows/android-apk.yml'
+      - 'android/**'
+      - 'public/icons/app-512.png'
+      - 'public/icons/app-maskable-512.png'
+      - 'public/.well-known/assetlinks.json'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  apk:
+    runs-on: windows-2025
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+
+      - name: Build and verify signed APK
+        shell: pwsh
+        env:
+          TOEIC_ANDROID_KEYSTORE_BASE64: ${{ secrets.TOEIC_ANDROID_KEYSTORE_BASE64 }}
+          TOEIC_ANDROID_STORE_PASSWORD: ${{ secrets.TOEIC_ANDROID_STORE_PASSWORD }}
+        run: |
+          if (!$env:TOEIC_ANDROID_KEYSTORE_BASE64 -or !$env:TOEIC_ANDROID_STORE_PASSWORD) {
+            throw 'The Android signing secrets are missing.'
+          }
+          $key = Join-Path $env:RUNNER_TEMP 'toeic-vibe.p12'
+          try {
+            [IO.File]::WriteAllBytes($key, [Convert]::FromBase64String($env:TOEIC_ANDROID_KEYSTORE_BASE64))
+            Remove-Item Env:TOEIC_ANDROID_KEYSTORE_BASE64
+            ./android/build-apk.ps1 -JdkPath $env:JAVA_HOME_21_X64 -KeystorePath $key
+          } finally {
+            Remove-Item -LiteralPath $key -Force -ErrorAction SilentlyContinue
+          }
+
+      - name: Upload APK
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: toeic-vibe-android
+          path: public/downloads/toeic-vibe.apk
+          if-no-files-found: error

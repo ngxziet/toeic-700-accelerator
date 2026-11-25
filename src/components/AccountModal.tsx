@@ -3,14 +3,14 @@
 import React, { useEffect, useState } from 'react';
 import {
   X, Mail, Lock, Eye, EyeOff, User as UserIcon, Cloud, CloudOff, RefreshCw, LogOut,
-  Trash2, CheckCircle2, AlertTriangle, Smartphone, Download, Share, KeyRound, Pencil, Loader2,
+  Trash2, CheckCircle2, AlertTriangle, KeyRound, Pencil, Loader2,
 } from 'lucide-react';
 import {
   useCloud, isCloudConfigured, syncNow, signInWithPassword, signUpWithPassword, sendMagicLink,
   signInWithGoogle, sendPasswordReset, updatePassword, updateDisplayName, signOut, deleteAccount,
   UnsyncedChangesError, CloudState,
 } from '../lib/cloudSync';
-import { useInstallState, promptInstall } from '../lib/pwaInstall';
+import { InstallSection } from './InstallSection';
 
 interface AccountModalProps {
   isOpen: boolean;
@@ -72,58 +72,6 @@ export const SyncBadge = ({ cloud, compact = false }: { cloud: CloudState; compa
       <span className={`w-2 h-2 rounded-full ${s.dot}`} />
       {!compact && <span>{s.label}</span>}
     </span>
-  );
-};
-
-// ---------------------------------------------------------------------------
-
-const InstallSection = () => {
-  const install = useInstallState();
-  const [showIOSHelp, setShowIOSHelp] = useState(false);
-  if (install === 'installed') {
-    return (
-      <div className="flex items-center gap-2 p-3 rounded-2xl bg-slate-50 border border-slate-200 text-xs text-slate-600">
-        <Smartphone className="w-4 h-4 text-emerald-600" />
-        Bạn đang dùng bản app đã cài trên thiết bị này.
-      </div>
-    );
-  }
-  return (
-    <div className="p-3 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
-      <div className="flex items-center justify-between gap-2">
-        <div className="flex items-center gap-2 min-w-0">
-          <Smartphone className="w-4 h-4 text-indigo-600 shrink-0" />
-          <span className="text-xs font-bold text-slate-800">Cài app lên thiết bị này</span>
-        </div>
-        {install === 'available' && (
-          <button
-            onClick={() => void promptInstall()}
-            className="flex items-center gap-1 px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-[11px] font-bold shrink-0"
-          >
-            <Download className="w-3.5 h-3.5" /> Cài đặt
-          </button>
-        )}
-        {install === 'ios' && (
-          <button
-            onClick={() => setShowIOSHelp(v => !v)}
-            className="px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-[11px] font-bold shrink-0"
-          >
-            Hướng dẫn
-          </button>
-        )}
-      </div>
-      {install === 'ios' && showIOSHelp && (
-        <p className="text-[11px] text-slate-600 leading-relaxed">
-          Trên Safari: bấm nút <Share className="inline w-3.5 h-3.5 -mt-0.5" /> <strong>Chia sẻ</strong> → chọn{' '}
-          <strong>&quot;Thêm vào MH chính&quot;</strong> → <strong>Thêm</strong>.
-        </p>
-      )}
-      {install === 'unsupported' && (
-        <p className="text-[11px] text-slate-500 leading-relaxed">
-          Mở bằng Chrome/Edge (máy tính, Android) hoặc Safari (iPhone) rồi chọn &quot;Cài đặt ứng dụng&quot; / &quot;Thêm vào màn hình chính&quot; trong menu trình duyệt.
-        </p>
-      )}
-    </div>
   );
 };
 
@@ -581,7 +529,7 @@ export const AccountModal: React.FC<AccountModalProps> = ({ isOpen, onClose }) =
       aria-label="Tài khoản"
     >
       <div
-        className="bg-white w-full sm:max-w-md rounded-t-3xl sm:rounded-3xl shadow-2xl border border-slate-100 max-h-[92vh] overflow-y-auto pb-safe sm:pb-0"
+        className="bg-white w-full sm:max-w-md rounded-t-3xl sm:rounded-3xl shadow-2xl border border-slate-100 max-h-[92vh] supports-[height:1dvh]:max-h-[92dvh] overflow-y-auto pb-safe sm:pb-0"
         onClick={e => e.stopPropagation()}
       >
         <div className="sticky top-0 z-10 flex items-center justify-between px-5 py-4 bg-white/95 backdrop-blur border-b border-slate-100">
